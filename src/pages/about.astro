@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, whatsappHref } from '../config';
+
+const href = whatsappHref(
+  `Hi Muaz, I read your About page on Cyphreme and want to know more.`,
+);
+---
+
+<Base
+  title="About"
+  description={`Who ${site.author} is, the Cyphreme journey across TikTok, Meta, SEO and AI search, and how he earns.`}
+  path="/about/"
+>
+  <header class="page-hero wrap">
+    <p class="kicker">About</p>
+    <h1 class="display">{site.author}</h1>
+    <p class="muted">
+      I write about getting leads and agents online — three years of TikTok and Meta, and a new chapter
+      with SEO and AI search.
+    </p>
+  </header>
+
+  <div class="wrap prose" style="padding-bottom: 3rem;">
+    <h2>What Cyphreme is</h2>
+    <p>
+      {site.name} is my personal site. It is the home for the journey: how I used short video and Meta
+      to start conversations, and how I am adding search and AI visibility so strangers can find the
+      same answers without living only in the feed.
+    </p>
+
+    <h2>The last three years</h2>
+    <p>
+      I learned that warm market alone is not enough. TikTok brought attention. Meta held longer
+      chats and tests. Now I am building pages and a public scoreboard so the method can compound.
+    </p>
+
+    <h2>How I earn</h2>
+    <p class="disclosure" style="margin-top: 0;">
+      {site.disclosureLine} Most people in direct selling earn little or nothing. You do not have to
+      buy or join anything to read here or to message me.
+    </p>
+
+    <h2>Talk to me</h2>
+    <p>
+      If you want to walk through how this journey might apply to your own lead flow, message me on
+      WhatsApp.
+    </p>
+    <p>
+      <a class="btn" href={href} rel="noopener noreferrer" target="_blank">Message on WhatsApp</a>
+    </p>
+  </div>
+</Base>

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import StatsBoxes from '../components/StatsBoxes.astro';
+import CategoryDoors from '../components/CategoryDoors.astro';
+import PostList from '../components/PostList.astro';
+import { site } from '../config';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base title={site.name} description={site.positioning} path="/" home>
+  <Hero />
+  <StatsBoxes />
+  <CategoryDoors />
+  <PostList posts={posts} />
+</Base>

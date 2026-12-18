@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from './PostList.astro';
+import { categories, type CategorySlug } from '../config';
+import { getPostsByCategory } from '../lib/posts';
+
+interface Props {
+  slug: CategorySlug;
+}
+
+const { slug } = Astro.props;
+const category = categories.find((c) => c.slug === slug)!;
+
+const posts = await getPostsByCategory(slug);
+---
+
+<Base title={category.label} description={category.description} path={category.href}>
+  <header class="page-hero wrap">
+    <p class="kicker">Category</p>
+    <h1 class="display">{category.label}</h1>
+    <p class="muted">{category.description}</p>
+  </header>
+  <PostList
+    posts={posts}
+    heading={`Posts in ${category.short}`}
+    intro={posts.length ? undefined : 'Posts for this category are coming soon.'}
+  />
+</Base>

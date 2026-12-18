@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0%" stop-color="#f5fafd"/>
+      <stop offset="28%" stop-color="#e4f0f8"/>
+      <stop offset="62%" stop-color="#cfe3f2"/>
+      <stop offset="100%" stop-color="#b6d3e8"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#fff8ef" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#f0e6d4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f0e6d4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0.2" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="1180" cy="210" r="220" fill="url(#sun)"/>
+  <ellipse cx="1240" cy="140" rx="380" ry="100" fill="#ffffff" opacity="0.38"/>
+  <ellipse cx="1120" cy="180" rx="260" ry="72" fill="#ffffff" opacity="0.28"/>
+  <ellipse cx="360" cy="160" rx="300" ry="80" fill="#ffffff" opacity="0.22"/>
+  <ellipse cx="520" cy="210" rx="180" ry="50" fill="#ffffff" opacity="0.18"/>
+  <path d="M0 620 C 180 560, 340 680, 520 620 C 740 550, 900 700, 1140 630 C 1300 580, 1440 650, 1600 610 L 1600 1000 L 0 1000 Z" fill="#d5e7f4" opacity="0.85"/>
+  <path d="M0 710 C 200 660, 360 760, 560 710 C 780 650, 960 790, 1200 720 C 1360 680, 1480 740, 1600 710 L 1600 1000 L 0 1000 Z" fill="#b8d4e8" opacity="0.55"/>
+  <path d="M0 800 C 220 770, 420 840, 640 800 C 880 750, 1080 860, 1320 810 C 1460 780, 1540 820, 1600 800 L 1600 1000 L 0 1000 Z" fill="#9fc4de" opacity="0.35"/>
+  <rect width="1600" height="1000" fill="url(#haze)"/>
+</svg>

@@ -1,0 +1,99 @@
+---
+import { formatStat, formatUpdated, periods, scoreboard } from '../data/stats';
+
+interface Props {
+  /** Hide the section title block (use on /stats/ under the page hero). */
+  embedded?: boolean;
+}
+
+const { embedded = false } = Astro.props;
+const initial = scoreboard.defaultPeriod;
+---
+
+<section
+  class:list={['section', 'section-scoreboard', { 'section-scoreboard-embedded': embedded }]}
+  aria-labelledby={embedded ? undefined : 'stats-heading'}
+  aria-label={embedded ? 'Scoreboard figures' : undefined}
+  data-scoreboard
+>
+  <div class="wrap-wide">
+    <div class:list={['scoreboard-head', { 'scoreboard-head-only-toggle': embedded }]}>
+      {
+        !embedded && (
+          <div class="section-head scoreboard-copy">
+            <p class="kicker">Scoreboard</p>
+            <h2 id="stats-heading">How this site is doing</h2>
+            <p>Updated {formatUpdated(scoreboard.updated)}. No promised results — just the numbers.</p>
+          </div>
+        )
+      }
+
+      <div class="period-toggle" role="group" aria-label="Scoreboard period">
+        {
+          periods.map((period) => (
+            <button
+              type="button"
+              class:list={['period-btn', { 'is-active': period.id === initial }]}
+              data-period={period.id}
+              aria-pressed={period.id === initial ? 'true' : 'false'}
+            >
+              {period.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      {
+        scoreboard.metrics.map((metric) => (
+          <article class="stat-card" data-stat={metric.id}>
+            <p
+              class="stat-value"
+              data-stat-value
+              data-weekly={metric.values.weekly}
+              data-monthly={metric.values.monthly}
+              data-yearly={metric.values.yearly}
+            >
+              {formatStat(metric.values[initial])}
+            </p>
+            <p class="stat-label">{metric.label}</p>
+            <p class="stat-short">{metric.short}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  function formatStat(value: number) {
+    return new Intl.NumberFormat('en-GB').format(value);
+  }
+
+  function setPeriod(root: HTMLElement, period: string) {
+    root.querySelectorAll<HTMLButtonElement>('.period-btn').forEach((btn) => {
+      const active = btn.dataset.period === period;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    root.querySelectorAll<HTMLElement>('[data-stat-value]').forEach((el) => {
+      const raw = el.getAttribute(`data-${period}`);
+      const value = raw == null ? 0 : Number(raw);
+      el.textContent = formatStat(Number.isFinite(value) ? value : 0);
+    });
+
+    root.dataset.period = period;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-scoreboard]').forEach((root) => {
+    root.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const btn = target.closest<HTMLButtonElement>('.period-btn');
+      if (!btn || !root.contains(btn) || !btn.dataset.period) return;
+      setPeriod(root, btn.dataset.period);
+    });
+  });
+</script>

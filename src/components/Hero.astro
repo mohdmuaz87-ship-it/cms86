@@ -1,0 +1,28 @@
+---
+import { site, whatsappHref } from '../config';
+
+const chatHref = whatsappHref(
+  `Hi Muaz, I found Cyphreme and want to know more about your journey.`,
+);
+---
+
+<section class="hero" aria-label="Introduction">
+  <div class="hero-wallpaper" aria-hidden="true">
+    <img src="/hero-wallpaper.jpg" alt="" width="1920" height="1080" decoding="async" />
+  </div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="kicker">{site.name} by {site.author}</p>
+    <h1 class="display">{site.positioning}</h1>
+    <p class="hero-lead">
+      A personal blog about three years of building leads and a team online — what TikTok and Meta
+      taught me, and how SEO and AI search are the next chapter.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href={chatHref} rel="noopener noreferrer" target="_blank">
+        {site.webinarCta}
+      </a>
+      <a class="btn btn-ghost" href="/start-here/">Start here</a>
+    </div>
+  </div>
+</section>

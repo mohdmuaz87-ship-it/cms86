@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
+
+const preferred = [
+  'three-years-getting-leads',
+  'tiktok-for-leads',
+  'meta-for-prospects',
+  'why-seo-and-ai-search',
+  'leads-then-agents',
+  'from-social-to-search',
+];
+
+const all = await getPosts();
+const byId = new Map(all.map((post) => [post.id, post]));
+const posts = preferred.flatMap((id) => {
+  const post = byId.get(id);
+  return post ? [post] : [];
+});
+---
+
+<Base
+  title="Start here"
+  description="Best first reads on Cyphreme — the three-year journey, then TikTok, Meta, and SEO & AI search."
+  path="/start-here/"
+>
+  <header class="page-hero wrap">
+    <p class="kicker">Start here</p>
+    <h1 class="display">Read the journey in order</h1>
+    <p class="muted">
+      Start with the three-year overview, then the channel notes. End with how leads and agents fit
+      together.
+    </p>
+  </header>
+  <PostList
+    posts={posts}
+    heading="Best first posts"
+    intro="In this order, unless you already know one channel well."
+  />
+</Base>

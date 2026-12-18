@@ -1,0 +1,50 @@
+---
+import { categories } from '../config';
+
+const icons: Record<(typeof categories)[number]['slug'], string> = {
+  journey: 'M4.25 13.75h3.25l2.1-4.25 2.35 6 2.4-5.25H15.5',
+  tiktok: 'M10 3.5v8.25a2.75 2.75 0 1 1-2.1-2.67V6.4A5 5 0 0 0 14.5 5.2V7.1A7.1 7.1 0 0 1 12 6.55V14',
+  meta: 'M6.5 12.5c1.2 1.4 2.6 2.1 4 2.1s2.8-.7 4-2.1M5.5 8.2c.9-2.4 2.5-3.7 4.5-3.7s3.6 1.3 4.5 3.7',
+  seo: 'M8.5 13.75a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Zm5.75 1.5-2.6-2.6',
+};
+---
+
+<section class="section section-sky" aria-labelledby="categories-heading">
+  <div class="wrap-wide">
+    <div class="section-head">
+      <p class="kicker">Browse</p>
+      <h2 id="categories-heading">Blog categories</h2>
+      <p>
+        Journey first, then the channels: TikTok, Meta, and SEO &amp; AI search — how each brought leads
+        and agent conversations.
+      </p>
+    </div>
+    <div class="category-grid">
+      {
+        categories.map((cat) => (
+          <a class="category-door" href={cat.href} data-slug={cat.slug}>
+            <span class="category-door-mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 19 19"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.35"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d={icons[cat.slug]} />
+              </svg>
+            </span>
+            <span class="category-door-body">
+              <span class="short">{cat.short}</span>
+              <span class="category-door-desc">{cat.description}</span>
+              <span class="category-door-cue">
+                View posts <span aria-hidden="true">→</span>
+              </span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    category: z.enum(['journey', 'tiktok', 'meta', 'seo']),
+    featured: z.boolean().default(false),
+    showDisclosure: z.boolean().default(true),
+    image: z.string(),
+    imageAlt: z.string(),
+  }),
+});
+
+export const collections = { blog };

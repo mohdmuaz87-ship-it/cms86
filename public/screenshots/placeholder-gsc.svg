@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="Placeholder Search Console chart">
+  <rect width="1200" height="720" fill="#f7fbfe"/>
+  <rect x="48" y="48" width="1104" height="624" rx="8" fill="#ffffff" stroke="#c9dcec"/>
+  <text x="80" y="110" fill="#1a2330" font-family="Georgia, serif" font-size="28">Search Console · placeholder</text>
+  <text x="80" y="148" fill="#5a6a7a" font-family="Arial, sans-serif" font-size="16">Replace with your dated screenshot. Blur private data.</text>
+  <polyline points="100,520 250,480 400,500 550,420 700,390 850,340 1000,300 1100,280" fill="none" stroke="#3d7ea6" stroke-width="4"/>
+  <rect x="80" y="580" width="160" height="14" rx="4" fill="#e8f1f8"/>
+  <rect x="260" y="580" width="120" height="14" rx="4" fill="#e8f1f8"/>
+  <rect x="400" y="580" width="200" height="14" rx="4" fill="#e8f1f8"/>
+</svg>

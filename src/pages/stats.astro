@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import StatsBoxes from '../components/StatsBoxes.astro';
+import { formatStat, formatUpdated, scoreboard } from '../data/stats';
+import { site } from '../config';
+---
+
+<Base
+  title="Site scoreboard"
+  description="Web visitors, chat prospects, keywords, and AI citations for Cyphreme — weekly, monthly, and yearly."
+  path="/stats/"
+>
+  <header class="page-hero wrap">
+    <p class="kicker">Stats</p>
+    <h1 class="display">Site scoreboard</h1>
+    <p class="muted">
+      Live figures for this site, updated with journey reports. Last updated
+      {formatUpdated(scoreboard.updated)}. No income promises.
+    </p>
+  </header>
+
+  <StatsBoxes embedded />
+
+  <div class="wrap prose" style="padding-bottom: 3.5rem;">
+    {
+      scoreboard.metrics.map((metric) => (
+        <section id={metric.id} aria-labelledby={`detail-${metric.id}`}>
+          <h2 id={`detail-${metric.id}`}>{metric.label}</h2>
+          <p>{metric.detail}</p>
+          <p class="muted">
+            Weekly {formatStat(metric.values.weekly)} · Monthly{' '}
+            {formatStat(metric.values.monthly)} · Yearly {formatStat(metric.values.yearly)}
+            <br />
+            Source: {metric.source}
+          </p>
+        </section>
+      ))
+    }
+
+    <h2>Where these numbers go next</h2>
+    <p>
+      Monthly journey reports on {site.name} will explain what moved and what did not. See
+      <a href="/journey/">My journey</a> and the
+      <a href="/journey/30-60-90-day-plan/">30, 60 and 90-day plan</a>.
+    </p>
+  </div>
+</Base>

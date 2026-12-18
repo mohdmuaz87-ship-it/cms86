@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, whatsappHref } from '../config';
+
+const href = whatsappHref(
+  `Hi Muaz, I found Cyphreme and want to talk about your journey and next steps.`,
+);
+---
+
+<Base
+  title="Talk with me"
+  description="Message Muaz about the Cyphreme journey — TikTok, Meta, SEO and AI search for leads and agents."
+  path="/webinar/"
+>
+  <header class="page-hero wrap">
+    <p class="kicker">Next step</p>
+    <h1 class="display">Talk through the journey</h1>
+    <p class="muted">
+      Free chat on WhatsApp. Ask how TikTok, Meta, and search fit a lead and agent path — with clear
+      disclosure, no income promises.
+    </p>
+  </header>
+
+  <div class="wrap prose" style="padding-bottom: 1rem;">
+    <p class="disclosure" style="margin-top: 0;">
+      I am an independent distributor for a direct-selling company and can earn if you buy or join.
+      Most people in direct selling earn little or nothing. You do not have to buy or join anything to
+      message me. I will answer honestly about methods and limits.
+    </p>
+
+    <h2>What we can cover</h2>
+    <ul>
+      <li>How I used TikTok and Meta over three years</li>
+      <li>How I separate customer leads from agent conversations</li>
+      <li>Why I am adding SEO and AI search on Cyphreme</li>
+    </ul>
+  </div>
+
+  <div class="wrap" style="padding-bottom: 3.5rem;">
+    <aside class="post-cta" aria-label="Message">
+      <h2>{site.webinarCta}</h2>
+      <p>I will reply with time for a chat. No pressure to buy or join.</p>
+      <a class="btn" href={href} rel="noopener noreferrer" target="_blank">Message on WhatsApp</a>
+    </aside>
+  </div>
+</Base>

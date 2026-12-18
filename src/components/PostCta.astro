@@ -1,0 +1,19 @@
+---
+import { postWhatsappMessage, site, whatsappHref } from '../config';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const href = whatsappHref(postWhatsappMessage(title));
+---
+
+<aside class="post-cta" aria-label="Next step">
+  <h2>{site.webinarCta}</h2>
+  <p>
+    Want the human version of how TikTok, Meta, SEO and AI search fit together for leads and agents?
+    Message me on WhatsApp — no income promises, just a clear conversation.
+  </p>
+  <a class="btn" href={href} rel="noopener noreferrer" target="_blank">Message on WhatsApp</a>
+</aside>

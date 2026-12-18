@@ -1,0 +1,21 @@
+---
+import { site } from '../config';
+---
+
+<footer class="site-footer">
+  <div class="wrap-wide footer-inner">
+    <div>
+      <strong style="color: var(--ink); font-family: var(--serif); font-weight: 400; font-size: 1.15rem;">
+        {site.name}
+      </strong>
+      <p style="margin: 0.35rem 0 0;">{site.tagline} · by {site.author}</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/start-here/">Start here</a>
+      <a href="/stats/">Stats</a>
+      <a href="/webinar/">Webinar</a>
+      <a href="/disclosure/">Disclosure</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </div>
+</footer>

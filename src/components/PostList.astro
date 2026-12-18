@@ -1,0 +1,72 @@
+---
+import { categoryLabel, postPath } from '../config';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  heading?: string;
+  intro?: string;
+  showHead?: boolean;
+}
+
+const {
+  posts,
+  heading = 'Latest posts',
+  intro = 'Newest first. Each post ends with a clear next step.',
+  showHead = true,
+} = Astro.props;
+
+const dateFmt = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+---
+
+<section class="section" aria-labelledby="posts-heading">
+  <div class="wrap-wide">
+    {
+      showHead && (
+        <div class="section-head">
+          <p class="kicker">Writing</p>
+          <h2 id="posts-heading">{heading}</h2>
+          {intro && <p>{intro}</p>}
+        </div>
+      )
+    }
+    {
+      !showHead && (
+        <h2 id="posts-heading" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+          {heading}
+        </h2>
+      )
+    }
+    <div class="post-list">
+      {
+        posts.map((post) => (
+          <a class="post-row" href={postPath(post)}>
+            <div class="post-thumb">
+              <img
+                src={post.data.image}
+                alt={post.data.imageAlt}
+                width="320"
+                height="240"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="post-meta">
+              <time datetime={post.data.date.toISOString()}>{dateFmt.format(post.data.date)}</time>
+              <div>{categoryLabel(post.data.category)}</div>
+            </div>
+            <div class="post-body">
+              <h3 class="post-title">{post.data.title}</h3>
+              <p class="post-summary">{post.data.description}</p>
+            </div>
+            <span class="read-more">Read more</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

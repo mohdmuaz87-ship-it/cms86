@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+---
+
+<Base
+  title="Privacy"
+  description="How Cyphreme uses emails, phone numbers, and WhatsApp messages."
+  path="/privacy/"
+>
+  <header class="page-hero wrap">
+    <p class="kicker">Legal</p>
+    <h1 class="display">Privacy</h1>
+  </header>
+  <div class="wrap prose" style="padding-bottom: 3rem;">
+    <p>
+      {site.name} is run by {site.author}. This page explains how contact details are used when you
+      reach out.
+    </p>
+    <h2>WhatsApp</h2>
+    <p>
+      When you tap a WhatsApp button on this site, you open a chat with me using a prefilled message.
+      Your WhatsApp number and message are handled by WhatsApp under its own terms. I use your
+      messages to answer questions about the journey, or follow up if you ask me to.
+    </p>
+    <h2>Email and forms</h2>
+    <p>
+      If you later join an email list, I will use your name, email, and WhatsApp number only to send
+      what you asked for and related updates. I will not sell your details.
+    </p>
+    <h2>Analytics</h2>
+    <p>
+      The site may use privacy-respecting analytics (for example Google Analytics 4) to see which
+      pages help readers. Screenshots shared in journey posts blur personal data.
+    </p>
+    <h2>Contact</h2>
+    <p>
+      Questions about this policy: message me via the WhatsApp links on the site, or use the contact
+      details I share after you write.
+    </p>
+  </div>
+</Base>
