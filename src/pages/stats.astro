@@ -1,47 +1,265 @@
 ---
 import Base from '../layouts/Base.astro';
+import IncomeIndexChart from '../components/IncomeIndexChart.astro';
 import StatsBoxes from '../components/StatsBoxes.astro';
-import { formatStat, formatUpdated, scoreboard } from '../data/stats';
-import { site } from '../config';
+import WeeklyEnrolmentsChart from '../components/WeeklyEnrolmentsChart.astro';
+import WeeklyVolumeChart from '../components/WeeklyVolumeChart.astro';
+import { careerTitles, formatStat, incomeIndexPeak, monthlyIncomeIndex, teamTotal, leadershipTotal, typicalMonthIndex } from '../data/stats';
+import { getLang, localizePath } from '../i18n/lang';
+import { formatMonth, formatUpdatedFor, getScoreboard } from '../i18n/stats';
+
+const lang = getLang(Astro.url.pathname);
+const ms = lang === 'ms';
+const scoreboard = getScoreboard(lang);
+
+const noRankTitle = ms ? 'Tiada pangkat' : 'No rank';
+
+const enrolmentChart = ms
+  ? {
+      title: 'Pendaftaran mingguan dalam team aku, Julai 2023 sampai Disember 2026',
+      caption:
+        'Orang yang didaftarkan setiap minggu (minggu bermula hari Isnin), ikut tarikh join dalam pokok team pendaftar. Customer termasuk retail dan preferred.',
+    }
+  : {
+      title: 'Weekly enrolments in my team, Jul 2023 to Dec 2026',
+      caption:
+        'People enrolled per week (weeks start Monday), by join date in the enroller team tree. Customers include retail and preferred.',
+    };
+
+const volumeChart = ms
+  ? {
+      title: 'Volume mingguan team, Oktober 2025 sampai Disember 2026',
+      caption: 'Jumlah volume downline setiap minggu. Sumber: laporan bonus volume. Puncak: 119,834 pada minggu 22 Jun 2026.',
+    }
+  : {
+      title: 'Weekly team volume, Oct 2025 to Dec 2026',
+      caption: 'Total downline volume per week. Source: bonus volume report. Peak: 119,834 in the week of 22 Jun 2026.',
+    };
+
+const incomeChart = ms
+  ? {
+      title: 'Income bulanan aku berbanding bulan biasa',
+      caption:
+        'Pendapatan mingguan dikumpulkan ikut bulan setiap minggu tu bermula. Bulan biasa aku ditetapkan sebagai 100. Jun 2026 paling tinggi. Oktober 2025 dan Disember 2026 tak dimasukkan sebab masing-masing cuma satu minggu.',
+    }
+  : {
+      title: 'Monthly income compared with a typical month',
+      caption:
+        'Weekly earnings grouped by the month each week starts. A typical month is set to 100. June 2026 is the peak. October 2025 and December 2026 are not included because each covers only one week.',
+    };
 ---
 
 <Base
-  title="Site scoreboard"
-  description="Web visitors, chat prospects, keywords, and AI citations for Cyphreme — weekly, monthly, and yearly."
-  path="/stats/"
+  title={ms ? 'Statistik team' : 'Team stats'}
+  description={
+    ms
+      ? '1,666 orang dalam team aku, pecahan ikut pangkat kerjaya, 180 leader, dan carta pendaftaran, volume dan income.'
+      : '1,666 people in my team, the career title breakdown, 180 leaders, and charts for enrolments, volume and income.'
+  }
+  path={localizePath('/stats/', lang)}
 >
   <header class="page-hero wrap">
-    <p class="kicker">Stats</p>
-    <h1 class="display">Site scoreboard</h1>
+    <p class="kicker">{ms ? 'Statistik' : 'Stats'}</p>
+    <h1 class="display">{ms ? 'Statistik team aku' : 'My team stats'}</h1>
     <p class="muted">
-      Live figures for this site, updated with journey reports. Last updated
-      {formatUpdated(scoreboard.updated)}. No income promises.
+      {scoreboard.note} {ms ? 'Kemas kini terakhir' : 'Last updated'} {formatUpdatedFor(scoreboard.updated, lang)}.
     </p>
   </header>
 
   <StatsBoxes embedded />
 
-  <div class="wrap prose" style="padding-bottom: 3.5rem;">
-    {
-      scoreboard.metrics.map((metric) => (
-        <section id={metric.id} aria-labelledby={`detail-${metric.id}`}>
-          <h2 id={`detail-${metric.id}`}>{metric.label}</h2>
-          <p>{metric.detail}</p>
-          <p class="muted">
-            Weekly {formatStat(metric.values.weekly)} · Monthly{' '}
-            {formatStat(metric.values.monthly)} · Yearly {formatStat(metric.values.yearly)}
-            <br />
-            Source: {metric.source}
-          </p>
-        </section>
-      ))
-    }
+  <div class="wrap-wide stats-page">
+    <div class="prose stats-copy">
+      {
+        ms ? (
+          <>
+            <h2>Team aku</h2>
+            <p>
+              Ada <strong>{formatStat(teamTotal)} orang</strong> dalam team aku. Lebih 1,600 orang dah join team aku,
+              kat Malaysia, Singapura dan Indonesia. Aku mula bina sejak Julai 2023.
+            </p>
+            <p>
+              Daripada jumlah tu, <strong>198 orang</strong> join melalui aku sendiri. Setakat ni,{' '}
+              <strong>{formatStat(leadershipTotal)} ahli team</strong> dah naik ke pangkat kepimpinan.
+            </p>
 
-    <h2>Where these numbers go next</h2>
-    <p>
-      Monthly journey reports on {site.name} will explain what moved and what did not. See
-      <a href="/journey/">My journey</a> and the
-      <a href="/journey/30-60-90-day-plan/">30, 60 and 90-day plan</a>.
-    </p>
+            <h2>Orang ikut pangkat kerjaya</h2>
+            <p>
+              Ni 1,666 orang dalam team aku, dikumpulkan ikut pangkat kerjaya paling tinggi yang setiap orang pernah
+              capai.
+            </p>
+          </>
+        ) : (
+          <>
+            <h2>My team</h2>
+            <p>
+              There are <strong>{formatStat(teamTotal)} people</strong> in my team. More than 1,600 people have joined
+              my team, across Malaysia, Singapore and Indonesia. I’ve been building since July 2023.
+            </p>
+            <p>
+              Of those, <strong>198 people</strong> joined through me personally. So far,{' '}
+              <strong>{formatStat(leadershipTotal)} team members</strong> have grown into leadership roles.
+            </p>
+
+            <h2>People by career title</h2>
+            <p>
+              Here are the 1,666 people in my team, grouped by career title, using the highest title each has reached.
+            </p>
+          </>
+        )
+      }
+
+      <div class="stats-table-scroll">
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th scope="col">{ms ? 'Pangkat kerjaya' : 'Career title'}</th>
+              <th scope="col">{ms ? 'Orang' : 'People'}</th>
+              <th scope="col">{ms ? 'Pecahan' : 'Breakdown'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              careerTitles.map((row) => (
+                <tr>
+                  <th scope="row">{row.id === 'no-rank' ? noRankTitle : row.title}</th>
+                  <td>{formatStat(row.count)}</td>
+                  <td>
+                    {row.id === 'no-rank'
+                      ? ms
+                        ? 'Kebanyakannya customer'
+                        : 'Mostly customers'
+                      : row.id === 'executive'
+                        ? ms
+                          ? 'Semua 1-Star Executive'
+                          : 'All 1-Star Executive'
+                        : row.breakdown.map((part, index) => (
+                            <>
+                              {index > 0 && ', '}
+                              {formatStat(part.count)} {row.id === 'brand-partner' ? '' : ms ? 'pada ' : 'at '}
+                              {part.label}
+                            </>
+                          ))}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">{ms ? 'Jumlah' : 'Total'}</th>
+              <td>{formatStat(teamTotal)}</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <p>
+        {
+          ms
+            ? `Leader: 3 Executive + 30 Director + 147 Manager = ${leadershipTotal} orang dalam pangkat kepimpinan.`
+            : `Leadership roles: 3 Executives + 30 Directors + 147 Managers = ${leadershipTotal} team members.`
+        }
+      </p>
+    </div>
+
+    <section class="stats-charts" aria-labelledby="charts-heading">
+      <div class="prose stats-copy">
+        <h2 id="charts-heading">{ms ? 'Carta team' : 'Team charts'}</h2>
+        <p class="chart-scroll-hint">
+          {ms ? 'Leret carta ke tepi untuk baca setiap minggu dengan lebih jelas.' : 'Swipe or scroll a chart sideways to read every week more clearly.'}
+        </p>
+      </div>
+
+      <figure class="stats-chart">
+        <h3>{enrolmentChart.title}</h3>
+        <WeeklyEnrolmentsChart />
+        <figcaption>{enrolmentChart.caption}</figcaption>
+      </figure>
+
+      <figure class="stats-chart">
+        <h3>{volumeChart.title}</h3>
+        <WeeklyVolumeChart />
+        <figcaption>{volumeChart.caption}</figcaption>
+      </figure>
+
+      <figure class="stats-chart">
+        <h3>{incomeChart.title}</h3>
+        <IncomeIndexChart />
+        <figcaption>{incomeChart.caption}</figcaption>
+
+        <div class="stats-income prose">
+          <div class="stats-table-scroll">
+            <table class="stats-table">
+              <caption>
+                {
+                  ms
+                    ? 'Income bulanan aku berbanding bulan biasa (indeks)'
+                    : 'My monthly income compared with a typical month (index)'
+                }
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">{ms ? 'Bulan' : 'Month'}</th>
+                  <th scope="col">{ms ? 'Indeks' : 'Index'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  monthlyIncomeIndex.map((row) => (
+                    <tr class:list={[{ 'is-peak': row.month === incomeIndexPeak.month, 'is-typical': row.index === typicalMonthIndex }]}>
+                      <th scope="row">
+                        {formatMonth(row.month, lang)}
+                        {row.month === incomeIndexPeak.month && (
+                          <span class="muted"> {ms ? '(paling tinggi)' : '(peak)'}</span>
+                        )}
+                        {row.index === typicalMonthIndex && (
+                          <span class="muted"> {ms ? '(bulan biasa)' : '(typical month)'}</span>
+                        )}
+                      </th>
+                      <td>{row.index}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+          <p>
+            {
+              ms
+                ? 'Ni indeks income aku sendiri, bukan janji income yang korang akan dapat. Kebanyakan orang dalam direct selling dapat sikit je, atau langsung tak dapat apa-apa. Oktober 2025 dan Disember 2026 tak dimasukkan sebab masing-masing cuma satu minggu.'
+                : 'These income figures are my own results and are not a promise of what you will earn. Most people in direct selling earn little or nothing. October 2025 and December 2026 are not included because each covers only one week.'
+            }
+          </p>
+        </div>
+      </figure>
+    </section>
+
+    <div class="prose stats-copy stats-disclaimer">
+      {
+        ms ? (
+          <>
+            <h2>Baca sebelum korang join</h2>
+            <p>
+              Angka team dan income kat sini ialah hasil aku sendiri, CM. Ni bukan janji income yang korang akan dapat.
+              Kebanyakan orang dalam direct selling dapat sikit je, atau langsung tak dapat apa-apa. Tengok{' '}
+              <a href={localizePath('/journey/', lang)}>Perjalanan saya</a>,{' '}
+              <a href={localizePath('/disclosure/', lang)}>Pendedahan</a> dan{' '}
+              <a href={localizePath('/start-here/', lang)}>Mula di sini</a>.
+            </p>
+          </>
+        ) : (
+          <>
+            <h2>Read before you join</h2>
+            <p>
+              The team and income figures here are my own results, as CM. They are not a promise of what you will earn.
+              Most people in direct selling earn little or nothing. See <a href="/journey/">My Journey</a>,{' '}
+              <a href="/disclosure/">Disclosure</a> and <a href="/start-here/">Start here</a>.
+            </p>
+          </>
+        )
+      }
+    </div>
   </div>
 </Base>

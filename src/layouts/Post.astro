@@ -1,42 +1,47 @@
 ---
 import Base from './Base.astro';
 import PostCta from '../components/PostCta.astro';
-import { categoryLabel, postPath, site } from '../config';
-import type { CollectionEntry } from 'astro:content';
+import { postPath, site } from '../config';
+import { dateLocale, getLang, localizePath } from '../i18n/lang';
+import { getCategoryLabel, getSiteCopy, t } from '../i18n/ui';
+import type { BlogPost } from '../lib/posts';
 
 interface Props {
-  post: CollectionEntry<'blog'>;
+  post: BlogPost;
 }
 
 const { post } = Astro.props;
 const { title, description, date, updated, category, showDisclosure } = post.data;
+const lang = getLang(Astro.url.pathname);
+const copy = t(lang);
+const text = getSiteCopy(lang);
 
-const dateFmt = new Intl.DateTimeFormat('en-GB', {
+const dateFmt = new Intl.DateTimeFormat(dateLocale(lang), {
   day: 'numeric',
   month: 'short',
   year: 'numeric',
 });
 ---
 
-<Base title={title} description={description} path={postPath(post)}>
+<Base title={title} description={description} path={postPath(post, lang)}>
   <article>
     <header class="post-header wrap">
-      <p class="kicker">{categoryLabel(category)}</p>
+      <p class="kicker">{getCategoryLabel(category, lang)}</p>
       <h1 class="display">{title}</h1>
       <div class="post-byline">
-        <span>By <a href="/about/">{site.author}</a></span>
+        <span>{copy.by} <a href={localizePath('/about/', lang)}>{site.author}</a></span>
         <span aria-hidden="true">·</span>
         <time datetime={date.toISOString()}>{dateFmt.format(date)}</time>
         {
           updated && (
             <>
               <span aria-hidden="true">·</span>
-              <span>Updated {dateFmt.format(updated)}</span>
+              <span>{copy.updated} {dateFmt.format(updated)}</span>
             </>
           )
         }
       </div>
-      {showDisclosure && <p class="disclosure">{site.disclosureLine}</p>}
+      {showDisclosure && <p class="disclosure">{copy.postDisclosure}</p>}
     </header>
 
     <div class="wrap prose">

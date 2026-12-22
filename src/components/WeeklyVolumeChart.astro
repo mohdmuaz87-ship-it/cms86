@@ -1,0 +1,120 @@
+---
+import { weeklyTeamVolume, weeklyVolumeChartMax, weeklyVolumePeak } from '../data/stats';
+import { getLang } from '../i18n/lang';
+import { formatWeek } from '../i18n/stats';
+
+const lang = getLang(Astro.url.pathname);
+const ms = lang === 'ms';
+const axisTicks = [0, 20000, 40000, 60000, 80000, 100000, 120000];
+
+const copy = ms
+  ? {
+      axis: 'Volume team minggu tu',
+      peak: 'Paling tinggi',
+      idle: 'Gerakkan kursor atau tekan satu minggu untuk tengok volume minggu tu.',
+    }
+  : {
+      axis: 'Team volume that week',
+      peak: 'Peak',
+      idle: 'Hover or tap a week to see that week’s volume.',
+    };
+
+function formatVolumeTick(value: number) {
+  if (value === 0) return '0';
+  return `${value / 1000}k`;
+}
+
+function monthTick(week: string) {
+  const date = new Date(`${week}T00:00:00Z`);
+  if (date.getUTCDate() > 7) return null;
+  const month = new Intl.DateTimeFormat(ms ? 'ms-MY' : 'en-GB', {
+    month: 'short',
+    timeZone: 'UTC',
+  }).format(date);
+  return { month, year: String(date.getUTCFullYear()) };
+}
+
+const peakLabel = new Intl.NumberFormat(ms ? 'ms-MY' : 'en-GB').format(weeklyVolumePeak.volume);
+
+const chartLabel = ms
+  ? `Carta bar volume mingguan team. Paling tinggi ${peakLabel} pada minggu ${formatWeek(weeklyVolumePeak.week, lang)}.`
+  : `Bar chart of weekly team volume. The peak is ${peakLabel} in the week of ${formatWeek(weeklyVolumePeak.week, lang)}.`;
+---
+
+<div
+  class="weekly-chart"
+  data-readout
+  data-idle={copy.idle}
+  role="group"
+  aria-label={chartLabel}
+>
+  <div class="weekly-chart-head">
+    <p class="weekly-chart-axis-label">{copy.axis}</p>
+    <p class="weekly-chart-peak-chip">
+      {copy.peak} {peakLabel} · {ms ? 'minggu' : 'week of'} {formatWeek(weeklyVolumePeak.week, lang)}
+    </p>
+  </div>
+
+  <div class="weekly-chart-readout" aria-live="polite">
+    <p class="weekly-chart-readout-week" data-readout-week>{copy.idle}</p>
+    <p class="weekly-chart-readout-meta" data-readout-meta hidden></p>
+    <p class="weekly-chart-readout-total" data-readout-total hidden></p>
+  </div>
+
+  <div class="weekly-chart-frame">
+    <div class="weekly-chart-yaxis is-volume" aria-hidden="true">
+      {
+        axisTicks
+          .slice()
+          .reverse()
+          .map((tick) => <span>{formatVolumeTick(tick)}</span>)
+      }
+    </div>
+
+    <div class="weekly-chart-scroll" tabindex="0">
+      <div class="weekly-chart-plot is-volume" style={`--weeks: ${weeklyTeamVolume.length}`}>
+        <div class="weekly-chart-grid" aria-hidden="true">
+          {axisTicks.map((tick) => <span style={`bottom: ${(tick / weeklyVolumeChartMax) * 100}%`}></span>)}
+        </div>
+        <ol class="weekly-chart-bars is-volume">
+          {
+            weeklyTeamVolume.map((row, index) => {
+              const isPeak = row.week === weeklyVolumePeak.week;
+              const height = (row.volume / weeklyVolumeChartMax) * 100;
+              const value = new Intl.NumberFormat(ms ? 'ms-MY' : 'en-GB').format(row.volume);
+              const week = formatWeek(row.week, lang);
+              const meta = `Volume ${value}`;
+              const label = `${week}: ${meta}`;
+              const tick = monthTick(row.week);
+              return (
+                <li
+                  class:list={['weekly-chart-col', { 'is-peak': isPeak }]}
+                  tabindex={index === 0 ? 0 : -1}
+                  aria-label={label}
+                  data-week={week}
+                  data-meta={meta}
+                >
+                  <span class="weekly-chart-bar" style={`height: ${height}%`}>
+                    <span class="weekly-chart-seg is-volume" style="height: 100%"></span>
+                  </span>
+                  <span class="weekly-chart-tick">
+                    {tick && (
+                      <>
+                        <span>{tick.month}</span>
+                        <span class="weekly-chart-tick-year">{tick.year}</span>
+                      </>
+                    )}
+                  </span>
+                </li>
+              );
+            })
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import '../scripts/weekly-chart-readout';
+</script>

@@ -3,16 +3,21 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import StatsBoxes from '../components/StatsBoxes.astro';
 import CategoryDoors from '../components/CategoryDoors.astro';
+import ProductSimulator from '../components/ProductSimulator.astro';
 import PostList from '../components/PostList.astro';
 import { site } from '../config';
 import { getPosts } from '../lib/posts';
+import { getLang, localizePath } from '../i18n/lang';
+import { getSiteCopy } from '../i18n/ui';
 
-const posts = await getPosts();
+const lang = getLang(Astro.url.pathname);
+const posts = await getPosts(lang);
 ---
 
-<Base title={site.name} description={site.positioning} path="/" home>
+<Base title={site.name} description={getSiteCopy(lang).positioning} path={localizePath('/', lang)} home>
   <Hero />
   <StatsBoxes />
+  <ProductSimulator />
   <CategoryDoors />
   <PostList posts={posts} />
 </Base>

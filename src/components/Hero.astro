@@ -1,28 +1,27 @@
 ---
-import { site, whatsappHref } from '../config';
+import { whatsappHref } from '../config';
+import { getLang, localizePath } from '../i18n/lang';
+import { getSiteCopy, t } from '../i18n/ui';
 
-const chatHref = whatsappHref(
-  `Hi Muaz, I found Cyphreme and want to know more about your journey.`,
-);
+const lang = getLang(Astro.url.pathname);
+const copy = t(lang);
+const text = getSiteCopy(lang);
+const chatHref = whatsappHref(text.chatMessage);
 ---
 
-<section class="hero" aria-label="Introduction">
+<section class="hero" aria-label={copy.introduction}>
   <div class="hero-wallpaper" aria-hidden="true">
     <img src="/hero-wallpaper.jpg" alt="" width="1920" height="1080" decoding="async" />
   </div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-inner">
-    <p class="kicker">{site.name} by {site.author}</p>
-    <h1 class="display">{site.positioning}</h1>
-    <p class="hero-lead">
-      A personal blog about three years of building leads and a team online — what TikTok and Meta
-      taught me, and how SEO and AI search are the next chapter.
-    </p>
+    <h1 class="display">{text.positioning}</h1>
+    <p class="hero-lead">{text.heroLead}</p>
     <div class="hero-actions">
       <a class="btn" href={chatHref} rel="noopener noreferrer" target="_blank">
-        {site.webinarCta}
+        {text.webinarCta}
       </a>
-      <a class="btn btn-ghost" href="/start-here/">Start here</a>
+      <a class="btn btn-ghost" href={localizePath('/start-here/', lang)}>{copy.startHere}</a>
     </div>
   </div>
 </section>

@@ -1,28 +1,45 @@
 ---
-import { categories } from '../config';
+import { getLang } from '../i18n/lang';
+import { getCategories, t } from '../i18n/ui';
 
-const icons: Record<(typeof categories)[number]['slug'], string> = {
+const lang = getLang(Astro.url.pathname);
+const copy = t(lang);
+const categories = getCategories(lang);
+
+const icons: Record<string, string> = {
   journey: 'M4.25 13.75h3.25l2.1-4.25 2.35 6 2.4-5.25H15.5',
-  tiktok: 'M10 3.5v8.25a2.75 2.75 0 1 1-2.1-2.67V6.4A5 5 0 0 0 14.5 5.2V7.1A7.1 7.1 0 0 1 12 6.55V14',
-  meta: 'M6.5 12.5c1.2 1.4 2.6 2.1 4 2.1s2.8-.7 4-2.1M5.5 8.2c.9-2.4 2.5-3.7 4.5-3.7s3.6 1.3 4.5 3.7',
-  seo: 'M8.5 13.75a4.25 4.25 0 1 0 0-8.5 4.25 4.25 0 0 0 0 8.5Zm5.75 1.5-2.6-2.6',
+  achievement: 'M9.5 3.5l1.7 3.5 3.8.5-2.8 2.7.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.7 3.8-.5z',
+  'marketing-strategy': 'M4 14.5 8 10l3 2.5 4.5-6M12 6.5h3.5V10',
+  'team-building':
+    'M7 8.2a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2Zm5.5 0a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM3.5 15c.3-2.4 1.7-3.8 3.5-3.8s3.2 1.4 3.5 3.8M11 11.6c1.6.1 2.8 1.3 3.1 3.4',
+};
+
+const backgrounds: Record<string, string> = {
+  journey: '/categories/journey.jpg',
+  achievement: '/categories/achievement.jpg',
+  'marketing-strategy': '/categories/marketing-strategy.jpg',
+  'team-building': '/categories/team-building.jpg',
 };
 ---
 
 <section class="section section-sky" aria-labelledby="categories-heading">
   <div class="wrap-wide">
     <div class="section-head">
-      <p class="kicker">Browse</p>
-      <h2 id="categories-heading">Blog categories</h2>
+      <p class="kicker">{copy.browse}</p>
+      <h2 id="categories-heading">{copy.blogCategories}</h2>
       <p>
-        Journey first, then the channels: TikTok, Meta, and SEO &amp; AI search — how each brought leads
-        and agent conversations.
+        {copy.categoriesIntro}
       </p>
     </div>
     <div class="category-grid">
       {
         categories.map((cat) => (
           <a class="category-door" href={cat.href} data-slug={cat.slug}>
+            <span
+              class="category-door-bg"
+              aria-hidden="true"
+              style={`background-image: url('${backgrounds[cat.slug]}')`}
+            />
             <span class="category-door-mark" aria-hidden="true">
               <svg
                 viewBox="0 0 19 19"
@@ -39,7 +56,7 @@ const icons: Record<(typeof categories)[number]['slug'], string> = {
               <span class="short">{cat.short}</span>
               <span class="category-door-desc">{cat.description}</span>
               <span class="category-door-cue">
-                View posts <span aria-hidden="true">→</span>
+                {copy.viewPosts} <span aria-hidden="true">→</span>
               </span>
             </span>
           </a>

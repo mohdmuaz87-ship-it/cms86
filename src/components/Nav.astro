@@ -1,39 +1,98 @@
 ---
 import { site, whatsappHref } from '../config';
+import { alternatePath, getLang, localizePath } from '../i18n/lang';
+import { getSiteCopy, t } from '../i18n/ui';
 
 const path = Astro.url.pathname;
+const lang = getLang(path);
+const copy = t(lang);
+const text = getSiteCopy(lang);
 
-const links = [
-  { href: '/journey/', label: 'My journey' },
-  { href: '/tiktok/', label: 'TikTok' },
-  { href: '/meta/', label: 'Meta' },
-  { href: '/seo/', label: 'SEO & AI' },
-  { href: '/about/', label: 'About' },
+const journeyLinks = [
+  { href: localizePath('/journey/', lang), label: lang === 'ms' ? 'Perjalanan' : 'Journey' },
+  { href: localizePath('/achievement/', lang), label: lang === 'ms' ? 'Pencapaian' : 'Achievement' },
+  {
+    href: localizePath('/marketing-strategy/', lang),
+    label: lang === 'ms' ? 'Strategi pemasaran' : 'Marketing strategy',
+  },
+  {
+    href: localizePath('/team-building/', lang),
+    label: lang === 'ms' ? 'Pembinaan pasukan' : 'Team building',
+  },
 ];
 
-const webinarHref = whatsappHref(
-  `Hi Muaz, I found Cyphreme and want to know more about your journey.`,
-);
+const links = [
+  { href: localizePath('/stats/', lang), label: copy.stats },
+  { href: localizePath('/about/', lang), label: copy.about },
+];
+
+const webinarHref = whatsappHref(text.chatMessage);
 
 function isCurrent(href: string) {
   return path === href || path.startsWith(href);
 }
+
+const journeyCurrent = journeyLinks.some((link) => isCurrent(link.href));
+const enHref = alternatePath(path, 'en');
+const bmHref = alternatePath(path, 'ms');
 ---
 
 <header class="site-header">
   <div class="nav-inner">
-    <a class="wordmark" href="/">{site.name}</a>
+    <a class="wordmark" href={localizePath('/', lang)}>{site.name}</a>
     <button
       class="nav-toggle"
       type="button"
       id="nav-toggle"
       aria-expanded="false"
       aria-controls="primary-nav"
-      aria-label="Menu"
+      aria-label={copy.menu}
     >
       <span class="nav-toggle-icon" aria-hidden="true"></span>
     </button>
-    <nav class="nav-links" id="primary-nav" aria-label="Primary">
+    <nav class="lang-switch" aria-label={copy.language} data-lang-switch>
+      <a
+        href={enHref}
+        hreflang="en"
+        lang="en"
+        aria-label={copy.english}
+        aria-current={lang === 'en' ? 'true' : undefined}
+        class:list={['lang-option', { 'is-active': lang === 'en' }]}
+        data-lang-link
+      >
+        EN
+      </a>
+      <span class="lang-divider" aria-hidden="true">|</span>
+      <a
+        href={bmHref}
+        hreflang="ms"
+        lang="ms"
+        aria-label={copy.malay}
+        aria-current={lang === 'ms' ? 'true' : undefined}
+        class:list={['lang-option', { 'is-active': lang === 'ms' }]}
+        data-lang-link
+      >
+        BM
+      </a>
+    </nav>
+    <nav class="nav-links" id="primary-nav" aria-label={copy.primaryNav}>
+      <details class="nav-dropdown" id="journey-menu">
+        <summary class:list={['nav-dropdown-toggle', { 'is-current': journeyCurrent }]}>
+          {copy.myJourney}
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+            <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+        <div class="nav-dropdown-menu">
+          {
+            journeyLinks.map((link) => (
+              <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+                {link.label}
+              </a>
+            ))
+          }
+        </div>
+      </details>
       {
         links.map((link) => (
           <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
@@ -42,7 +101,7 @@ function isCurrent(href: string) {
         ))
       }
       <a class="btn nav-cta" href={webinarHref} rel="noopener noreferrer" target="_blank">
-        Chat
+        {copy.chat}
       </a>
     </nav>
   </div>
@@ -58,4 +117,24 @@ function isCurrent(href: string) {
       nav.classList.toggle('is-open', !open);
     });
   }
+
+  const journeyMenu = document.getElementById('journey-menu');
+  if (journeyMenu instanceof HTMLDetailsElement) {
+    document.addEventListener('click', (event) => {
+      if (!journeyMenu.open) return;
+      if (event.target instanceof Node && journeyMenu.contains(event.target)) return;
+      journeyMenu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && journeyMenu.open) {
+        journeyMenu.open = false;
+        journeyMenu.querySelector('summary')?.focus();
+      }
+    });
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((link) => {
+    const base = link.getAttribute('href') || '/';
+    link.href = `${base}${window.location.search}${window.location.hash}`;
+  });
 </script>

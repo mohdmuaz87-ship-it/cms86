@@ -1,46 +1,85 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site, whatsappHref } from '../config';
+import { getLang, localizePath } from '../i18n/lang';
+import { getSiteCopy } from '../i18n/ui';
+
+const lang = getLang(Astro.url.pathname);
+const ms = lang === 'ms';
 
 const href = whatsappHref(
-  `Hi Muaz, I found Cyphreme and want to talk about your journey and next steps.`,
+  ms
+    ? 'Hai CM, saya terjumpa CMS86 dan ingin berbual tentang perjalanan anda serta langkah seterusnya.'
+    : 'Hi CM, I found CMS86 and want to talk about your journey and next steps.',
 );
 ---
 
 <Base
-  title="Talk with me"
-  description="Message Muaz about the Cyphreme journey — TikTok, Meta, SEO and AI search for leads and agents."
-  path="/webinar/"
+  title={ms ? 'Berbual dengan saya' : 'Talk with me'}
+  description={
+    ms
+      ? 'Hantar mesej kepada CM tentang perjalanan CMS86 sejak Julai 2023.'
+      : 'Message CM about the CMS86 journey since July 2023.'
+  }
+  path={localizePath('/webinar/', lang)}
 >
   <header class="page-hero wrap">
-    <p class="kicker">Next step</p>
-    <h1 class="display">Talk through the journey</h1>
+    <p class="kicker">{ms ? 'Langkah seterusnya' : 'Next step'}</p>
+    <h1 class="display">{ms ? 'Bincangkan perjalanan ini' : 'Talk through the journey'}</h1>
     <p class="muted">
-      Free chat on WhatsApp. Ask how TikTok, Meta, and search fit a lead and agent path — with clear
-      disclosure, no income promises.
+      {
+        ms
+          ? 'Sembang percuma di WhatsApp. Tanya tentang perjalanan sejak Julai 2023 — dengan pendedahan yang jelas, tanpa janji pendapatan.'
+          : 'Free chat on WhatsApp. Ask about the journey since July 2023 — with clear disclosure, no income promises.'
+      }
     </p>
   </header>
 
   <div class="wrap prose" style="padding-bottom: 1rem;">
     <p class="disclosure" style="margin-top: 0;">
-      I am an independent distributor for a direct-selling company and can earn if you buy or join.
-      Most people in direct selling earn little or nothing. You do not have to buy or join anything to
-      message me. I will answer honestly about methods and limits.
+      {
+        ms
+          ? 'Saya ialah pengedar bebas bagi sebuah syarikat jualan langsung dan boleh memperoleh pendapatan jika anda membeli atau menyertai. Kebanyakan orang dalam jualan langsung memperoleh sedikit atau langsung tiada pendapatan. Anda tidak perlu membeli atau menyertai apa-apa untuk menghantar mesej kepada saya. Saya akan menjawab dengan jujur tentang kaedah dan batasannya.'
+          : 'I am an independent distributor for a direct-selling company and can earn if you buy or join. Most people in direct selling earn little or nothing. You do not have to buy or join anything to message me. I will answer honestly about methods and limits.'
+      }
     </p>
 
-    <h2>What we can cover</h2>
-    <ul>
-      <li>How I used TikTok and Meta over three years</li>
-      <li>How I separate customer leads from agent conversations</li>
-      <li>Why I am adding SEO and AI search on Cyphreme</li>
-    </ul>
+    {
+      ms ? (
+        <>
+          <h2>Perkara yang boleh kita bincangkan</h2>
+          <ul>
+            <li>Bagaimana saya memulakan pemasaran rangkaian pada Julai 2023</li>
+            <li>Bagaimana saya mengasingkan perbualan dengan pelanggan daripada perbualan dengan rakan niaga</li>
+            <li>Bagaimana rakan niaga mula menyertai, serta apa yang dimaksudkan dan tidak dimaksudkan oleh Jun 2026</li>
+          </ul>
+        </>
+      ) : (
+        <>
+          <h2>What we can cover</h2>
+          <ul>
+            <li>How I started network marketing in July 2023</li>
+            <li>How I separate customer conversations from partner conversations</li>
+            <li>How partners started joining, and what June 2026 did and did not mean</li>
+          </ul>
+        </>
+      )
+    }
   </div>
 
   <div class="wrap" style="padding-bottom: 3.5rem;">
-    <aside class="post-cta" aria-label="Message">
-      <h2>{site.webinarCta}</h2>
-      <p>I will reply with time for a chat. No pressure to buy or join.</p>
-      <a class="btn" href={href} rel="noopener noreferrer" target="_blank">Message on WhatsApp</a>
+    <aside class="post-cta" aria-label={ms ? 'Mesej' : 'Message'}>
+      <h2>{getSiteCopy(lang).webinarCta}</h2>
+      <p>
+        {
+          ms
+            ? 'Saya akan membalas dengan masa untuk berbual. Tiada tekanan untuk membeli atau menyertai.'
+            : 'I will reply with time for a chat. No pressure to buy or join.'
+        }
+      </p>
+      <a class="btn" href={href} rel="noopener noreferrer" target="_blank">
+        {ms ? 'Hantar mesej di WhatsApp' : 'Message on WhatsApp'}
+      </a>
     </aside>
   </div>
 </Base>

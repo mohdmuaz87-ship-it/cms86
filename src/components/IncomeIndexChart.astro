@@ -1,0 +1,81 @@
+---
+import { incomeIndexChartMax, incomeIndexPeak, monthlyIncomeIndex, typicalMonthIndex } from '../data/stats';
+import { getLang } from '../i18n/lang';
+import { formatMonth, formatMonthShort } from '../i18n/stats';
+
+const lang = getLang(Astro.url.pathname);
+const ms = lang === 'ms';
+const typicalPct = (typicalMonthIndex / incomeIndexChartMax) * 100;
+const axisTicks = Array.from({ length: incomeIndexChartMax / 100 + 1 }, (_, i) => i * 100);
+
+const copy = ms
+  ? {
+      axis: 'Indeks, bulan biasa = 100',
+      typical: 'Bulan biasa · 100',
+      peak: 'Paling tinggi',
+    }
+  : {
+      axis: 'Index, typical month = 100',
+      typical: 'Typical month · 100',
+      peak: 'Peak',
+    };
+
+const series = monthlyIncomeIndex
+  .map((row) => `${formatMonth(row.month, lang)} ${row.index}`)
+  .join(', ');
+
+const chartLabel = ms
+  ? `Carta bar mendatar income bulanan aku berbanding bulan biasa. Bulan biasa ialah 100. ${series}. Jun 2026 paling tinggi, ${incomeIndexPeak.index}.`
+  : `Horizontal bar chart of monthly income compared with a typical month. A typical month is 100. ${series}. June 2026 is the peak at ${incomeIndexPeak.index}.`;
+---
+
+<div class="income-index-chart" role="img" aria-label={chartLabel}>
+  <p class="income-index-axis-label">{copy.axis}</p>
+  <div class="income-index-plot">
+    <div class="income-index-scale" aria-hidden="true">
+      <span></span>
+      <div class="income-index-scale-track">
+        {
+          axisTicks.map((tick) => (
+            <span
+              class:list={['income-index-tick', { 'is-typical': tick === typicalMonthIndex, 'is-end': tick === 0 || tick === incomeIndexChartMax }]}
+              style={`left: ${(tick / incomeIndexChartMax) * 100}%`}
+            >
+              {tick}
+            </span>
+          ))
+        }
+      </div>
+      <span></span>
+    </div>
+
+    <div class="income-index-body">
+      <ol class="income-index-rows">
+        {
+          monthlyIncomeIndex.map((row) => {
+            const isPeak = row.month === incomeIndexPeak.month;
+            const isTypical = row.index === typicalMonthIndex;
+            const width = (row.index / incomeIndexChartMax) * 100;
+            return (
+              <li class:list={['income-index-row', { 'is-peak': isPeak, 'is-typical': isTypical }]}>
+                <span class="income-index-month">
+                  <span class="income-index-month-full">{formatMonth(row.month, lang)}</span>
+                  <span class="income-index-month-short">{formatMonthShort(row.month, lang)}</span>
+                  {isPeak && <span class="income-index-peak-tag">{copy.peak}</span>}
+                </span>
+                <span class="income-index-track">
+                  <span class="income-index-bar" style={`width: ${width}%`}></span>
+                </span>
+                <span class="income-index-value">{row.index}</span>
+              </li>
+            );
+          })
+        }
+      </ol>
+      <span class="income-index-marker-layer" aria-hidden="true">
+        <span class="income-index-typical-line" style={`left: ${typicalPct}%`}></span>
+      </span>
+    </div>
+    <p class="income-index-typical-note">{copy.typical}</p>
+  </div>
+</div>

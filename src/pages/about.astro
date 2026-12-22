@@ -1,53 +1,104 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site, whatsappHref } from '../config';
+import { getLang, localizePath } from '../i18n/lang';
+
+const lang = getLang(Astro.url.pathname);
+const ms = lang === 'ms';
 
 const href = whatsappHref(
-  `Hi Muaz, I read your About page on Cyphreme and want to know more.`,
+  ms
+    ? 'Hai CM, saya membaca halaman Tentang anda di CMS86 dan ingin mengetahui lebih lanjut.'
+    : 'Hi CM, I read your About page on CMS86 and want to know more.',
 );
 ---
 
 <Base
-  title="About"
-  description={`Who ${site.author} is, the Cyphreme journey across TikTok, Meta, SEO and AI search, and how he earns.`}
-  path="/about/"
+  title={ms ? 'Tentang' : 'About'}
+  description={
+    ms
+      ? `Siapa ${site.author}, perjalanan CMS86 sejak Julai 2023, dan cara beliau memperoleh pendapatan.`
+      : `Who ${site.author} is, the CMS86 journey since July 2023, and how he earns.`
+  }
+  path={localizePath('/about/', lang)}
 >
   <header class="page-hero wrap">
-    <p class="kicker">About</p>
+    <p class="kicker">{ms ? 'Tentang' : 'About'}</p>
     <h1 class="display">{site.author}</h1>
     <p class="muted">
-      I write about getting leads and agents online — three years of TikTok and Meta, and a new chapter
-      with SEO and AI search.
+      {
+        ms
+          ? 'Saya menulis tentang usaha membina pasukan jualan langsung sejak Julai 2023, termasuk bulan-bulan yang sunyi dan hasil sepanjang perjalanan itu.'
+          : 'I write about building a direct-selling team since July 2023, including the quiet months and the results along the way.'
+      }
     </p>
   </header>
 
   <div class="wrap prose" style="padding-bottom: 3rem;">
-    <h2>What Cyphreme is</h2>
-    <p>
-      {site.name} is my personal site. It is the home for the journey: how I used short video and Meta
-      to start conversations, and how I am adding search and AI visibility so strangers can find the
-      same answers without living only in the feed.
-    </p>
+    {
+      ms ? (
+        <>
+          <h2>Apa itu {site.name}</h2>
+          <p>
+            {site.name} ialah laman peribadi saya. Ia menjadi tempat untuk perjalanan ini: bagaimana
+            pasukan berkembang sejak Julai 2023, keadaan bulan-bulan yang sunyi, dan apa yang
+            ditunjukkan serta tidak ditunjukkan oleh hasilnya.
+          </p>
 
-    <h2>The last three years</h2>
-    <p>
-      I learned that warm market alone is not enough. TikTok brought attention. Meta held longer
-      chats and tests. Now I am building pages and a public scoreboard so the method can compound.
-    </p>
+          <h2>Sejak Julai 2023</h2>
+          <p>
+            Saya belajar bahawa orang yang sudah saya kenali tidak mencukupi untuk berkembang. Hari ini
+            lebih daripada 1,600 orang berada dalam pasukan saya di seluruh Malaysia, Singapura dan
+            Indonesia.
+          </p>
 
-    <h2>How I earn</h2>
-    <p class="disclosure" style="margin-top: 0;">
-      {site.disclosureLine} Most people in direct selling earn little or nothing. You do not have to
-      buy or join anything to read here or to message me.
-    </p>
+          <h2>Cara saya memperoleh pendapatan</h2>
+          <p class="disclosure" style="margin-top: 0;">
+            Saya ialah pengedar bebas bagi sebuah syarikat jualan langsung dan boleh memperoleh
+            pendapatan daripada jualan. Kebanyakan orang dalam jualan langsung memperoleh sedikit atau
+            langsung tiada pendapatan. Anda tidak perlu membeli atau menyertai apa-apa untuk membaca di
+            sini atau untuk menghantar mesej kepada saya.
+          </p>
 
-    <h2>Talk to me</h2>
-    <p>
-      If you want to walk through how this journey might apply to your own lead flow, message me on
-      WhatsApp.
-    </p>
-    <p>
-      <a class="btn" href={href} rel="noopener noreferrer" target="_blank">Message on WhatsApp</a>
-    </p>
+          <h2>Berbual dengan saya</h2>
+          <p>
+            Jika anda mahu membincangkan bagaimana perjalanan ini mungkin berkaitan dengan aliran
+            prospek anda sendiri, hantar mesej kepada saya di WhatsApp.
+          </p>
+          <p>
+            <a class="btn" href={href} rel="noopener noreferrer" target="_blank">Hantar mesej di WhatsApp</a>
+          </p>
+        </>
+      ) : (
+        <>
+          <h2>What {site.name} is</h2>
+          <p>
+            {site.name} is my personal site. It is the home for the journey: how the team grew from July
+            2023, what the quiet months were like, and what the results do and do not say.
+          </p>
+
+          <h2>Since July 2023</h2>
+          <p>
+            I learned that the people I already knew were not enough to grow. Today more than 1,600 people
+            sit in my team across Malaysia, Singapore and Indonesia.
+          </p>
+
+          <h2>How I earn</h2>
+          <p class="disclosure" style="margin-top: 0;">
+            {site.disclosureLine} Most people in direct selling earn little or nothing. You do not have to
+            buy or join anything to read here or to message me.
+          </p>
+
+          <h2>Talk to me</h2>
+          <p>
+            If you want to walk through how this journey might apply to your own lead flow, message me on
+            WhatsApp.
+          </p>
+          <p>
+            <a class="btn" href={href} rel="noopener noreferrer" target="_blank">Message on WhatsApp</a>
+          </p>
+        </>
+      )
+    }
   </div>
 </Base>

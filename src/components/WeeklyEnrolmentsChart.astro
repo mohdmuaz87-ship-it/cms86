@@ -1,0 +1,143 @@
+---
+import {
+  weeklyEnrolmentChartMax,
+  weeklyEnrolmentPeak,
+  weeklyEnrolments,
+} from '../data/stats';
+import { getLang } from '../i18n/lang';
+import { formatWeek, formatWeekTick } from '../i18n/stats';
+
+const lang = getLang(Astro.url.pathname);
+const ms = lang === 'ms';
+const peakTotal = weeklyEnrolmentPeak.partners + weeklyEnrolmentPeak.customers;
+const axisTicks = [0, 20, 40, 60, 80];
+
+const copy = ms
+  ? {
+      axis: 'Orang join minggu tu',
+      partners: 'Brand Partner',
+      customers: 'Customer',
+      peak: 'Paling ramai',
+      idle: 'Gerakkan kursor atau tekan satu minggu untuk tengok berapa orang join.',
+    }
+  : {
+      axis: 'People who joined that week',
+      partners: 'Brand Partners',
+      customers: 'Customers',
+      peak: 'Busiest week',
+      idle: 'Hover or tap a week to see how many people joined.',
+    };
+
+function tickLabel(week: string, index: number) {
+  const date = new Date(`${week}T00:00:00Z`);
+  const month = date.getUTCMonth();
+  const day = date.getUTCDate();
+  const isQuarterStart = day <= 7 && month % 3 === 0;
+  if (index === 0 || isQuarterStart) return formatWeekTick(week, lang);
+  return '';
+}
+
+function partnerCount(count: number) {
+  if (ms) return `${count} Brand Partner`;
+  return `${count} Brand Partner${count === 1 ? '' : 's'}`;
+}
+
+function customerCount(count: number) {
+  if (ms) return `${count} customer`;
+  return `${count} customer${count === 1 ? '' : 's'}`;
+}
+
+function joinedCount(count: number) {
+  if (ms) return `${count} orang join`;
+  return count === 1 ? '1 person joined' : `${count} people joined`;
+}
+
+const chartLabel = ms
+  ? `Carta bar pendaftaran mingguan. Bar gelap ialah Brand Partner, bar kelabu ialah customer. Minggu paling ramai ialah ${formatWeek(weeklyEnrolmentPeak.week, lang)}, ${peakTotal} orang.`
+  : `Bar chart of weekly enrolments. Dark bars are Brand Partners and grey bars are customers. The busiest week is ${formatWeek(weeklyEnrolmentPeak.week, lang)}, with ${peakTotal} people.`;
+---
+
+<div
+  class="weekly-chart"
+  data-readout
+  data-idle={copy.idle}
+  role="group"
+  aria-label={chartLabel}
+>
+  <div class="weekly-chart-head">
+    <p class="weekly-chart-axis-label">{copy.axis}</p>
+    <ul class="weekly-chart-legend">
+      <li><span class="weekly-swatch is-partners"></span>{copy.partners}</li>
+      <li><span class="weekly-swatch is-customers"></span>{copy.customers}</li>
+    </ul>
+  </div>
+
+  <div class="weekly-chart-readout" aria-live="polite">
+    <p class="weekly-chart-readout-week" data-readout-week>{copy.idle}</p>
+    <p class="weekly-chart-readout-meta" data-readout-meta hidden></p>
+    <p class="weekly-chart-readout-total" data-readout-total hidden></p>
+  </div>
+
+  <div class="weekly-chart-frame">
+    <div class="weekly-chart-yaxis" aria-hidden="true">
+      {
+        axisTicks
+          .slice()
+          .reverse()
+          .map((tick) => <span>{tick}</span>)
+      }
+    </div>
+
+    <div class="weekly-chart-scroll" tabindex="0">
+      <div class="weekly-chart-plot" style={`--weeks: ${weeklyEnrolments.length}`}>
+        <div class="weekly-chart-grid" aria-hidden="true">
+          {axisTicks.map((tick) => <span style={`bottom: ${(tick / weeklyEnrolmentChartMax) * 100}%`}></span>)}
+        </div>
+        <ol class="weekly-chart-bars is-enrolments">
+          {
+            weeklyEnrolments.map((row, index) => {
+              const total = row.partners + row.customers;
+              const isPeak = row.week === weeklyEnrolmentPeak.week;
+              const height = (total / weeklyEnrolmentChartMax) * 100;
+              const partnerShare = total ? (row.partners / total) * 100 : 0;
+              const customerShare = total ? (row.customers / total) * 100 : 0;
+              const week = formatWeek(row.week, lang);
+              const meta = `${partnerCount(row.partners)}, ${customerCount(row.customers)}`;
+              const totalLabel = joinedCount(total);
+              const label = `${week}: ${meta}. ${totalLabel}.`;
+              return (
+                <li
+                  class:list={['weekly-chart-col', { 'is-peak': isPeak, 'is-empty': total === 0 }]}
+                  tabindex={index === 0 ? 0 : -1}
+                  aria-label={label}
+                  data-week={week}
+                  data-meta={meta}
+                  data-total-label={totalLabel}
+                >
+                  <span class="weekly-chart-bar" style={`height: ${height}%`}>
+                    {row.customers > 0 && (
+                      <span class="weekly-chart-seg is-customers" style={`height: ${customerShare}%`}></span>
+                    )}
+                    {row.partners > 0 && (
+                      <span class="weekly-chart-seg is-partners" style={`height: ${partnerShare}%`}></span>
+                    )}
+                  </span>
+                  <span class="weekly-chart-tick">{tickLabel(row.week, index)}</span>
+                </li>
+              );
+            })
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <p class="weekly-chart-peak-note">
+    {copy.peak}: {peakTotal} · {formatWeek(weeklyEnrolmentPeak.week, lang)}
+    ({weeklyEnrolmentPeak.partners} {copy.partners}, {weeklyEnrolmentPeak.customers} {copy.customers})
+  </p>
+</div>
+
+<script>
+  import '../scripts/weekly-chart-readout';
+</script>

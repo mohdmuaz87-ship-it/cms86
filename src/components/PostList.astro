@@ -1,22 +1,27 @@
 ---
-import { categoryLabel, postPath } from '../config';
-import type { CollectionEntry } from 'astro:content';
+import { postPath } from '../config';
+import { dateLocale, getLang } from '../i18n/lang';
+import { getCategoryLabel, t } from '../i18n/ui';
+import type { BlogPost } from '../lib/posts';
 
 interface Props {
-  posts: CollectionEntry<'blog'>[];
+  posts: BlogPost[];
   heading?: string;
   intro?: string;
   showHead?: boolean;
 }
 
+const lang = getLang(Astro.url.pathname);
+const copy = t(lang);
+
 const {
   posts,
-  heading = 'Latest posts',
-  intro = 'Newest first. Each post ends with a clear next step.',
+  heading = copy.latestPosts,
+  intro = copy.latestIntro,
   showHead = true,
 } = Astro.props;
 
-const dateFmt = new Intl.DateTimeFormat('en-GB', {
+const dateFmt = new Intl.DateTimeFormat(dateLocale(lang), {
   day: 'numeric',
   month: 'short',
   year: 'numeric',
@@ -28,7 +33,7 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', {
     {
       showHead && (
         <div class="section-head">
-          <p class="kicker">Writing</p>
+          <p class="kicker">{copy.writing}</p>
           <h2 id="posts-heading">{heading}</h2>
           {intro && <p>{intro}</p>}
         </div>
@@ -44,7 +49,7 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', {
     <div class="post-list">
       {
         posts.map((post) => (
-          <a class="post-row" href={postPath(post)}>
+          <a class="post-row" href={postPath(post, lang)}>
             <div class="post-thumb">
               <img
                 src={post.data.image}
@@ -57,13 +62,13 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', {
             </div>
             <div class="post-meta">
               <time datetime={post.data.date.toISOString()}>{dateFmt.format(post.data.date)}</time>
-              <div>{categoryLabel(post.data.category)}</div>
+              <div>{getCategoryLabel(post.data.category, lang)}</div>
             </div>
             <div class="post-body">
               <h3 class="post-title">{post.data.title}</h3>
               <p class="post-summary">{post.data.description}</p>
             </div>
-            <span class="read-more">Read more</span>
+            <span class="read-more">{copy.readMore}</span>
           </a>
         ))
       }

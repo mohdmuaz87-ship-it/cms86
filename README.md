@@ -1,6 +1,6 @@
 # Cyphreme
 
-Personal site for Muaz Poh’s three-year journey getting leads and agents — TikTok, Meta, then SEO and AI search.
+Personal site for Muaz Poh’s three-year journey getting leads and agents — TikTok, Meta, then Threads.
 
 ## Setup
 

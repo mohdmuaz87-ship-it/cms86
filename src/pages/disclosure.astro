@@ -1,29 +1,59 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../config';
+import { getLang, localizePath } from '../i18n/lang';
+
+const lang = getLang(Astro.url.pathname);
+const ms = lang === 'ms';
 ---
 
 <Base
-  title="Disclosure"
-  description="How Cyphreme discloses direct-selling activity and earnings."
-  path="/disclosure/"
+  title={ms ? 'Pendedahan' : 'Disclosure'}
+  description={
+    ms
+      ? 'Cara CMS86 mendedahkan aktiviti jualan langsung dan pendapatan.'
+      : 'How CMS86 discloses direct-selling activity and earnings.'
+  }
+  path={localizePath('/disclosure/', lang)}
 >
   <header class="page-hero wrap">
-    <p class="kicker">Legal</p>
-    <h1 class="display">Disclosure</h1>
+    <p class="kicker">{ms ? 'Undang-undang' : 'Legal'}</p>
+    <h1 class="display">{ms ? 'Pendedahan' : 'Disclosure'}</h1>
   </header>
   <div class="wrap prose" style="padding-bottom: 3rem;">
-    <p>
-      I am an independent distributor for a direct-selling company and can earn from sales and from
-      people who join under me.
-    </p>
-    <p>
-      {site.name} is about methods and my journey — TikTok, Meta, SEO and AI search for leads and
-      agents. I make no income claims and no health claims on this site.
-    </p>
-    <p>
-      Most people in direct selling earn little or nothing. You do not have to buy or join anything to
-      read here.
-    </p>
+    {
+      ms ? (
+        <>
+          <p>
+            Saya ialah pengedar bebas bagi sebuah syarikat jualan langsung dan boleh memperoleh
+            pendapatan daripada jualan serta daripada orang yang menyertai di bawah saya.
+          </p>
+          <p>
+            {site.name} ialah tentang perjalanan saya dalam jualan langsung. Sesetengah catatan
+            berkongsi angka pendapatan saya sendiri. Itu ialah hasil saya, bukan ramalan pendapatan
+            anda. Saya tidak membuat sebarang dakwaan kesihatan di laman ini.
+          </p>
+          <p>
+            Kebanyakan orang dalam jualan langsung memperoleh sedikit atau langsung tiada pendapatan.
+            Anda tidak perlu membeli atau menyertai apa-apa untuk membaca di sini.
+          </p>
+        </>
+      ) : (
+        <>
+          <p>
+            I am an independent distributor for a direct-selling company and can earn from sales and from
+            people who join under me.
+          </p>
+          <p>
+            {site.name} is about my journey in direct selling. Some posts share my own income figures. Those
+            are my results, not a forecast of yours. I make no health claims on this site.
+          </p>
+          <p>
+            Most people in direct selling earn little or nothing. You do not have to buy or join anything to
+            read here.
+          </p>
+        </>
+      )
+    }
   </div>
 </Base>

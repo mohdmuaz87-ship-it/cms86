@@ -2,17 +2,19 @@
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/posts';
+import { getLang, localizePath } from '../i18n/lang';
 
 const preferred = [
-  'three-years-getting-leads',
-  'tiktok-for-leads',
-  'meta-for-prospects',
-  'why-seo-and-ai-search',
-  'leads-then-agents',
-  'from-social-to-search',
+  'starting-network-marketing-2023',
+  'customers-before-partners-2024',
+  'quiet-months-2025',
+  'partners-start-joining-2026',
+  'best-month-june-2026',
 ];
 
-const all = await getPosts();
+const lang = getLang(Astro.url.pathname);
+const ms = lang === 'ms';
+const all = await getPosts(lang);
 const byId = new Map(all.map((post) => [post.id, post]));
 const posts = preferred.flatMap((id) => {
   const post = byId.get(id);
@@ -21,21 +23,32 @@ const posts = preferred.flatMap((id) => {
 ---
 
 <Base
-  title="Start here"
-  description="Best first reads on Cyphreme — the three-year journey, then TikTok, Meta, and SEO & AI search."
-  path="/start-here/"
+  title={ms ? 'Mula di sini' : 'Start here'}
+  description={
+    ms
+      ? 'Bacaan pertama yang terbaik di CMS86 — perjalanan dari Julai 2023 hingga Jun 2026.'
+      : 'Best first reads on CMS86 — the journey from July 2023 through June 2026.'
+  }
+  path={localizePath('/start-here/', lang)}
 >
   <header class="page-hero wrap">
-    <p class="kicker">Start here</p>
-    <h1 class="display">Read the journey in order</h1>
+    <p class="kicker">{ms ? 'Mula di sini' : 'Start here'}</p>
+    <h1 class="display">{ms ? 'Baca perjalanan ini mengikut urutan' : 'Read the journey in order'}</h1>
     <p class="muted">
-      Start with the three-year overview, then the channel notes. End with how leads and agents fit
-      together.
+      {
+        ms
+          ? 'Mulakan dengan Julai 2023, kemudian ikuti setiap tahun melalui bulan-bulan yang sunyi, rakan niaga yang menyertai, dan Jun 2026.'
+          : 'Start with July 2023, then follow each year through the quiet months, the partners who joined, and June 2026.'
+      }
     </p>
   </header>
   <PostList
     posts={posts}
-    heading="Best first posts"
-    intro="In this order, unless you already know one channel well."
+    heading={ms ? 'Catatan pertama yang terbaik' : 'Best first posts'}
+    intro={
+      ms
+        ? 'Mengikut urutan ini, dari bulan-bulan pertama hingga Jun 2026.'
+        : 'In this order, from the first months to June 2026.'
+    }
   />
 </Base>

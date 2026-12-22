@@ -1,5 +1,11 @@
 ---
 import { site } from '../config';
+import { getLang, localizePath } from '../i18n/lang';
+import { getSiteCopy, t } from '../i18n/ui';
+
+const lang = getLang(Astro.url.pathname);
+const copy = t(lang);
+const text = getSiteCopy(lang);
 ---
 
 <footer class="site-footer">
@@ -8,14 +14,14 @@ import { site } from '../config';
       <strong style="color: var(--ink); font-family: var(--serif); font-weight: 400; font-size: 1.15rem;">
         {site.name}
       </strong>
-      <p style="margin: 0.35rem 0 0;">{site.tagline} · by {site.author}</p>
+      <p style="margin: 0.35rem 0 0;">{text.tagline}</p>
     </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="/start-here/">Start here</a>
-      <a href="/stats/">Stats</a>
-      <a href="/webinar/">Webinar</a>
-      <a href="/disclosure/">Disclosure</a>
-      <a href="/privacy/">Privacy</a>
+    <nav class="footer-nav" aria-label={copy.footerNav}>
+      <a href={localizePath('/start-here/', lang)}>{copy.startHere}</a>
+      <a href={localizePath('/stats/', lang)}>{copy.stats}</a>
+      <a href={localizePath('/webinar/', lang)}>{copy.webinar}</a>
+      <a href={localizePath('/disclosure/', lang)}>{copy.disclosure}</a>
+      <a href={localizePath('/privacy/', lang)}>{copy.privacy}</a>
     </nav>
   </div>
 </footer>

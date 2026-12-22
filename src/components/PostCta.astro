@@ -1,19 +1,23 @@
 ---
-import { postWhatsappMessage, site, whatsappHref } from '../config';
+import { whatsappHref } from '../config';
+import { getLang } from '../i18n/lang';
+import { getSiteCopy, t } from '../i18n/ui';
 
 interface Props {
   title: string;
 }
 
 const { title } = Astro.props;
-const href = whatsappHref(postWhatsappMessage(title));
+const lang = getLang(Astro.url.pathname);
+const copy = t(lang);
+const text = getSiteCopy(lang);
+const href = whatsappHref(copy.postWhatsapp(title));
 ---
 
-<aside class="post-cta" aria-label="Next step">
-  <h2>{site.webinarCta}</h2>
+<aside class="post-cta" aria-label={copy.nextStep}>
+  <h2>{copy.postCtaHeading}</h2>
   <p>
-    Want the human version of how TikTok, Meta, SEO and AI search fit together for leads and agents?
-    Message me on WhatsApp — no income promises, just a clear conversation.
+    {copy.postCtaBody}
   </p>
-  <a class="btn" href={href} rel="noopener noreferrer" target="_blank">Message on WhatsApp</a>
+  <a class="btn" href={href} rel="noopener noreferrer" target="_blank">{copy.messageWhatsapp}</a>
 </aside>

@@ -1,10 +1,11 @@
 export const site = {
-  name: 'Cyphreme',
-  tagline: 'Leads from content. Agents from clarity.',
-  positioning:
-    'Three years of getting leads and agents — first with TikTok and Meta, now with SEO and AI search.',
-  author: 'Muaz Poh',
-  url: 'https://cyphreme.com',
+  name: 'CMS86',
+  tagline: 'Leads from content.',
+  positioning: 'I develop leaders and ambassadors with MLM and network marketing',
+  heroLead:
+    'Who build their own businesses — and help full-time employees create side income that can support their parents and families — using proven digital-first marketing strategies, within three years.',
+  author: 'CM',
+  url: 'https://autumnal-teal-wildcat-94.hostingersite.com',
   /** Digits only, country code included. Replace before go-live. */
   whatsappNumber: '60000000000',
   webinarCta: 'Message me about the journey',
@@ -15,31 +16,31 @@ export const site = {
 export const categories = [
   {
     slug: 'journey',
-    label: 'My journey',
-    short: 'My journey',
+    label: 'Journey',
+    short: 'Journey',
     href: '/journey/',
-    description: 'Three years of building leads and a team — what I tried, what failed, what stuck.',
+    description: 'How I started in July 2023, including the quiet months and what kept me going.',
   },
   {
-    slug: 'tiktok',
-    label: 'TikTok',
-    short: 'TikTok',
-    href: '/tiktok/',
-    description: 'Short video for attention, trust, and conversations that turn into leads.',
+    slug: 'achievement',
+    label: 'Achievement',
+    short: 'Achievement',
+    href: '/achievement/',
+    description: 'Results from the team, with the ups and downs that sit behind the numbers.',
   },
   {
-    slug: 'meta',
-    label: 'Meta',
-    short: 'Meta',
-    href: '/meta/',
-    description: 'Facebook and Instagram — organic posts, groups, and ads that brought prospects.',
+    slug: 'marketing-strategy',
+    label: 'Marketing strategy',
+    short: 'Marketing strategy',
+    href: '/marketing-strategy/',
+    description: 'How I talk to customers and partners, and what I learned about reaching people.',
   },
   {
-    slug: 'seo',
-    label: 'SEO & AI search',
-    short: 'SEO & AI',
-    href: '/seo/',
-    description: 'Search and AI answers as the next channel for leads and agents.',
+    slug: 'team-building',
+    label: 'Team building',
+    short: 'Team building',
+    href: '/team-building/',
+    description: 'How partners joined, how leaders grew, and what helps a team stay.',
   },
 ] as const;
 
@@ -49,8 +50,12 @@ export function categoryLabel(slug: string) {
   return categories.find((c) => c.slug === slug)?.short ?? slug;
 }
 
-export function postPath(post: { id: string; data: { category: string } }) {
-  return `/${post.data.category}/${post.id}/`;
+export function postPath(
+  post: { id: string; data: { category: string } },
+  lang: 'en' | 'ms' = 'en',
+) {
+  const prefix = lang === 'ms' ? '/bm' : '';
+  return `${prefix}/${post.data.category}/${post.id}/`;
 }
 
 export function whatsappHref(message: string) {
@@ -59,5 +64,5 @@ export function whatsappHref(message: string) {
 }
 
 export function postWhatsappMessage(title: string) {
-  return `Hi Muaz, I read “${title}” on Cyphreme and want to know more about your journey.`;
+  return `Hi CM, I read “${title}” on CMS86 and want to know more about your journey.`;
 }

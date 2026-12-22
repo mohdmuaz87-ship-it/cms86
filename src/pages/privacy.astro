@@ -1,42 +1,87 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../config';
+import { getLang, localizePath } from '../i18n/lang';
+
+const lang = getLang(Astro.url.pathname);
+const ms = lang === 'ms';
 ---
 
 <Base
-  title="Privacy"
-  description="How Cyphreme uses emails, phone numbers, and WhatsApp messages."
-  path="/privacy/"
+  title={ms ? 'Privasi' : 'Privacy'}
+  description={
+    ms
+      ? 'Cara CMS86 menggunakan e-mel, nombor telefon dan mesej WhatsApp.'
+      : 'How CMS86 uses emails, phone numbers, and WhatsApp messages.'
+  }
+  path={localizePath('/privacy/', lang)}
 >
   <header class="page-hero wrap">
-    <p class="kicker">Legal</p>
-    <h1 class="display">Privacy</h1>
+    <p class="kicker">{ms ? 'Undang-undang' : 'Legal'}</p>
+    <h1 class="display">{ms ? 'Privasi' : 'Privacy'}</h1>
   </header>
   <div class="wrap prose" style="padding-bottom: 3rem;">
-    <p>
-      {site.name} is run by {site.author}. This page explains how contact details are used when you
-      reach out.
-    </p>
-    <h2>WhatsApp</h2>
-    <p>
-      When you tap a WhatsApp button on this site, you open a chat with me using a prefilled message.
-      Your WhatsApp number and message are handled by WhatsApp under its own terms. I use your
-      messages to answer questions about the journey, or follow up if you ask me to.
-    </p>
-    <h2>Email and forms</h2>
-    <p>
-      If you later join an email list, I will use your name, email, and WhatsApp number only to send
-      what you asked for and related updates. I will not sell your details.
-    </p>
-    <h2>Analytics</h2>
-    <p>
-      The site may use privacy-respecting analytics (for example Google Analytics 4) to see which
-      pages help readers. Screenshots shared in journey posts blur personal data.
-    </p>
-    <h2>Contact</h2>
-    <p>
-      Questions about this policy: message me via the WhatsApp links on the site, or use the contact
-      details I share after you write.
-    </p>
+    {
+      ms ? (
+        <>
+          <p>
+            {site.name} dikendalikan oleh {site.author}. Halaman ini menerangkan cara butiran hubungan
+            digunakan apabila anda menghubungi saya.
+          </p>
+          <h2>WhatsApp</h2>
+          <p>
+            Apabila anda menekan butang WhatsApp di laman ini, anda membuka sembang dengan saya
+            menggunakan mesej yang telah diisi terlebih dahulu. Nombor WhatsApp dan mesej anda
+            dikendalikan oleh WhatsApp di bawah terma mereka sendiri. Saya menggunakan mesej anda untuk
+            menjawab soalan tentang perjalanan ini, atau untuk membuat susulan jika anda memintanya.
+          </p>
+          <h2>E-mel dan borang</h2>
+          <p>
+            Jika anda kemudian menyertai senarai e-mel, saya akan menggunakan nama, e-mel dan nombor
+            WhatsApp anda hanya untuk menghantar apa yang anda minta dan kemas kini yang berkaitan. Saya
+            tidak akan menjual butiran anda.
+          </p>
+          <h2>Analitik</h2>
+          <p>
+            Laman ini mungkin menggunakan analitik yang menghormati privasi (contohnya Google Analytics
+            4) untuk melihat halaman mana yang membantu pembaca. Tangkapan skrin yang dikongsi dalam
+            catatan perjalanan mengaburkan data peribadi.
+          </p>
+          <h2>Hubungi</h2>
+          <p>
+            Soalan tentang dasar ini: hantar mesej kepada saya melalui pautan WhatsApp di laman ini,
+            atau gunakan butiran hubungan yang saya kongsikan selepas anda menulis.
+          </p>
+        </>
+      ) : (
+        <>
+          <p>
+            {site.name} is run by {site.author}. This page explains how contact details are used when you
+            reach out.
+          </p>
+          <h2>WhatsApp</h2>
+          <p>
+            When you tap a WhatsApp button on this site, you open a chat with me using a prefilled message.
+            Your WhatsApp number and message are handled by WhatsApp under its own terms. I use your
+            messages to answer questions about the journey, or follow up if you ask me to.
+          </p>
+          <h2>Email and forms</h2>
+          <p>
+            If you later join an email list, I will use your name, email, and WhatsApp number only to send
+            what you asked for and related updates. I will not sell your details.
+          </p>
+          <h2>Analytics</h2>
+          <p>
+            The site may use privacy-respecting analytics (for example Google Analytics 4) to see which
+            pages help readers. Screenshots shared in journey posts blur personal data.
+          </p>
+          <h2>Contact</h2>
+          <p>
+            Questions about this policy: message me via the WhatsApp links on the site, or use the contact
+            details I share after you write.
+          </p>
+        </>
+      )
+    }
   </div>
 </Base>

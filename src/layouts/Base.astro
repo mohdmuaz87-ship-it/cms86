@@ -3,6 +3,8 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../config';
+import { alternatePath, getLang, htmlLang } from '../i18n/lang';
+import { getSiteCopy } from '../i18n/ui';
 
 interface Props {
   title?: string;
@@ -11,19 +13,24 @@ interface Props {
   home?: boolean;
 }
 
+const lang = getLang(Astro.url.pathname);
+const copy = getSiteCopy(lang);
+
 const {
   title = site.name,
-  description = site.positioning,
+  description = copy.positioning,
   path = Astro.url.pathname,
   home = false,
 } = Astro.props;
 
-const pageTitle = title === site.name ? `${site.name} · ${site.tagline}` : `${title} · ${site.name}`;
+const pageTitle = title === site.name ? `${site.name} · ${copy.tagline}` : `${title} · ${site.name}`;
 const canonical = new URL(path, site.url).href;
+const enAlternate = new URL(alternatePath(path, 'en'), site.url).href;
+const bmAlternate = new URL(alternatePath(path, 'ms'), site.url).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang(lang)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,15 +38,19 @@ const canonical = new URL(path, site.url).href;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enAlternate} />
+    <link rel="alternate" hreflang="ms" href={bmAlternate} />
+    <link rel="alternate" hreflang="x-default" href={enAlternate} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'ms' ? 'ms_MY' : 'en_GB'} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>

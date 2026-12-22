@@ -1,28 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from './PostList.astro';
-import { categories, type CategorySlug } from '../config';
+import { type CategorySlug } from '../config';
 import { getPostsByCategory } from '../lib/posts';
+import { getLang } from '../i18n/lang';
+import { getCategories, t } from '../i18n/ui';
 
 interface Props {
   slug: CategorySlug;
 }
 
 const { slug } = Astro.props;
-const category = categories.find((c) => c.slug === slug)!;
+const lang = getLang(Astro.url.pathname);
+const copy = t(lang);
+const category = getCategories(lang).find((c) => c.slug === slug)!;
 
-const posts = await getPostsByCategory(slug);
+const posts = await getPostsByCategory(slug, lang);
 ---
 
 <Base title={category.label} description={category.description} path={category.href}>
   <header class="page-hero wrap">
-    <p class="kicker">Category</p>
+    <p class="kicker">{copy.category}</p>
     <h1 class="display">{category.label}</h1>
     <p class="muted">{category.description}</p>
   </header>
   <PostList
     posts={posts}
-    heading={`Posts in ${category.short}`}
-    intro={posts.length ? undefined : 'Posts for this category are coming soon.'}
+    heading={copy.postsIn(category.short)}
+    intro={posts.length ? undefined : copy.comingSoon}
   />
 </Base>
