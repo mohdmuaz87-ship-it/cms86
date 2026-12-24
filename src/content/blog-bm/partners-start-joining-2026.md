@@ -5,15 +5,15 @@ date: 2026-12-20
 category: team-building
 featured: true
 showDisclosure: true
-image: /posts/team-meeting.jpg
-imageAlt: Team duduk keliling meja tengah borak pasal plan
+image: /posts/team-featured-bm.jpg
+imageAlt: Tiga lelaki tengah borak keliling meja kayu dengan laptop
 ---
 
 Awal Disember 2025, lebih kurang 27 orang join team aku. Minggu lepas tu, lebih kurang 26. Hampir semua diorang join sebagai partner.
 
 Selama dua setengah tahun, hampir semua orang yang join tu customer. Ni kali pertama orang join untuk bina sesuatu sendiri.
 
-![Team borak keliling meja dengan laptop dan nota](/posts/team-meeting.jpg)
+![Empat orang tengah borak keliling meja kayu dengan nota](/posts/team-meeting-bm.jpg)
 
 *Untuk kali pertama, orang join untuk bina, bukan setakat nak beli je.*
 
@@ -50,7 +50,7 @@ Tengok Mac 2026. RM10,500, bulan penuh paling rendah aku sepanjang tempoh tu. Aw
 
 Lepas tu April naik balik dengan kuat. Dalam satu minggu, lebih kurang 42 orang join, dan income naik balik ke RM31,000.
 
-![Team borak lepas bulan yang lebih perlahan](/posts/conversation.jpg)
+![Team tengah borak keliling meja lepas minggu yang lebih perlahan](/posts/partners-talk-bm.jpg)
 
 *Bulan yang ramai orang baru join tak jamin bulan depan pun rasa besar.*
 
@@ -58,7 +58,7 @@ Apa yang aku belajar: cari orang baru ni datang ikut gelombang. Bulan yang ramai
 
 ## Apa maksud sebenar bina partner
 
-Sekarang, 180 orang dalam team aku dah sampai pangkat kepimpinan: 147 Manager, 30 Director dan 3 Executive. Kebanyakan pertumbuhan tu mula dari tempoh ni.
+Sekarang, 180 orang dalam team aku dah sampai pangkat kepimpinan: 147 Sapphire, 30 Ruby dan 3 Emerald. Kebanyakan pertumbuhan tu mula dari tempoh ni.
 
 Kalau kau tengah cuba recruit dalam network marketing, ni yang aku nak kongsi:
 

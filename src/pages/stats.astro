@@ -14,6 +14,11 @@ const scoreboard = getScoreboard(lang);
 
 const noRankTitle = ms ? 'Tiada pangkat' : 'No rank';
 
+function careerStarLabel(label: string) {
+  if (!ms) return label;
+  return label.replace(/^(\d)-Star (.+)$/, '$2 $1 Bintang');
+}
+
 const enrolmentChart = ms
   ? {
       title: 'Pendaftaran mingguan dalam team aku, Julai 2023 sampai Disember 2026',
@@ -131,13 +136,13 @@ const incomeChart = ms
                         : 'Mostly customers'
                       : row.id === 'executive'
                         ? ms
-                          ? 'Semua 1-Star Executive'
-                          : 'All 1-Star Executive'
+                          ? `Semua ${careerStarLabel(row.breakdown[0].label)}`
+                          : `All ${row.breakdown[0].label}`
                         : row.breakdown.map((part, index) => (
                             <>
                               {index > 0 && ', '}
                               {formatStat(part.count)} {row.id === 'brand-partner' ? '' : ms ? 'pada ' : 'at '}
-                              {part.label}
+                              {careerStarLabel(part.label)}
                             </>
                           ))}
                   </td>
@@ -158,8 +163,8 @@ const incomeChart = ms
       <p>
         {
           ms
-            ? `Leader: 3 Executive + 30 Director + 147 Manager = ${leadershipTotal} orang dalam pangkat kepimpinan.`
-            : `Leadership roles: 3 Executives + 30 Directors + 147 Managers = ${leadershipTotal} team members.`
+            ? `Leader: 3 Emerald + 30 Ruby + 147 Sapphire = ${leadershipTotal} orang dalam pangkat kepimpinan.`
+            : `Leadership roles: 3 Emerald + 30 Ruby + 147 Sapphire = ${leadershipTotal} team members.`
         }
       </p>
     </div>

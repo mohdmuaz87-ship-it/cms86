@@ -6,15 +6,20 @@ import { formatWeek } from '../i18n/stats';
 const lang = getLang(Astro.url.pathname);
 const ms = lang === 'ms';
 const axisTicks = [0, 20000, 40000, 60000, 80000, 100000, 120000];
+const lastWeekIndex = weeklyTeamVolume.length - 1;
 
 const copy = ms
   ? {
       axis: 'Volume team minggu tu',
+      xAxis: 'Minggu',
+      yAxis: 'Volume team',
       peak: 'Paling tinggi',
       idle: 'Gerakkan kursor atau tekan satu minggu untuk tengok volume minggu tu.',
     }
   : {
       axis: 'Team volume that week',
+      xAxis: 'Week',
+      yAxis: 'Team volume',
       peak: 'Peak',
       idle: 'Hover or tap a week to see that week’s volume.',
     };
@@ -62,55 +67,61 @@ const chartLabel = ms
   </div>
 
   <div class="weekly-chart-frame">
-    <div class="weekly-chart-yaxis is-volume" aria-hidden="true">
-      {
-        axisTicks
-          .slice()
-          .reverse()
-          .map((tick) => <span>{formatVolumeTick(tick)}</span>)
-      }
+    <div class="weekly-chart-ywrap">
+      <p class="weekly-chart-ytitle">{copy.yAxis}</p>
+      <div class="weekly-chart-yaxis is-volume" aria-hidden="true">
+        {
+          axisTicks
+            .slice()
+            .reverse()
+            .map((tick) => <span>{formatVolumeTick(tick)}</span>)
+        }
+      </div>
     </div>
 
-    <div class="weekly-chart-scroll" tabindex="0">
-      <div class="weekly-chart-plot is-volume" style={`--weeks: ${weeklyTeamVolume.length}`}>
-        <div class="weekly-chart-grid" aria-hidden="true">
-          {axisTicks.map((tick) => <span style={`bottom: ${(tick / weeklyVolumeChartMax) * 100}%`}></span>)}
+    <div class="weekly-chart-xwrap">
+      <div class="weekly-chart-scroll" tabindex="0">
+        <div class="weekly-chart-plot is-volume" style={`--weeks: ${weeklyTeamVolume.length}`}>
+          <div class="weekly-chart-grid" aria-hidden="true">
+            {axisTicks.map((tick) => <span style={`bottom: ${(tick / weeklyVolumeChartMax) * 100}%`}></span>)}
+          </div>
+          <ol class="weekly-chart-bars is-volume">
+            {
+              weeklyTeamVolume.map((row, index) => {
+                const isPeak = row.week === weeklyVolumePeak.week;
+                const height = (row.volume / weeklyVolumeChartMax) * 100;
+                const value = new Intl.NumberFormat(ms ? 'ms-MY' : 'en-GB').format(row.volume);
+                const week = formatWeek(row.week, lang);
+                const meta = `Volume ${value}`;
+                const label = `${week}: ${meta}`;
+                const tick = monthTick(row.week);
+                return (
+                  <li
+                    class:list={['weekly-chart-col', { 'is-peak': isPeak }]}
+                    tabindex={index === lastWeekIndex ? 0 : -1}
+                    aria-label={label}
+                    data-week={week}
+                    data-meta={meta}
+                  >
+                    <span class="weekly-chart-bar" style={`height: ${height}%`}>
+                      <span class="weekly-chart-seg is-volume" style="height: 100%"></span>
+                    </span>
+                    <span class="weekly-chart-tick">
+                      {tick && (
+                        <>
+                          <span>{tick.month}</span>
+                          <span class="weekly-chart-tick-year">{tick.year}</span>
+                        </>
+                      )}
+                    </span>
+                  </li>
+                );
+              })
+            }
+          </ol>
         </div>
-        <ol class="weekly-chart-bars is-volume">
-          {
-            weeklyTeamVolume.map((row, index) => {
-              const isPeak = row.week === weeklyVolumePeak.week;
-              const height = (row.volume / weeklyVolumeChartMax) * 100;
-              const value = new Intl.NumberFormat(ms ? 'ms-MY' : 'en-GB').format(row.volume);
-              const week = formatWeek(row.week, lang);
-              const meta = `Volume ${value}`;
-              const label = `${week}: ${meta}`;
-              const tick = monthTick(row.week);
-              return (
-                <li
-                  class:list={['weekly-chart-col', { 'is-peak': isPeak }]}
-                  tabindex={index === 0 ? 0 : -1}
-                  aria-label={label}
-                  data-week={week}
-                  data-meta={meta}
-                >
-                  <span class="weekly-chart-bar" style={`height: ${height}%`}>
-                    <span class="weekly-chart-seg is-volume" style="height: 100%"></span>
-                  </span>
-                  <span class="weekly-chart-tick">
-                    {tick && (
-                      <>
-                        <span>{tick.month}</span>
-                        <span class="weekly-chart-tick-year">{tick.year}</span>
-                      </>
-                    )}
-                  </span>
-                </li>
-              );
-            })
-          }
-        </ol>
       </div>
+      <p class="weekly-chart-xtitle">{copy.xAxis}</p>
     </div>
   </div>
 </div>

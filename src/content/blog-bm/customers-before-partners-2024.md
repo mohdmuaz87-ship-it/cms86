@@ -5,15 +5,15 @@ date: 2026-12-18
 category: marketing-strategy
 featured: true
 showDisclosure: true
-image: /posts/conversation.jpg
-imageAlt: Orang tengah borak pasal macam mana nak explain bisnes dengan jelas
+image: /posts/customer-talk-featured-bm.jpg
+imageAlt: Dua orang tengah borak kat kaunter kafe
 ---
 
 Bulan Jun 2024, aku dapat lonjakan pertama yang betul-betul terasa: lebih kurang 21 orang join dalam satu minggu. Hampir semua diorang masuk sebagai customer, bukan partner.
 
 Masa tu, aku rasa kecewa sikit. Sekarang aku rasa tu benda paling berguna yang jadi tahun tu.
 
-![Dua orang tengah borak dengan customer](/posts/conversation.jpg)
+![Dua orang tengah borak sambil minum kopi kat meja luar](/posts/customer-talk-bm.jpg)
 
 *Tahun 2024 ajar aku, cara borak yang sesuai bergantung pada siapa yang ada depan aku.*
 
@@ -31,7 +31,7 @@ Lepas hujung 2023 yang kosong, tahun 2024 jalan perlahan tapi stabil. Kebanyakan
 
 Takde minggu yang rasa besar. Tapi minggu-minggu tu dah tak kosong, dan tu benda baru untuk aku.
 
-![Nota pasal soalan orang tanya sebelum join](/posts/questions-before-joining.jpg)
+![Tangan tengah tulis nota dalam buku, ada cawan kopi tepi](/posts/questions-customers-bm.jpg)
 
 *Lagi banyak aku dengar, lagi jelas siapa nak produk dan siapa nak bisnes.*
 

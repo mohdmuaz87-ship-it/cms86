@@ -5,15 +5,15 @@ date: 2026-12-17
 category: journey
 featured: true
 showDisclosure: true
-image: /posts/starting-2023.jpg
-imageAlt: Lelaki tulis nota kat meja masa mula bina bisnes baru
+image: /posts/starting-featured-bm.jpg
+imageAlt: Lelaki tengah tulis nota kat meja dengan lampu
 ---
 
 Sekarang ada lebih 1,600 orang dalam team aku, kat Malaysia, Singapura dan Indonesia. Bulan Julai 2023 dulu, ada aku sorang je. Kebanyakan minggu tahun pertama tu, memang langsung takde apa-apa jadi.
 
 Aku tulis siri ni dari mula, sebab bahagian mula-mula ni lah yang orang selalu tak post.
 
-![Lelaki catat nota kat meja masa mula dari kosong](/posts/starting-2023.jpg)
+![Lelaki tengah lukis plan atas kertas kat meja](/posts/starting-man-bm.jpg)
 
 *Julai 2023 rasa macam buat plan atas kertas je, tapi minggu-minggu tetap senyap.*
 
@@ -34,7 +34,7 @@ Dalam beberapa minggu pertama, satu sampai empat orang join setiap minggu. Keban
 
 Rasa macam ada progress. Bila fikir balik, banyaknya sebab diorang baik hati je. Diorang cakap ya sebab kenal aku, bukan sebab diorang ada sebab sendiri.
 
-![Plan dalam buku nota untuk bulan-bulan pertama network marketing](/posts/30-60-90-day-plan.jpg)
+![Skrin komputer dan buku nota dengan jadual plan bisnes kat meja](/posts/notebook-plan-bm.jpg)
 
 *Bulan pertama nampak sibuk, tapi sebenarnya orang yang masuk sikit je.*
 

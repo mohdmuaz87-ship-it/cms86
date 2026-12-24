@@ -1157,6 +1157,38 @@ body.is-home .hero .btn-ghost:hover {
   align-items: stretch;
 }
 
+.weekly-chart-ywrap {
+  display: flex;
+  align-items: stretch;
+  gap: 0.28rem;
+}
+
+.weekly-chart-ytitle,
+.weekly-chart-xtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.weekly-chart-ytitle {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  align-self: flex-start;
+  height: 15.5rem;
+  text-align: center;
+}
+
+.weekly-chart-xwrap {
+  min-width: 0;
+}
+
+.weekly-chart-xtitle {
+  margin-top: 0.2rem;
+  text-align: center;
+}
+
 .weekly-chart-yaxis {
   display: flex;
   flex-direction: column;
@@ -1344,6 +1376,10 @@ body.is-home .hero .btn-ghost:hover {
 
   .weekly-chart-yaxis.is-volume {
     height: calc(13.5rem + 2.95rem);
+  }
+
+  .weekly-chart-ytitle {
+    height: 13.5rem;
   }
 
   .weekly-chart-bars {

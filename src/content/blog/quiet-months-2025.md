@@ -5,8 +5,8 @@ date: 2026-12-19
 category: journey
 featured: true
 showDisclosure: true
-image: /posts/quiet-months.jpg
-imageAlt: Man thinking and writing at a desk in a quiet room
+image: /posts/quiet-featured-en.jpg
+imageAlt: Man writing in a notebook under a desk lamp
 ---
 
 Two years in, I had weeks where nobody joined my team at all. From August to November 2025, most weeks brought in somewhere between zero and four people.
@@ -40,7 +40,7 @@ After July, things went quiet. Some weeks had one or two people join. Some had n
 
 This is the stretch where most people quit. I get why. You put in two years of work, and the chart looks like you're back at the start.
 
-![Questions I kept asking myself in the slow months](/posts/questions-before-joining.jpg)
+![Hands writing notes in a notebook beside a laptop and coffee](/posts/questions-quiet-en.jpg)
 
 *In the quiet months, the questions in my head got louder than the numbers.*
 

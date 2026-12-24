@@ -5,8 +5,8 @@ date: 2026-12-20
 category: team-building
 featured: true
 showDisclosure: true
-image: /posts/team-meeting.jpg
-imageAlt: Team seated around a table having a planning discussion
+image: /posts/team-featured-en.jpg
+imageAlt: Three women smiling at a table with a laptop and notebooks
 ---
 
 In early December 2025, about 27 people joined my team. The week after, about 26 joined. Almost all of them joined as partners.
@@ -50,7 +50,7 @@ Look at March 2026. I made RM10,500, my lowest full month in that whole stretch.
 
 Then April bounced back hard. In one week, about 42 people joined, and my income went back up to RM31,000.
 
-![Team conversation after a slower month](/posts/conversation.jpg)
+![Team leaning over charts and notes on a wooden table](/posts/partners-talk-en.jpg)
 
 *A big month for new people doesn't mean the next month will be big too.*
 
@@ -58,7 +58,7 @@ Here's what I took from it: recruiting comes in waves. A big month of new partne
 
 ## What building with partners really means
 
-Today, 180 people in my team have reached leadership ranks: 147 Managers, 30 Directors and 3 Executives. Most of that growth started during this period.
+Today, 180 people in my team have reached leadership ranks: 147 Sapphire, 30 Ruby and 3 Emerald. Most of that growth started during this period.
 
 If you're trying to recruit in network marketing, here's what I'd share:
 

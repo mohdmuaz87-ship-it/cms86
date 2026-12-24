@@ -5,15 +5,15 @@ date: 2026-12-19
 category: journey
 featured: true
 showDisclosure: true
-image: /posts/quiet-months.jpg
-imageAlt: Lelaki tengah fikir dan tulis kat meja dalam bilik yang sunyi
+image: /posts/quiet-featured-bm.jpg
+imageAlt: Lelaki tengah fikir sambil tulis dalam buku nota
 ---
 
 Dah dua tahun buat, ada minggu yang langsung takde orang join team aku. Dari Ogos sampai November 2025, kebanyakan minggu cuma ada antara kosong sampai empat orang.
 
 Kalau kau buat bisnes online kat Malaysia dan tengah lalui masa macam tu sekarang, post ni untuk kau.
 
-![Lelaki tengah fikir dan tulis masa lalui bulan-bulan senyap](/posts/quiet-months.jpg)
+![Lelaki tengah tulis nota kat meja masa malam](/posts/quiet-man-bm.jpg)
 
 *Bulan-bulan senyap rasa macam mula balik dari awal, walaupun apa yang dah dibina masih ada.*
 
@@ -40,7 +40,7 @@ Lepas Julai, jadi senyap. Ada minggu satu dua orang join. Ada minggu langsung ta
 
 Masa macam ni lah kebanyakan orang berhenti. Aku faham kenapa. Dah dua tahun buat kerja, tapi carta nampak macam kau mula dari awal balik.
 
-![Soalan yang aku asyik tanya diri sendiri masa bulan-bulan perlahan](/posts/questions-before-joining.jpg)
+![Perempuan tengah tulis soalan dalam buku nota sambil pegang cawan](/posts/questions-quiet-bm.jpg)
 
 *Masa bulan senyap, soalan dalam kepala jadi lagi kuat dari angka.*
 

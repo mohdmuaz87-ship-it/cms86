@@ -8,35 +8,35 @@ const s = (en: string, bm: string) => (ms ? bm : en);
 const rankNamesEn = [
   'Agent',
   'Active Agent',
-  '1-Star Manager',
-  '2-Star Manager',
-  '3-Star Manager',
-  '1-Star Director',
-  '2-Star Director',
-  '3-Star Director',
-  '1-Star Executive',
-  '2-Star Executive',
-  '3-Star Executive',
-  '1-Star Presidential',
-  '2-Star Presidential',
-  '3-Star Presidential',
+  '1-Star Sapphire',
+  '2-Star Sapphire',
+  '3-Star Sapphire',
+  '1-Star Ruby',
+  '2-Star Ruby',
+  '3-Star Ruby',
+  '1-Star Emerald',
+  '2-Star Emerald',
+  '3-Star Emerald',
+  '1-Star Diamond',
+  '2-Star Diamond',
+  '3-Star Diamond',
 ];
 
 const rankNamesBm = [
   'Ejen',
   'Ejen Aktif',
-  'Pengurus 1 Bintang',
-  'Pengurus 2 Bintang',
-  'Pengurus 3 Bintang',
-  'Pengarah 1 Bintang',
-  'Pengarah 2 Bintang',
-  'Pengarah 3 Bintang',
-  'Eksekutif 1 Bintang',
-  'Eksekutif 2 Bintang',
-  'Eksekutif 3 Bintang',
-  'Presiden 1 Bintang',
-  'Presiden 2 Bintang',
-  'Presiden 3 Bintang',
+  'Sapphire 1 Bintang',
+  'Sapphire 2 Bintang',
+  'Sapphire 3 Bintang',
+  'Ruby 1 Bintang',
+  'Ruby 2 Bintang',
+  'Ruby 3 Bintang',
+  'Emerald 1 Bintang',
+  'Emerald 2 Bintang',
+  'Emerald 3 Bintang',
+  'Diamond 1 Bintang',
+  'Diamond 2 Bintang',
+  'Diamond 3 Bintang',
 ];
 
 const rankNames = ms ? rankNamesBm : rankNamesEn;
@@ -51,7 +51,7 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
         {
           s(
             'Start with cash, sell Product X at USD 100 a month, recruit agents who copy what you do, and get paid weekly under a full compensation plan.',
-            'Mulakan dengan wang tunai, jual Product X pada harga USD 100 sebulan, rekrut ejen yang meniru apa yang anda lakukan, dan terima bayaran mingguan di bawah pelan pampasan yang lengkap.',
+            'Mulakan dengan wang tunai, jual Product X pada USD 100 sebulan, dan rekrut ejen yang mengikuti cara anda bekerja. Bayaran dibuat setiap minggu mengikut pelan pampasan yang lengkap.',
           )
         }
       </p>
@@ -59,7 +59,7 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
         {
           s(
             'This is a learning game about how the plan pays. It is not a promise of income. The game models drop-outs: many agents stop within months, and most earn less than they spend.',
-            'Ini ialah permainan pembelajaran tentang cara pelan ini membuat pembayaran. Ia bukan janji pendapatan. Permainan ini mengambil kira mereka yang berhenti: ramai ejen berhenti dalam tempoh beberapa bulan, dan kebanyakannya memperoleh pendapatan yang kurang daripada perbelanjaan mereka.',
+            'Ini permainan pembelajaran tentang cara pelan ini membayar. Ia bukan janji pendapatan. Permainan ini turut mengira ejen yang berhenti: ramai berhenti dalam beberapa bulan, dan kebanyakan memperoleh kurang daripada yang dibelanjakan.',
           )
         }
       </p>
@@ -282,11 +282,11 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
                 <li>Keuntungan runcit: RM88 bagi setiap pesanan Product X daripada pelanggan anda sendiri. Ini ialah andaian, lihat di bawah.</li>
                 <li>Premium pelanggan: 5% pada 300 hingga 599 QV pelanggan, 10% pada 600 hingga 1,199, 20% pada 1,200 atau lebih (bergolek), dibayar berdasarkan QV pelanggan minggu ini.</li>
                 <li>Bonus pengenalan produk, dibayar kepada pendaftar yang aktif: Permulaan RM0, Teras RM154, Lanjutan RM330, Lanjutan Plus RM726, Premium RM1,782.</li>
-                <li>Bonus pendapatan peringkat: 10% daripada BV peringkat pertama ejen anda, bermula daripada Pengurus 1 Bintang. Ejen dengan 0 PV dilangkau dan ejen seterusnya naik ke atas.</li>
-                <li>Bonus binari: bermula daripada Pengurus 1 Bintang dengan sekurang-kurangnya 300 BV di sebelah bayaran (sebelah yang lebih kecil). Jumlah jualan sebelah bayaran ditolak daripada kedua-dua belah apabila dibayar. Jumlah jualan sebelah bayaran bertahan selama 24 minggu, sebelah kuasa selama 52 minggu, dan kedua-dua belah dikosongkan jika anda tidak aktif.</li>
-                <li>Bonus padanan mentor: bermula daripada Pengarah 1 Bintang, padanan sebanyak 20%, 15%, 10%, 7%, 7% dan 5% atau 7% bagi sehingga enam generasi pemimpin berpangkat Pengarah 1 Bintang atau lebih tinggi, dengan had bagi setiap pemimpin antara $250 hingga $5,000.</li>
-                <li>Bonus kenaikan pangkat: Pengurus 2 Bintang RM440, Pengurus 3 Bintang RM1,100, Pengarah 1 Bintang RM2,200, Pengarah 2 Bintang RM4,400, Pengarah 3 Bintang RM8,800, Eksekutif 1 Bintang RM22,000. Separuh apabila anda mula-mula mencapai gelaran itu, separuh lagi selepas 4 minggu tambahan pada pangkat itu dalam tempoh 52 minggu. Bagi Pengurus 2 Bintang hingga Pengarah 1 Bintang, setiap separuh menjadi dua kali ganda jika dicapai dengan cepat (8 dan 16 minggu).</li>
-                <li>Kumpulan kepimpinan suku tahunan: pangkat Presiden memperoleh syer (1, 5 atau 15 seminggu). Permainan ini hanya mengira syer.</li>
+                <li>Bonus pendapatan peringkat: 10% daripada BV peringkat pertama ejen anda, bermula daripada Sapphire 1 Bintang. Ejen dengan 0 PV dilangkau dan ejen seterusnya naik ke atas.</li>
+                <li>Bonus binari: bermula daripada Sapphire 1 Bintang dengan sekurang-kurangnya 300 BV di sebelah bayaran (sebelah yang lebih kecil). Jumlah jualan sebelah bayaran ditolak daripada kedua-dua belah apabila dibayar. Jumlah jualan sebelah bayaran bertahan selama 24 minggu, sebelah kuasa selama 52 minggu, dan kedua-dua belah dikosongkan jika anda tidak aktif.</li>
+                <li>Bonus padanan mentor: bermula daripada Ruby 1 Bintang, padanan sebanyak 20%, 15%, 10%, 7%, 7% dan 5% atau 7% bagi sehingga enam generasi pemimpin berpangkat Ruby 1 Bintang atau lebih tinggi, dengan had bagi setiap pemimpin antara $250 hingga $5,000.</li>
+                <li>Bonus kenaikan pangkat: Sapphire 2 Bintang RM440, Sapphire 3 Bintang RM1,100, Ruby 1 Bintang RM2,200, Ruby 2 Bintang RM4,400, Ruby 3 Bintang RM8,800, Emerald 1 Bintang RM22,000. Separuh apabila anda mula-mula mencapai gelaran itu, separuh lagi selepas 4 minggu tambahan pada pangkat itu dalam tempoh 52 minggu. Bagi Sapphire 2 Bintang hingga Ruby 1 Bintang, setiap separuh menjadi dua kali ganda jika dicapai dengan cepat (8 dan 16 minggu).</li>
+                <li>Kumpulan kepimpinan suku tahunan: pangkat Diamond memperoleh syer (1, 5 atau 15 seminggu). Permainan ini hanya mengira syer.</li>
               </ul>
 
               <h4>Usaha, bukan nasib</h4>
@@ -314,11 +314,11 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
                 <li>Retail profit: RM88 per Product X order from your own customers. Assumed, see below.</li>
                 <li>Customer premium: 5% at 300 to 599 customer QV, 10% at 600 to 1,199, 20% at 1,200 or more (rolling), paid on this week's customer QV.</li>
                 <li>Product introduction bonus, paid to an active enroller: Starter RM0, Core RM154, Advanced RM330, Advanced Plus RM726, Premium RM1,782.</li>
-                <li>Level earnings bonus: 10% of the BV of your first level of agents, from 1-Star Manager. Agents with 0 PV are skipped and the next agents move up.</li>
-                <li>Binary bonus: from 1-Star Manager with at least 300 BV on the pay (smaller) side. The pay side volume is taken off both sides when paid. Pay side volume lasts 24 weeks, power side 52 weeks, and both sides are cleared if you are not active.</li>
-                <li>Mentor matching bonus: from 1-Star Director, a match of 20%, 15%, 10%, 7%, 7% and 5% or 7% on up to six generations of 1-Star Director or higher leaders, capped per leader at $250 to $5,000.</li>
-                <li>Rank advancement bonus: 2-Star Manager RM440, 3-Star Manager RM1,100, 1-Star Director RM2,200, 2-Star Director RM4,400, 3-Star Director RM8,800, 1-Star Executive RM22,000. Half when you first reach the title, half after 4 more weeks at that rank within 52 weeks. For 2-Star Manager to 1-Star Director, each half doubles if earned fast (8 and 16 weeks).</li>
-                <li>Quarterly leadership pool: Presidential ranks earn shares (1, 5 or 15 a week). The game counts shares only.</li>
+                <li>Level earnings bonus: 10% of the BV of your first level of agents, from 1-Star Sapphire. Agents with 0 PV are skipped and the next agents move up.</li>
+                <li>Binary bonus: from 1-Star Sapphire with at least 300 BV on the pay (smaller) side. The pay side volume is taken off both sides when paid. Pay side volume lasts 24 weeks, power side 52 weeks, and both sides are cleared if you are not active.</li>
+                <li>Mentor matching bonus: from 1-Star Ruby, a match of 20%, 15%, 10%, 7%, 7% and 5% or 7% on up to six generations of 1-Star Ruby or higher leaders, capped per leader at $250 to $5,000.</li>
+                <li>Rank advancement bonus: 2-Star Sapphire RM440, 3-Star Sapphire RM1,100, 1-Star Ruby RM2,200, 2-Star Ruby RM4,400, 3-Star Ruby RM8,800, 1-Star Emerald RM22,000. Half when you first reach the title, half after 4 more weeks at that rank within 52 weeks. For 2-Star Sapphire to 1-Star Ruby, each half doubles if earned fast (8 and 16 weeks).</li>
+                <li>Quarterly leadership pool: Diamond ranks earn shares (1, 5 or 15 a week). The game counts shares only.</li>
               </ul>
 
               <h4>Effort, not luck</h4>
@@ -839,18 +839,18 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
   const ranks = [
     { name: 'Agent', pv: 0, qdv: 0, ol2l: 0, balance: 0, binary: 0, capRM: 0 },
     { name: 'Active Agent', pv: 55, qdv: 0, ol2l: 0, balance: 0, binary: 0, capRM: 0 },
-    { name: '1-Star Manager', pv: 75, qdv: 750, ol2l: 0, balance: 0, binary: 0.1, capRM: 440 },
-    { name: '2-Star Manager', pv: 75, qdv: 1500, ol2l: 0, balance: 0, binary: 0.1, capRM: 2200 },
-    { name: '3-Star Manager', pv: 75, qdv: 2500, ol2l: 0, balance: 0, binary: 0.1, capRM: 6600 },
-    { name: '1-Star Director', pv: 110, qdv: 5000, ol2l: 0, balance: 1000, binary: 0.11, capRM: 11000 },
-    { name: '2-Star Director', pv: 110, qdv: 10000, ol2l: 0, balance: 2000, binary: 0.11, capRM: 15400 },
-    { name: '3-Star Director', pv: 110, qdv: 20000, ol2l: 0, balance: 3000, binary: 0.11, capRM: 22000 },
-    { name: '1-Star Executive', pv: 200, qdv: 40000, ol2l: 5000, balance: 5000, binary: 0.12, capRM: 33000 },
-    { name: '2-Star Executive', pv: 200, qdv: 100000, ol2l: 10000, balance: 10000, binary: 0.12, capRM: 44000 },
-    { name: '3-Star Executive', pv: 200, qdv: 200000, ol2l: 15000, balance: 15000, binary: 0.12, capRM: 66000 },
-    { name: '1-Star Presidential', pv: 200, qdv: 400000, ol2l: 50000, balance: 20000, binary: 0.13, capRM: 88000 },
-    { name: '2-Star Presidential', pv: 200, qdv: 1000000, ol2l: 100000, balance: 25000, binary: 0.13, capRM: 110000 },
-    { name: '3-Star Presidential', pv: 200, qdv: 2500000, ol2l: 200000, balance: 30000, binary: 0.13, capRM: 110000 },
+    { name: '1-Star Sapphire', pv: 75, qdv: 750, ol2l: 0, balance: 0, binary: 0.1, capRM: 440 },
+    { name: '2-Star Sapphire', pv: 75, qdv: 1500, ol2l: 0, balance: 0, binary: 0.1, capRM: 2200 },
+    { name: '3-Star Sapphire', pv: 75, qdv: 2500, ol2l: 0, balance: 0, binary: 0.1, capRM: 6600 },
+    { name: '1-Star Ruby', pv: 110, qdv: 5000, ol2l: 0, balance: 1000, binary: 0.11, capRM: 11000 },
+    { name: '2-Star Ruby', pv: 110, qdv: 10000, ol2l: 0, balance: 2000, binary: 0.11, capRM: 15400 },
+    { name: '3-Star Ruby', pv: 110, qdv: 20000, ol2l: 0, balance: 3000, binary: 0.11, capRM: 22000 },
+    { name: '1-Star Emerald', pv: 200, qdv: 40000, ol2l: 5000, balance: 5000, binary: 0.12, capRM: 33000 },
+    { name: '2-Star Emerald', pv: 200, qdv: 100000, ol2l: 10000, balance: 10000, binary: 0.12, capRM: 44000 },
+    { name: '3-Star Emerald', pv: 200, qdv: 200000, ol2l: 15000, balance: 15000, binary: 0.12, capRM: 66000 },
+    { name: '1-Star Diamond', pv: 200, qdv: 400000, ol2l: 50000, balance: 20000, binary: 0.13, capRM: 88000 },
+    { name: '2-Star Diamond', pv: 200, qdv: 1000000, ol2l: 100000, balance: 25000, binary: 0.13, capRM: 110000 },
+    { name: '3-Star Diamond', pv: 200, qdv: 2500000, ol2l: 200000, balance: 30000, binary: 0.13, capRM: 110000 },
   ];
 
   const advancementRM: Record<number, number> = {
@@ -874,18 +874,18 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
   const rankNamesBm = [
     'Ejen',
     'Ejen Aktif',
-    'Pengurus 1 Bintang',
-    'Pengurus 2 Bintang',
-    'Pengurus 3 Bintang',
-    'Pengarah 1 Bintang',
-    'Pengarah 2 Bintang',
-    'Pengarah 3 Bintang',
-    'Eksekutif 1 Bintang',
-    'Eksekutif 2 Bintang',
-    'Eksekutif 3 Bintang',
-    'Presiden 1 Bintang',
-    'Presiden 2 Bintang',
-    'Presiden 3 Bintang',
+    'Sapphire 1 Bintang',
+    'Sapphire 2 Bintang',
+    'Sapphire 3 Bintang',
+    'Ruby 1 Bintang',
+    'Ruby 2 Bintang',
+    'Ruby 3 Bintang',
+    'Emerald 1 Bintang',
+    'Emerald 2 Bintang',
+    'Emerald 3 Bintang',
+    'Diamond 1 Bintang',
+    'Diamond 2 Bintang',
+    'Diamond 3 Bintang',
   ];
 
   function initSimulator(root: HTMLElement) {

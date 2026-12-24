@@ -5,8 +5,8 @@ date: 2026-12-18
 category: marketing-strategy
 featured: true
 showDisclosure: true
-image: /posts/conversation.jpg
-imageAlt: People talking through how to explain a business clearly
+image: /posts/customer-talk-featured-en.jpg
+imageAlt: Two people talking over drinks at a cafe table
 ---
 
 In June 2024, I had my first real spike: about 21 people joined in one week. Almost all of them came in as customers, not partners.

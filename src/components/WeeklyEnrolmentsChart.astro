@@ -11,10 +11,13 @@ const lang = getLang(Astro.url.pathname);
 const ms = lang === 'ms';
 const peakTotal = weeklyEnrolmentPeak.partners + weeklyEnrolmentPeak.customers;
 const axisTicks = [0, 20, 40, 60, 80];
+const lastWeekIndex = weeklyEnrolments.length - 1;
 
 const copy = ms
   ? {
       axis: 'Orang join minggu tu',
+      xAxis: 'Minggu',
+      yAxis: 'Orang join',
       partners: 'Brand Partner',
       customers: 'Customer',
       peak: 'Paling ramai',
@@ -22,6 +25,8 @@ const copy = ms
     }
   : {
       axis: 'People who joined that week',
+      xAxis: 'Week',
+      yAxis: 'People joined',
       partners: 'Brand Partners',
       customers: 'Customers',
       peak: 'Busiest week',
@@ -33,7 +38,7 @@ function tickLabel(week: string, index: number) {
   const month = date.getUTCMonth();
   const day = date.getUTCDate();
   const isQuarterStart = day <= 7 && month % 3 === 0;
-  if (index === 0 || isQuarterStart) return formatWeekTick(week, lang);
+  if (index === 0 || index === lastWeekIndex || isQuarterStart) return formatWeekTick(week, lang);
   return '';
 }
 
@@ -79,56 +84,62 @@ const chartLabel = ms
   </div>
 
   <div class="weekly-chart-frame">
-    <div class="weekly-chart-yaxis" aria-hidden="true">
-      {
-        axisTicks
-          .slice()
-          .reverse()
-          .map((tick) => <span>{tick}</span>)
-      }
+    <div class="weekly-chart-ywrap">
+      <p class="weekly-chart-ytitle">{copy.yAxis}</p>
+      <div class="weekly-chart-yaxis" aria-hidden="true">
+        {
+          axisTicks
+            .slice()
+            .reverse()
+            .map((tick) => <span>{tick}</span>)
+        }
+      </div>
     </div>
 
-    <div class="weekly-chart-scroll" tabindex="0">
-      <div class="weekly-chart-plot" style={`--weeks: ${weeklyEnrolments.length}`}>
-        <div class="weekly-chart-grid" aria-hidden="true">
-          {axisTicks.map((tick) => <span style={`bottom: ${(tick / weeklyEnrolmentChartMax) * 100}%`}></span>)}
+    <div class="weekly-chart-xwrap">
+      <div class="weekly-chart-scroll" tabindex="0">
+        <div class="weekly-chart-plot" style={`--weeks: ${weeklyEnrolments.length}`}>
+          <div class="weekly-chart-grid" aria-hidden="true">
+            {axisTicks.map((tick) => <span style={`bottom: ${(tick / weeklyEnrolmentChartMax) * 100}%`}></span>)}
+          </div>
+          <ol class="weekly-chart-bars is-enrolments">
+            {
+              weeklyEnrolments.map((row, index) => {
+                const total = row.partners + row.customers;
+                const isPeak = row.week === weeklyEnrolmentPeak.week;
+                const height = (total / weeklyEnrolmentChartMax) * 100;
+                const partnerShare = total ? (row.partners / total) * 100 : 0;
+                const customerShare = total ? (row.customers / total) * 100 : 0;
+                const week = formatWeek(row.week, lang);
+                const meta = `${partnerCount(row.partners)}, ${customerCount(row.customers)}`;
+                const totalLabel = joinedCount(total);
+                const label = `${week}: ${meta}. ${totalLabel}.`;
+                return (
+                  <li
+                    class:list={['weekly-chart-col', { 'is-peak': isPeak, 'is-empty': total === 0 }]}
+                    tabindex={index === lastWeekIndex ? 0 : -1}
+                    aria-label={label}
+                    data-week={week}
+                    data-meta={meta}
+                    data-total-label={totalLabel}
+                  >
+                    <span class="weekly-chart-bar" style={`height: ${height}%`}>
+                      {row.customers > 0 && (
+                        <span class="weekly-chart-seg is-customers" style={`height: ${customerShare}%`}></span>
+                      )}
+                      {row.partners > 0 && (
+                        <span class="weekly-chart-seg is-partners" style={`height: ${partnerShare}%`}></span>
+                      )}
+                    </span>
+                    <span class="weekly-chart-tick">{tickLabel(row.week, index)}</span>
+                  </li>
+                );
+              })
+            }
+          </ol>
         </div>
-        <ol class="weekly-chart-bars is-enrolments">
-          {
-            weeklyEnrolments.map((row, index) => {
-              const total = row.partners + row.customers;
-              const isPeak = row.week === weeklyEnrolmentPeak.week;
-              const height = (total / weeklyEnrolmentChartMax) * 100;
-              const partnerShare = total ? (row.partners / total) * 100 : 0;
-              const customerShare = total ? (row.customers / total) * 100 : 0;
-              const week = formatWeek(row.week, lang);
-              const meta = `${partnerCount(row.partners)}, ${customerCount(row.customers)}`;
-              const totalLabel = joinedCount(total);
-              const label = `${week}: ${meta}. ${totalLabel}.`;
-              return (
-                <li
-                  class:list={['weekly-chart-col', { 'is-peak': isPeak, 'is-empty': total === 0 }]}
-                  tabindex={index === 0 ? 0 : -1}
-                  aria-label={label}
-                  data-week={week}
-                  data-meta={meta}
-                  data-total-label={totalLabel}
-                >
-                  <span class="weekly-chart-bar" style={`height: ${height}%`}>
-                    {row.customers > 0 && (
-                      <span class="weekly-chart-seg is-customers" style={`height: ${customerShare}%`}></span>
-                    )}
-                    {row.partners > 0 && (
-                      <span class="weekly-chart-seg is-partners" style={`height: ${partnerShare}%`}></span>
-                    )}
-                  </span>
-                  <span class="weekly-chart-tick">{tickLabel(row.week, index)}</span>
-                </li>
-              );
-            })
-          }
-        </ol>
       </div>
+      <p class="weekly-chart-xtitle">{copy.xAxis}</p>
     </div>
   </div>
 

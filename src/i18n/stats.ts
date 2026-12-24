@@ -14,7 +14,7 @@ const metricMs: Record<StatMetric['id'], Pick<StatMetric, 'label' | 'short' | 's
     short: 'Ahli team yang dah naik ke pangkat kepimpinan',
     source: 'Rekod team',
     detail:
-      '180 orang dalam team aku dah naik ke pangkat kepimpinan: 3 Executive, 30 Director dan 147 Manager.',
+      '180 orang dalam team aku dah naik ke pangkat kepimpinan: 3 Emerald, 30 Ruby dan 147 Sapphire.',
   },
   personal: {
     label: 'Join melalui aku',

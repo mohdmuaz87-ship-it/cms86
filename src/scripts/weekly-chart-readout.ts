@@ -2,6 +2,24 @@ function columnsIn(chart: HTMLElement) {
   return [...chart.querySelectorAll<HTMLElement>('.weekly-chart-col')];
 }
 
+function scrollerIn(chart: HTMLElement) {
+  return chart.querySelector<HTMLElement>('.weekly-chart-scroll');
+}
+
+function maxScrollLeft(scroller: HTMLElement) {
+  return Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+}
+
+function scrollToLatest(chart: HTMLElement) {
+  const scroller = scrollerIn(chart);
+  if (!scroller) return;
+  scroller.scrollLeft = maxScrollLeft(scroller);
+}
+
+function isShowingLatest(scroller: HTMLElement) {
+  return maxScrollLeft(scroller) - scroller.scrollLeft <= 2;
+}
+
 function setIdle(chart: HTMLElement) {
   const readout = chart.querySelector<HTMLElement>('.weekly-chart-readout');
   const week = readout?.querySelector<HTMLElement>('[data-readout-week]');
@@ -35,7 +53,7 @@ function setActive(chart: HTMLElement, col: HTMLElement) {
 }
 
 function scrollColumnIntoView(chart: HTMLElement, col: HTMLElement) {
-  const scroller = chart.querySelector<HTMLElement>('.weekly-chart-scroll');
+  const scroller = scrollerIn(chart);
   if (!scroller) return;
   const colBox = col.getBoundingClientRect();
   const scrollerBox = scroller.getBoundingClientRect();
@@ -61,8 +79,10 @@ function bindChart(chart: HTMLElement) {
   const cols = columnsIn(chart);
   if (!cols.length) return;
 
+  const latestIndex = cols.length - 1;
   let pinned: HTMLElement | null = null;
   let hovered: HTMLElement | null = null;
+  let stickToLatest = true;
 
   const current = () => hovered ?? pinned ?? (document.activeElement instanceof HTMLElement && cols.includes(document.activeElement) ? document.activeElement : null);
 
@@ -73,7 +93,7 @@ function bindChart(chart: HTMLElement) {
   };
 
   cols.forEach((col, index) => {
-    col.tabIndex = index === 0 ? 0 : -1;
+    col.tabIndex = index === latestIndex ? 0 : -1;
 
     col.addEventListener('pointerenter', (event) => {
       if (event.pointerType === 'touch') return;
@@ -136,6 +156,27 @@ function bindChart(chart: HTMLElement) {
     pinned = null;
     hovered = null;
     render();
+  });
+
+  const scroller = scrollerIn(chart);
+  const pinLatest = () => {
+    stickToLatest = true;
+    scrollToLatest(chart);
+  };
+
+  pinLatest();
+  requestAnimationFrame(pinLatest);
+
+  scroller?.addEventListener(
+    'scroll',
+    () => {
+      stickToLatest = isShowingLatest(scroller);
+    },
+    { passive: true },
+  );
+
+  window.addEventListener('resize', () => {
+    if (stickToLatest) pinLatest();
   });
 }
 

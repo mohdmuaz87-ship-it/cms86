@@ -16,10 +16,10 @@ export const siteCopy = {
     positioning: 'Saya membangunkan pemimpin dan duta melalui MLM dan pemasaran rangkaian',
     heroLead:
       'Yang membina perniagaan mereka sendiri — dan membantu pekerja sepenuh masa menjana pendapatan sampingan yang boleh menyara ibu bapa dan keluarga mereka — menggunakan strategi pemasaran digital yang terbukti, dalam tempoh tiga tahun.',
-    webinarCta: 'Hantar mesej kepada saya tentang perjalanan ini',
+    webinarCta: 'Mesej saya tentang perjalanan ini',
     disclosureLine:
       'Saya ialah pengedar bebas bagi sebuah syarikat jualan langsung dan boleh memperoleh pendapatan daripada jualan.',
-    chatMessage: 'Hai CM, saya terjumpa CMS86 dan ingin mengetahui lebih lanjut tentang perjalanan anda.',
+    chatMessage: 'Hai CM, saya menemui CMS86 dan ingin mengetahui lebih lanjut tentang perjalanan anda.',
   },
 } as const;
 
@@ -93,6 +93,7 @@ export const ui = {
     malay: 'Bahasa Malaysia',
     home: 'Home',
     startHere: 'Start here',
+    heroStart: 'Start here',
     webinar: 'Webinar',
     disclosure: 'Disclosure',
     privacy: 'Privacy',
@@ -131,7 +132,7 @@ export const ui = {
     myJourney: 'Perjalanan Saya',
     stats: 'Statistik',
     about: 'Tentang',
-    chat: 'Sembang',
+    chat: 'Hubungi',
     menu: 'Menu',
     primaryNav: 'Navigasi utama',
     language: 'Bahasa',
@@ -139,6 +140,7 @@ export const ui = {
     malay: 'Bahasa Malaysia',
     home: 'Laman utama',
     startHere: 'Mula di sini',
+    heroStart: 'Mula',
     webinar: 'Webinar',
     disclosure: 'Pendedahan',
     privacy: 'Privasi',
@@ -165,7 +167,7 @@ export const ui = {
       'Nak dengar cerita perjalanan ni dari aku sendiri? Mesej je aku kat WhatsApp. Takde janji income, kita borak je.',
     messageWhatsapp: 'Mesej aku kat WhatsApp',
     scoreboard: 'Papan skor',
-    scoreboardHeading: 'Dibina untuk pemimpin dan mereka yang ingin menyertai',
+    scoreboardHeading: 'Angka pasukan untuk pemimpin dan bakal ahli',
     scoreboardUpdated: 'Dikemas kini',
     scoreboardPeriod: 'Tempoh papan skor',
     scoreboardFigures: 'Angka papan skor',

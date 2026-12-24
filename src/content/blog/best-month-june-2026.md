@@ -5,8 +5,8 @@ date: 2026-12-21
 category: achievement
 featured: true
 showDisclosure: true
-image: /posts/mlm-highest-commission.jpg
-imageAlt: Man celebrating his highest monthly income at his laptop
+image: /posts/celebrate-featured-en.jpg
+imageAlt: Man in a suit celebrating with fists raised in front of a laptop
 ---
 
 In June 2026, I made about RM95,000 from my network marketing business. Honestly, it was the best month I've ever had.

@@ -5,8 +5,8 @@ date: 2026-12-17
 category: journey
 featured: true
 showDisclosure: true
-image: /posts/starting-2023.jpg
-imageAlt: Man writing notes at a desk while building a new business
+image: /posts/starting-featured-en.jpg
+imageAlt: Hands writing a calendar plan in a notebook on a wooden desk
 ---
 
 Today, more than 1,600 people are in my team across Malaysia, Singapore and Indonesia. Back in July 2023, it was just me, and for most weeks that first year, nothing happened at all.

@@ -5,13 +5,13 @@ date: 2026-12-21
 category: achievement
 featured: true
 showDisclosure: true
-image: /posts/mlm-highest-commission.jpg
-imageAlt: Lelaki tengah raikan income bulanan paling tinggi dia depan laptop
+image: /posts/celebrate-featured-bm.jpg
+imageAlt: Perempuan tengah raikan kejayaan kat meja pejabat
 ---
 
 Bulan Jun 2026, aku dapat lebih kurang RM95,000 dari bisnes network marketing aku. Memang bulan paling best yang aku pernah ada.
 
-![MLM dengan komisen tertinggi](/posts/mlm-highest-commission.jpg)
+![Lelaki tengah raikan depan laptop sambil duduk atas rumput](/posts/celebrate-bm.jpg)
 
 *Jun nampak macam menang besar. Dua bulan lepas tu, lain terus ceritanya.*
 
@@ -44,7 +44,7 @@ Diorang stay beberapa bulan. Lepas tu diorang pergi.
 
 Boleh nampak kat volume. Dari puncak bulan Jun, turun minggu demi minggu: 114,000, 109,000, 95,000, 93,000, 87,000. Hujung Ogos, dah balik dekat 38,000.
 
-![Carta pasaran lepas naik dan jatuh mendadak](/posts/income-drop.jpg)
+![Lelaki pegang kepala depan laptop yang tunjuk carta jatuh](/posts/charts-drop-bm.jpg)
 
 *Masa jatuh lepas Jun tu memang nampak jelas, sama macam masa naik tadi.*
 

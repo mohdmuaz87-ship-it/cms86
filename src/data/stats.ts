@@ -19,28 +19,28 @@ export const teamTotal = 1666;
 export const careerTitles = [
   {
     id: 'executive',
-    title: 'Executive',
+    title: 'Emerald',
     count: 3,
-    breakdown: [{ label: '1-Star Executive', count: 3 }],
+    breakdown: [{ label: '1-Star Emerald', count: 3 }],
   },
   {
     id: 'director',
-    title: 'Director',
+    title: 'Ruby',
     count: 30,
     breakdown: [
-      { label: '1-Star Director', count: 19 },
-      { label: '2-Star Director', count: 7 },
-      { label: '3-Star Director', count: 4 },
+      { label: '1-Star Ruby', count: 19 },
+      { label: '2-Star Ruby', count: 7 },
+      { label: '3-Star Ruby', count: 4 },
     ],
   },
   {
     id: 'manager',
-    title: 'Manager',
+    title: 'Sapphire',
     count: 147,
     breakdown: [
-      { label: '1-Star Manager', count: 55 },
-      { label: '2-Star Manager', count: 73 },
-      { label: '3-Star Manager', count: 19 },
+      { label: '1-Star Sapphire', count: 55 },
+      { label: '2-Star Sapphire', count: 73 },
+      { label: '3-Star Sapphire', count: 19 },
     ],
   },
   {
@@ -392,7 +392,7 @@ export const scoreboard = {
       short: 'Team members in leadership roles',
       source: 'Team records',
       detail:
-        '180 team members have grown into leadership roles: 3 Executives, 30 Directors and 147 Managers.',
+        '180 team members have grown into leadership roles: 3 Emerald, 30 Ruby and 147 Sapphire.',
       format: 'count',
       value: 180,
     },

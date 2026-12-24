@@ -7,11 +7,12 @@ const lang = getLang(Astro.url.pathname);
 const copy = t(lang);
 const text = getSiteCopy(lang);
 const chatHref = whatsappHref(text.chatMessage);
+const wallpaper = lang === 'ms' ? '/hero-wallpaper-bm.jpg' : '/hero-wallpaper.jpg';
 ---
 
 <section class="hero" aria-label={copy.introduction}>
   <div class="hero-wallpaper" aria-hidden="true">
-    <img src="/hero-wallpaper.jpg" alt="" width="1920" height="1080" decoding="async" />
+    <img src={wallpaper} alt="" width="1920" height="1080" decoding="async" />
   </div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-inner">
@@ -21,7 +22,7 @@ const chatHref = whatsappHref(text.chatMessage);
       <a class="btn" href={chatHref} rel="noopener noreferrer" target="_blank">
         {text.webinarCta}
       </a>
-      <a class="btn btn-ghost" href={localizePath('/start-here/', lang)}>{copy.startHere}</a>
+      <a class="btn btn-ghost" href={localizePath('/start-here/', lang)}>{copy.heroStart}</a>
     </div>
   </div>
 </section>
