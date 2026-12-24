@@ -91,3 +91,5 @@ Ni angka aku, bukan ramalan income korang. Kebanyakan orang dalam direct selling
 Dalam webinar aku, aku cerita pasal setahun penuh: masa naik, masa jatuh, dan apa yang aku tengah bina sekarang. Atau mesej je aku, tanya apa-apa pun boleh.
 
 [Join webinar](/bm/webinar/) · [Mesej aku kat WhatsApp](https://wa.me/60000000000?text=Hai%20CM%2C%20aku%20baca%20post%20awak%20pasal%20Jun%202026.%20Boleh%20cerita%20lagi%3F)
+
+Seterusnya: [Macam mana aku jumpa customer yang tengah nak travel](/bm/marketing-strategy/travel-search-for-customers/).
