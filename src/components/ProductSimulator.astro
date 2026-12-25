@@ -77,10 +77,10 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
             <span>{s('Your joining pack', 'Pakej penyertaan anda')}</span>
             <select name="pack">
               <option value="starter">{s('Starter', 'Permulaan')}: RM440, 77 QV</option>
-              <option value="core" selected>{s('Core', 'Teras')}: RM1,298, 180 QV</option>
-              <option value="advanced">{s('Advanced', 'Lanjutan')}: RM2,640, 360 QV</option>
-              <option value="plus">{s('Advanced Plus', 'Lanjutan Plus')}: RM5,280, 720 QV</option>
-              <option value="premium">Premium: RM8,800, 1,200 QV</option>
+              <option value="core" selected>Three-X: RM1,298, 180 QV</option>
+              <option value="advanced">Six-X: RM2,640, 360 QV</option>
+              <option value="plus">Eleven-X: RM5,280, 720 QV</option>
+              <option value="premium">Twenty-X: RM8,800, 1,200 QV</option>
             </select>
           </label>
           <label>
@@ -115,8 +115,8 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
         <p class="sim-note">
           {
             s(
-              'How you win: reach the target rank and the target income in the last 4 weeks before time runs out. Core pack price and volume are from the simulator notes. Other pack prices are game assumptions. Plan figures are in USD; RM uses the rate of 4.40.',
-              'Cara untuk menang: capai pangkat sasaran dan pendapatan sasaran dalam 4 minggu terakhir sebelum masa tamat. Harga dan jumlah jualan pakej Teras diambil daripada nota simulator. Harga pakej lain ialah andaian permainan. Angka pelan dinyatakan dalam USD; RM menggunakan kadar 4.40.',
+              'How you win: reach the target rank and the target income in the last 4 weeks before time runs out. Three-X pack price and volume are from the simulator notes. Other pack prices are game assumptions. Plan figures are in USD; RM uses the rate of 4.40.',
+              'Cara untuk menang: capai pangkat sasaran dan pendapatan sasaran dalam 4 minggu terakhir sebelum masa tamat. Harga dan jumlah jualan pakej Three-X diambil daripada nota simulator. Harga pakej lain ialah andaian permainan. Angka pelan dinyatakan dalam USD; RM menggunakan kadar 4.40.',
             )
           }
         </p>
@@ -281,7 +281,7 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
               <ul>
                 <li>Keuntungan runcit: RM88 bagi setiap pesanan Product X daripada pelanggan anda sendiri. Ini ialah andaian, lihat di bawah.</li>
                 <li>Premium pelanggan: 5% pada 300 hingga 599 QV pelanggan, 10% pada 600 hingga 1,199, 20% pada 1,200 atau lebih (bergolek), dibayar berdasarkan QV pelanggan minggu ini.</li>
-                <li>Bonus pengenalan produk, dibayar kepada pendaftar yang aktif: Permulaan RM0, Teras RM154, Lanjutan RM330, Lanjutan Plus RM726, Premium RM1,782.</li>
+                <li>Bonus pengenalan produk, dibayar kepada pendaftar yang aktif: Permulaan RM0, Three-X RM154, Six-X RM330, Eleven-X RM726, Twenty-X RM1,782.</li>
                 <li>Bonus pendapatan peringkat: 10% daripada BV peringkat pertama ejen anda, bermula daripada Sapphire 1 Bintang. Ejen dengan 0 PV dilangkau dan ejen seterusnya naik ke atas.</li>
                 <li>Bonus binari: bermula daripada Sapphire 1 Bintang dengan sekurang-kurangnya 300 BV di sebelah bayaran (sebelah yang lebih kecil). Jumlah jualan sebelah bayaran ditolak daripada kedua-dua belah apabila dibayar. Jumlah jualan sebelah bayaran bertahan selama 24 minggu, sebelah kuasa selama 52 minggu, dan kedua-dua belah dikosongkan jika anda tidak aktif.</li>
                 <li>Bonus padanan mentor: bermula daripada Ruby 1 Bintang, padanan sebanyak 20%, 15%, 10%, 7%, 7% dan 5% atau 7% bagi sehingga enam generasi pemimpin berpangkat Ruby 1 Bintang atau lebih tinggi, dengan had bagi setiap pemimpin antara $250 hingga $5,000.</li>
@@ -291,10 +291,10 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
 
               <h4>Usaha, bukan nasib</h4>
               <ul>
-                <li>Setiap jam mencari pelanggan membawa 0.06 pelanggan baharu, iaitu kira-kira 1 pelanggan bagi setiap 17 jam pada tahap Biasa.</li>
-                <li>Setiap jam membentangkan perniagaan membawa 0.025 ejen baharu, iaitu kira-kira 1 ejen bagi setiap 40 jam. Acara pada minggu itu mendarabkan kadar ini sebanyak 1.6. Iklan menambah 1 pelanggan dan 0.2 ejen.</li>
-                <li>Hasil separa dibawa ke minggu seterusnya: 0.6 pelanggan minggu ini ditambah 0.5 pada minggu berikutnya menghasilkan satu pelanggan, dengan baki 0.1. Tahap Mudah meningkatkan kadar ini sebanyak 30%; tahap Sukar menurunkannya sebanyak 20 hingga 25%.</li>
-                <li>Pasukan anda mengikut peraturan yang sama. Ejen menyertai dalam campuran tetap: 55% santai, 30% tetap dan 15% pembina yang kuat, dan setiap seorang membawa pelanggan dan ejen mengikut usaha mereka. Pakej penyertaan juga mengikut campuran tetap.</li>
+                <li>Setiap jam mencari pelanggan membawa 0.06 pelanggan baharu, iaitu kira-kira 1 pelanggan bagi setiap 17 jam pada tahap Biasa. Selepas 10 jam dalam seminggu, setiap jam tambahan membawa separuh sahaja.</li>
+                <li>Setiap jam membentangkan perniagaan membawa 0.025 ejen baharu, iaitu kira-kira 1 ejen bagi setiap 40 jam. Acara pada minggu itu mendarabkan kadar ini sebanyak 1.6. Iklan menambah 0.4 pelanggan dan 0.1 ejen.</li>
+                <li>Hasil separa dibawa ke minggu seterusnya: 0.6 pelanggan minggu ini ditambah 0.5 pada minggu berikutnya menghasilkan satu pelanggan, dengan baki 0.1. Tahap Mudah meningkatkan kadar ini sebanyak 15%; tahap Sukar menurunkannya sebanyak 20 hingga 25%.</li>
+                <li>Pasukan anda juga mengumpul hasil separa, dan perubahan kadar bagi tahap Mudah dan Sukar di atas turut digunakan pada mereka. Ejen menyertai dalam campuran tetap: 55% santai, 30% tetap dan 15% pembina yang kuat, dan setiap seorang membawa pelanggan dan ejen mengikut usaha mereka. Pakej penyertaan juga mengikut campuran tetap.</li>
                 <li>Mereka yang berhenti merupakan bahagian tetap setiap minggu: ejen yang baharu, tidak dilatih dan kurang berusaha berhenti dahulu. Melatih pasukan anda, serta ejen yang memperoleh $100 atau lebih sebulan, membuatkan mereka kekal lebih lama. Pelanggan berhenti pada kadar kira-kira 8% sebulan. Pilihan yang sama sentiasa memberikan hasil yang sama.</li>
               </ul>
 
@@ -302,7 +302,10 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
               <ul>
                 <li>Product X berharga $100 sebulan dan membawa 77 QV, sepadan dengan harga dan jumlah jualan satu pek produk bulanan dalam helaian perancangan anda sendiri. BV dianggap sama dengan QV.</li>
                 <li>Keuntungan runcit bagi setiap pesanan tiada dalam dokumen pelan (dokumen itu merujuk kepada senarai harga). Permainan ini menggunakan $20, berdasarkan RM88 bagi setiap pek dalam helaian anda.</li>
-                <li>Tempoh bergolek 31 hari dimodelkan sebagai 4 minggu, dan sebulan sebagai 4 minggu.</li>
+                <li>Tempoh bergolek 31 hari dimodelkan sebagai 4 minggu, dan sebulan sebagai 4 minggu. Setiap pelanggan membuat pesanan pada minggu mereka menyertai dan setiap 4 minggu selepas itu.</li>
+                <li>Anda hanya boleh membelanjakan wang tunai yang ada. Pesanan bulanan dibayar dahulu, kemudian acara dan iklan, kemudian jam anda. Bayaran di bawah $25 disimpan dan ditambah kepada bayaran kemudian.</li>
+                <li>Satu kaki pendaftaran boleh menyumbang paling banyak separuh daripada jumlah jualan barisan bawah yang diperlukan bagi sesuatu pangkat. OL2L ialah jumlah jualan di luar dua kaki pendaftaran terbesar anda. Baki binari ialah jumlah jualan yang masuk ke setiap belah dalam 4 minggu terakhir.</li>
+                <li>Ejen berhenti merekrut apabila kira-kira 600 orang telah menyertai, supaya permainan kekal pantas. Had padanan menggunakan $5,000 bagi setiap pemimpin pada semua pangkat.</li>
                 <li>Jumlah jualan pelanggan anda sendiri masuk ke sebelah binari anda yang lebih kecil. Pembelian sendiri melebihi 110 BV sebulan juga masuk ke sebelah bayaran anda, seperti yang dinyatakan dalam pelan.</li>
                 <li>Saiz kumpulan kepimpinan tidak diterbitkan, jadi nilai tunainya tidak dibayar dalam permainan. Had keseluruhan syarikat (31% untuk binari, 15% untuk padanan) digunakan pada jumlah jualan pasukan yang disimulasikan.</li>
               </ul>
@@ -313,7 +316,7 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
               <ul>
                 <li>Retail profit: RM88 per Product X order from your own customers. Assumed, see below.</li>
                 <li>Customer premium: 5% at 300 to 599 customer QV, 10% at 600 to 1,199, 20% at 1,200 or more (rolling), paid on this week's customer QV.</li>
-                <li>Product introduction bonus, paid to an active enroller: Starter RM0, Core RM154, Advanced RM330, Advanced Plus RM726, Premium RM1,782.</li>
+                <li>Product introduction bonus, paid to an active enroller: Starter RM0, Three-X RM154, Six-X RM330, Eleven-X RM726, Twenty-X RM1,782.</li>
                 <li>Level earnings bonus: 10% of the BV of your first level of agents, from 1-Star Sapphire. Agents with 0 PV are skipped and the next agents move up.</li>
                 <li>Binary bonus: from 1-Star Sapphire with at least 300 BV on the pay (smaller) side. The pay side volume is taken off both sides when paid. Pay side volume lasts 24 weeks, power side 52 weeks, and both sides are cleared if you are not active.</li>
                 <li>Mentor matching bonus: from 1-Star Ruby, a match of 20%, 15%, 10%, 7%, 7% and 5% or 7% on up to six generations of 1-Star Ruby or higher leaders, capped per leader at $250 to $5,000.</li>
@@ -323,10 +326,10 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
 
               <h4>Effort, not luck</h4>
               <ul>
-                <li>Every hour finding customers brings 0.06 of a new customer, so about 1 customer per 17 hours on Normal.</li>
-                <li>Every hour presenting the business brings 0.025 of a new agent, so about 1 agent per 40 hours. An event that week multiplies this by 1.6. Ads add 1 customer and 0.2 of an agent.</li>
-                <li>Part results carry over: 0.6 of a customer this week plus 0.5 next week makes one customer, with 0.1 left over. Easy raises these rates by 30%; Hard lowers them by 20 to 25%.</li>
-                <li>Your team follows the same rules. Agents join in a fixed mix: 55% casual, 30% steady and 15% strong builders, and each brings customers and agents in line with their effort. Joining packs follow a fixed mix too.</li>
+                <li>Every hour finding customers brings 0.06 of a new customer, so about 1 customer per 17 hours on Normal. After 10 hours in a week, each extra hour brings half as much.</li>
+                <li>Every hour presenting the business brings 0.025 of a new agent, so about 1 agent per 40 hours. An event that week multiplies this by 1.6. Ads add 0.4 of a customer and 0.1 of an agent.</li>
+                <li>Part results carry over: 0.6 of a customer this week plus 0.5 next week makes one customer, with 0.1 left over. Easy raises these rates by 15%; Hard lowers them by 20 to 25%.</li>
+                <li>Your team also builds up part results, and the Easy and Hard changes above apply to them too. Agents join in a fixed mix: 55% casual, 30% steady and 15% strong builders, and each brings customers and agents in line with their effort. Joining packs follow a fixed mix too.</li>
                 <li>Drop-outs are a fixed share each week: new, untrained, low-effort agents leave first. Training your team, and agents earning $100 or more a month, make them stay longer. Customers stop at about 8% a month. The same choices always give the same result.</li>
               </ul>
 
@@ -334,7 +337,10 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
               <ul>
                 <li>Product X costs $100 a month and carries 77 QV, matching the price and volume of a monthly product sleeve in your own planning sheet. BV is taken as equal to QV.</li>
                 <li>Retail profit per order is not in the plan document (it points to the price list). The game uses $20, from your sheet's RM88 per sleeve.</li>
-                <li>The 31-day rolling period is modelled as 4 weeks, and a month as 4 weeks.</li>
+                <li>The 31-day rolling period is modelled as 4 weeks, and a month as 4 weeks. Each customer orders in the week they join and every 4 weeks after that.</li>
+                <li>You can only spend cash you have. Your monthly order is paid first, then events and ads, then your hours. Pay under $25 is held and added to a later payment.</li>
+                <li>One enrolment leg can supply at most half of the downline volume a rank needs. OL2L is the volume outside your two largest enrolment legs. Binary balance is the volume added to each side in the last 4 weeks.</li>
+                <li>Agents stop recruiting once about 600 people have joined, to keep the game fast. The matching cap uses $5,000 per leader at every rank.</li>
                 <li>Your own customers' volume goes to your smaller binary side. Own purchases above 110 BV a month also go to your pay side, as the plan says.</li>
                 <li>The leadership pool's size is not published, so its cash value is not paid in the game. Company-wide caps (31% for binary, 15% for matching) are applied to the simulated team's volume.</li>
               </ul>
@@ -804,6 +810,8 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
     pack: string;
     quit: boolean;
     customers: number;
+    customerCohorts: number[];
+    customerLoss: number;
     custProgress: number;
     agentProgress: number;
     lastOrderWeek: number;
@@ -811,14 +819,14 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
     customerQvWeeks: number[];
     customerOrders: number;
     carry: Record<Side, Bucket[]>;
+    sideWeeks: Record<Side, number[]>;
     earned: number;
     spent: number;
     earnedWeeks: number[];
-    binaryWeeks: number[];
     career: number;
     paidRank: number;
     trained: number;
-    advance: Record<number, { firstWeek: number; secondPaid: boolean }>;
+    advance: Record<number, { firstWeek: number; secondPaid: boolean; weeksHeld: number }>;
     leg: Side | null;
     introPending?: number;
   };
@@ -827,13 +835,26 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
   const ORDER_USD = 100;
   const ORDER_QV = 77;
   const RETAIL_USD = 20;
+  const HOUR_USD = 3;
+  const ACTIVE_PV = 55;
+  const MAX_PEOPLE = 600;
+  // Scales how fast agents recruit and sell (see teamRates). Tuned so the default
+  // 156-week game on Normal ends near 100 agents and $24,000 net.
+  const TEAM_PACE = 0.3;
+  // What one week of $60 ads brings in.
+  const ADS_CUSTOMERS = 0.4;
+  const ADS_AGENTS = 0.1;
+  const FULL_FIND_HOURS = 10;
+  const BINARY_COMPANY_CAP = 0.31;
+  const MATCHING_COMPANY_CAP = 0.15;
+  const MATCHING_LEADER_CAP_USD = 5000;
 
   const packs: Record<string, { label: string; costRM: number; qv: number; bonusRM: number }> = {
     starter: { label: 'Starter', costRM: 440, qv: 77, bonusRM: 0 },
-    core: { label: 'Core', costRM: 1298, qv: 180, bonusRM: 154 },
-    advanced: { label: 'Advanced', costRM: 2640, qv: 360, bonusRM: 330 },
-    plus: { label: 'Advanced Plus', costRM: 5280, qv: 720, bonusRM: 726 },
-    premium: { label: 'Premium', costRM: 8800, qv: 1200, bonusRM: 1782 },
+    core: { label: 'Three-X', costRM: 1298, qv: 180, bonusRM: 154 },
+    advanced: { label: 'Six-X', costRM: 2640, qv: 360, bonusRM: 330 },
+    plus: { label: 'Eleven-X', costRM: 5280, qv: 720, bonusRM: 726 },
+    premium: { label: 'Twenty-X', costRM: 8800, qv: 1200, bonusRM: 1782 },
   };
 
   const ranks = [
@@ -918,7 +939,10 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
     let lastPay = emptyPay();
     let joinCounter = 0;
     let dropoutCredit = 0;
-    let customerDropoutCredit = 0;
+    let heldPayUSD = 0;
+    let groupVolume: number[] = [];
+    let enrolled: number[][] = [];
+    let companyWeeks: { volume: number; binary: number; matching: number }[] = [];
     let lastEffort = { customers: 0, agents: 0 };
 
     function emptyPay() {
@@ -951,17 +975,19 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
         pack,
         quit: false,
         customers: 0,
+        customerCohorts: [0, 0, 0, 0],
+        customerLoss: 0,
         custProgress: 0,
         agentProgress: 0,
         lastOrderWeek: week,
         pvWeeks: [],
-        customerQvWeeks: [],
+        customerQvWeeks: [0],
         customerOrders: 0,
         carry: { left: [], right: [] },
+        sideWeeks: { left: [0], right: [0] },
         earned: 0,
         spent: 0,
-        earnedWeeks: [],
-        binaryWeeks: [],
+        earnedWeeks: [0],
         career: 1,
         paidRank: 1,
         trained: 0,
@@ -971,7 +997,9 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
     }
 
     function isActive(p: Person) {
-      return !p.quit && week - p.lastOrderWeek <= 4;
+      // Any personal volume counts, including orders from your own customers.
+      // One extra week is allowed because the plan period is 31 days, not 28.
+      return !p.quit && sumLast(p.pvWeeks, 5) >= ACTIVE_PV;
     }
 
     function sumLast(values: number[], count: number) {
@@ -991,25 +1019,31 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
       return current.side;
     }
 
-    function downline(p: Person) {
-      return people.filter((other) => other.id !== p.id && sideOf(other, p) != null);
+    function addCarry(p: Person, side: Side, amount: number) {
+      if (p.quit) return;
+      p.carry[side].push({ week, amount });
+      p.sideWeeks[side][p.sideWeeks[side].length - 1] += amount;
     }
 
-    function addVolume(source: Person, amount: number, own = false) {
+    // Rolling 4-week volume of every enrolment leg. Enrollers always have a lower id than their recruits.
+    function updateGroups() {
+      groupVolume = people.map((p) => (p.quit ? 0 : sumLast(p.pvWeeks, 4)));
+      enrolled = people.map(() => []);
+      for (let id = people.length - 1; id > 0; id--) {
+        const enroller = people[id].enroller!;
+        groupVolume[enroller] += groupVolume[id];
+        enrolled[enroller].push(id);
+      }
+      enrolled.forEach((ids) => ids.reverse());
+    }
+
+    function addVolume(source: Person, amount: number) {
       if (amount <= 0) return;
       let child = source;
-      let parentId = source.parent;
-      let volume = amount;
-      if (own) {
-        // own customer volume goes to the smaller side; handled by caller through a virtual placement
-      }
-      while (parentId != null) {
-        const parent = people[parentId];
-        const side = child.side ?? 'left';
-        if (!parent.quit) parent.carry[side].push({ week, amount: volume });
+      while (child.parent != null) {
+        const parent = people[child.parent];
+        addCarry(parent, child.side ?? 'left', amount);
         child = parent;
-        parentId = parent.parent;
-        volume = amount;
       }
     }
 
@@ -1017,7 +1051,7 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
       if (amount <= 0 || p.quit) return;
       const side: Side = carryTotal(p, 'left') <= carryTotal(p, 'right') ? 'left' : 'right';
       // volume from own customers sits on the smaller side of this person
-      p.carry[side].push({ week, amount });
+      addCarry(p, side, amount);
       // and continues up the tree on the side this person occupies
       addVolume(p, amount);
     }
@@ -1054,44 +1088,27 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
       return person;
     }
 
-    function legVolumes(p: Person) {
-      const vols: Record<Side, number> = { left: 0, right: 0 };
-      for (const other of downline(p)) {
-        if (other.quit) continue;
-        const side = sideOf(other, p);
-        if (!side) continue;
-        vols[side] += sumLast(other.pvWeeks, 4);
-      }
-      return vols;
-    }
-
-    function outsideLegs(p: Person) {
-      // OL2L: volume from second-level legs outside the first level, approximated by downline beyond direct children
-      let total = 0;
-      for (const other of downline(p)) {
-        if (other.quit || other.enroller === p.id) continue;
-        total += sumLast(other.pvWeeks, 4);
-      }
-      return total;
+    // 50% leg rule: one enrolment leg can supply at most half of the volume a rank requires.
+    function qualifiedVolume(legs: number[], required: number) {
+      return legs.reduce((sum, volume) => sum + Math.min(volume, required / 2), 0);
     }
 
     function qualify(p: Person) {
       const pv = sumLast(p.pvWeeks, 4);
-      const legs = legVolumes(p);
-      const smallerLeg = Math.min(legs.left, legs.right);
-      const totalLeg = legs.left + legs.right;
-      // 50% leg rule: qualified downline volume counts at most half from one leg
-      const qdv = Math.min(totalLeg, smallerLeg + totalLeg * 0.5);
-      const balance = Math.min(carryTotal(p, 'left'), carryTotal(p, 'right'));
-      const ol2l = outsideLegs(p);
+      const legs = enrolled[p.id].map((id) => groupVolume[id]).sort((a, b) => b - a);
+      // Volume that arrived on each binary side in the last 4 weeks, whether or not it has been paid out.
+      const balance = Math.min(sumLast(p.sideWeeks.left, 4), sumLast(p.sideWeeks.right, 4));
+      // OL2L: volume outside the two largest enrolment legs.
+      const ol2l = legs.slice(2).reduce((a, b) => a + b, 0);
       let rank = 1;
-      if (!isActive(p)) return { rank: 1, pv, qdv, balance, ol2l, legs };
-      for (let i = 1; i < ranks.length; i++) {
-        const r = ranks[i];
-        if (pv >= r.pv && qdv >= r.qdv && balance >= r.balance && ol2l >= r.ol2l) rank = i + 1;
-        else break;
+      if (isActive(p)) {
+        for (let i = 1; i < ranks.length; i++) {
+          const r = ranks[i];
+          if (pv >= r.pv && qualifiedVolume(legs, r.qdv) >= r.qdv && balance >= r.balance && ol2l >= r.ol2l) rank = i + 1;
+          else break;
+        }
       }
-      return { rank, pv, qdv, balance, ol2l, legs };
+      return { rank, pv, balance, ol2l, legs };
     }
 
     function expireCarry(p: Person) {
@@ -1120,26 +1137,13 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
       }
     }
 
-    function firstLevelBV(p: Person) {
-      const directs = people
-        .filter((o) => o.enroller === p.id)
-        .sort((a, b) => a.id - b.id);
-      let total = 0;
-      const counted: Person[] = [];
-      for (const d of directs) {
-        if (d.quit) continue;
-        const pv = d.pvWeeks[d.pvWeeks.length - 1] ?? 0;
-        if (pv <= 0) {
-          // skipped: next agents enrolled by this agent move up
-          for (const next of people.filter((o) => o.enroller === d.id && !o.quit)) {
-            counted.push(next);
-          }
-          continue;
-        }
-        counted.push(d);
-      }
-      for (const c of counted) total += c.pvWeeks[c.pvWeeks.length - 1] ?? 0;
-      return total;
+    function firstLevelBV(p: Person): number {
+      return enrolled[p.id].reduce((total, id) => {
+        const agent = people[id];
+        // No volume in the rolling period: skip this agent and move the next ones up.
+        if (agent.quit || sumLast(agent.pvWeeks, 4) <= 0) return total + firstLevelBV(agent);
+        return total + agent.pvWeeks[agent.pvWeeks.length - 1];
+      }, 0);
     }
 
     function payPerson(p: Person) {
@@ -1159,10 +1163,10 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
       if (rollingCustomerQv >= 1200) premiumRate = 0.2;
       else if (rollingCustomerQv >= 600) premiumRate = 0.1;
       else if (rollingCustomerQv >= 300) premiumRate = 0.05;
-      pay.premium = active ? weeklyCustomerOrders * ORDER_USD * premiumRate : 0;
+      pay.premium = active ? weeklyCustomerOrders * ORDER_QV * premiumRate : 0;
 
       if (active && q.rank >= 3) {
-        pay.level = firstLevelBV(p) * 0.1 * (ORDER_USD / ORDER_QV);
+        pay.level = firstLevelBV(p) * 0.1;
       }
 
       if (active && q.rank >= 3) {
@@ -1172,7 +1176,7 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
         const payVolume = Math.min(left, right);
         if (payVolume >= 300) {
           const rankInfo = ranks[q.rank - 1];
-          const bonusUSD = Math.min((payVolume * (ORDER_USD / ORDER_QV)) * rankInfo.binary, rankInfo.capRM / RATE);
+          const bonusUSD = Math.min(payVolume * rankInfo.binary, rankInfo.capRM / RATE);
           pay.binary = bonusUSD;
           removeVolume(p, 'left', payVolume);
           removeVolume(p, 'right', payVolume);
@@ -1188,7 +1192,7 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
             const weeksSinceJoin = week - p.joined;
             if (r >= 4 && r <= 6 && weeksSinceJoin <= 8) half *= 2;
             pay.advancement += half;
-            p.advance[r] = { firstWeek: week, secondPaid: false };
+            p.advance[r] = { firstWeek: week, secondPaid: false, weeksHeld: 0 };
           }
           if (p.id === 0) log.push(tr(`Week ${week}: New career title: ${ranks[r - 1].name}.`, `Minggu ${week}: Gelaran kerjaya baharu: ${ranks[r - 1].name}.`));
         }
@@ -1196,8 +1200,9 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
       }
       for (const [key, info] of Object.entries(p.advance)) {
         const r = Number(key);
-        if (info.secondPaid) continue;
-        if (week - info.firstWeek >= 4 && week - info.firstWeek <= 52 && q.rank >= r) {
+        if (info.secondPaid || info.firstWeek === week || q.rank < r) continue;
+        info.weeksHeld += 1;
+        if (info.weeksHeld >= 4 && week - info.firstWeek <= 52) {
           let half = (advancementRM[r - 1] ?? 0) / 2 / RATE;
           if (r >= 4 && r <= 6 && info.firstWeek - p.joined <= 16) half *= 2;
           pay.advancement += half;
@@ -1209,44 +1214,56 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
         poolShares += q.rank === 12 ? 1 : q.rank === 13 ? 5 : 15;
       }
 
-      p.binaryWeeks.push(pay.binary);
       return { pay, q };
     }
 
-    function matchingBonus() {
+    // Share of this week's bonus that fits under a company-wide cap on the last 4 weeks of volume.
+    function capScale(kind: 'binary' | 'matching', due: number, limit: number) {
+      if (due <= 0) return 1;
+      const recent = companyWeeks.slice(-4);
+      const volume = recent.reduce((sum, w) => sum + w.volume, 0);
+      const alreadyPaid = recent.reduce((sum, w) => sum + w[kind], 0);
+      return Math.min(1, Math.max(0, volume * limit - alreadyPaid) / due);
+    }
+
+    function matchingBonus(binary: number[]) {
       const rates = [0.2, 0.15, 0.1, 0.07, 0.07, 0.05];
-      for (const leader of people) {
-        if (leader.quit || leader.paidRank < 6 || !isActive(leader)) continue;
+      return people.map((leader) => {
+        if (leader.paidRank < 6 || !isActive(leader)) return 0;
         let bonus = 0;
-        let generation = 0;
         const visit = (id: number, gen: number) => {
-          if (gen > 6) return;
-          for (const child of people.filter((o) => o.enroller === id)) {
-            if (child.paidRank >= 6) {
-              bonus += (child.binaryWeeks[child.binaryWeeks.length - 1] ?? 0) * rates[gen - 1];
-              visit(child.id, gen + 1);
-            } else {
-              visit(child.id, gen);
-            }
+          for (const childId of enrolled[id]) {
+            const isLeader = people[childId].paidRank >= 6;
+            if (isLeader) bonus += Math.min(binary[childId] * rates[gen], MATCHING_LEADER_CAP_USD);
+            const nextGen = isLeader ? gen + 1 : gen;
+            if (nextGen < rates.length) visit(childId, nextGen);
           }
         };
-        visit(leader.id, 1);
-        void generation;
-        bonus = Math.min(bonus, 5000);
-        if (bonus > 0 && bonus < 0) bonus = 0;
-        if (leader.id === 0) lastPay.matching += bonus;
-        else {
-          leader.earned += bonus;
-          leader.earnedWeeks[leader.earnedWeeks.length - 1] =
-            (leader.earnedWeeks[leader.earnedWeeks.length - 1] ?? 0) + bonus;
-        }
-      }
+        visit(leader.id, 0);
+        return bonus;
+      });
+    }
+
+    // Finding customers gets harder in a long week: hours past the limit bring half as much.
+    function customersFromHours(hours: number) {
+      return (Math.min(hours, FULL_FIND_HOURS) + Math.max(0, hours - FULL_FIND_HOURS) * 0.5) * 0.06;
     }
 
     function effortFactor() {
-      if (difficulty === 'easy') return { customer: 1.3, agent: 1.3 };
+      if (difficulty === 'easy') return { customer: 1.15, agent: 1.15 };
       if (difficulty === 'hard') return { customer: 0.8, agent: 0.75 };
       return { customer: 1, agent: 1 };
+    }
+
+    // Customers order in the week they join and every 4 weeks after that.
+    function addCustomers(p: Person, count: number) {
+      p.customers += count;
+      p.customerCohorts[week % 4] += count;
+    }
+
+    function removeCustomer(p: Person) {
+      p.customers -= 1;
+      p.customerCohorts[p.customerCohorts.indexOf(Math.max(...p.customerCohorts))] -= 1;
     }
 
     function playWeek() {
@@ -1258,25 +1275,24 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
         p.customerQvWeeks.push(0);
         p.customerOrders = 0;
         p.earnedWeeks.push(0);
+        p.sideWeeks.left.push(0);
+        p.sideWeeks.right.push(0);
       }
 
-      const find = Number(root.querySelector<HTMLInputElement>('[name="find"]')!.value);
-      const present = Number(root.querySelector<HTMLInputElement>('[name="present"]')!.value);
+      let find = Number(root.querySelector<HTMLInputElement>('[name="find"]')!.value);
+      let present = Number(root.querySelector<HTMLInputElement>('[name="present"]')!.value);
       const train = Number(root.querySelector<HTMLInputElement>('[name="train"]')!.value);
-      const event = root.querySelector<HTMLInputElement>('[name="event"]')!.checked;
-      const ads = root.querySelector<HTMLInputElement>('[name="ads"]')!.checked;
+      let event = root.querySelector<HTMLInputElement>('[name="event"]')!.checked;
+      let ads = root.querySelector<HTMLInputElement>('[name="ads"]')!.checked;
       const order = root.querySelector<HTMLInputElement>('[name="order"]')!.checked;
       const placement = root.querySelector<HTMLSelectElement>('[name="placement"]')!.value;
       const you = people[0];
       const factor = effortFactor();
 
-      let costs = (find + present + train) * 3;
-      if (event) costs += 150;
-      if (ads) costs += 60;
-
-      const monthlyDue = week % 4 === 1;
-      if (order && monthlyDue) {
-        if (cashUSD - costs >= ORDER_USD) {
+      // You can only spend cash you have. The order comes first because it keeps you active.
+      let costs = 0;
+      if (order && week - you.lastOrderWeek >= 4) {
+        if (cashUSD >= ORDER_USD) {
           costs += ORDER_USD;
           you.lastOrderWeek = week;
           you.pvWeeks[you.pvWeeks.length - 1] += ORDER_QV;
@@ -1285,15 +1301,31 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
           log.push(tr(`Week ${week}: Not enough cash for your Product X order. You may drop out of active status.`, `Minggu ${week}: Wang tunai tidak mencukupi untuk pesanan Product X anda. Status aktif anda mungkin terhenti.`));
         }
       }
+      let cutBack = false;
+      if (event) {
+        if (cashUSD - costs >= 150) costs += 150;
+        else { event = false; cutBack = true; }
+      }
+      if (ads) {
+        if (cashUSD - costs >= 60) costs += 60;
+        else { ads = false; cutBack = true; }
+      }
+      const hoursCost = (find + present) * HOUR_USD;
+      const affordable = hoursCost > 0 ? Math.min(1, Math.max(0, cashUSD - costs) / hoursCost) : 1;
+      if (affordable < 1) cutBack = true;
+      find *= affordable;
+      present *= affordable;
+      costs += hoursCost * affordable;
+      if (cutBack) log.push(tr(`Week ${week}: Not enough cash for all your activities, so you did less this week.`, `Minggu ${week}: Wang tunai tidak mencukupi untuk semua aktiviti anda, jadi anda melakukan kurang pada minggu ini.`));
 
-      let customerGain = find * 0.06 * factor.customer + (ads ? 1 : 0);
-      let agentGain = present * 0.025 * factor.agent * (event ? 1.6 : 1) + (ads ? 0.2 : 0);
+      let customerGain = customersFromHours(find) * factor.customer + (ads ? ADS_CUSTOMERS : 0);
+      let agentGain = present * 0.025 * factor.agent * (event ? 1.6 : 1) + (ads ? ADS_AGENTS : 0);
       lastEffort = { customers: customerGain, agents: agentGain };
 
       you.custProgress += customerGain;
       const newCustomers = Math.floor(you.custProgress + 1e-9);
       you.custProgress -= newCustomers;
-      you.customers += newCustomers;
+      addCustomers(you, newCustomers);
 
       you.agentProgress += agentGain;
       const newAgents = Math.floor(you.agentProgress + 1e-9);
@@ -1315,7 +1347,7 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
       const existing = people.slice(1).filter((p) => !p.quit);
       for (const agent of existing) {
         // agent monthly order, including agents who can return to active status
-        if (monthlyDue) {
+        if (week - agent.lastOrderWeek >= 4) {
           const orderCost = ORDER_USD;
           if (agent.earned - agent.spent >= -200 || agent.type !== 'casual') {
             agent.spent += orderCost;
@@ -1327,16 +1359,16 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
         if (!isActive(agent)) continue;
         const ratesFor = teamRates[agent.type];
         const trainingBoost = 1 + Math.min(0.3, train * 0.01);
-        agent.custProgress += ratesFor.c * factor.customer;
+        agent.custProgress += ratesFor.c * factor.customer * TEAM_PACE;
         const gained = Math.floor(agent.custProgress + 1e-9);
         agent.custProgress -= gained;
-        agent.customers += gained;
+        addCustomers(agent, gained);
 
-        agent.agentProgress += ratesFor.a * factor.agent * trainingBoost;
+        agent.agentProgress += ratesFor.a * factor.agent * TEAM_PACE * trainingBoost;
         const recruited = Math.floor(agent.agentProgress + 1e-9);
         agent.agentProgress -= recruited;
         for (let i = 0; i < recruited; i++) {
-          if (people.length > 600) break;
+          if (people.length > MAX_PEOPLE) break;
           const pack = packMix[joinCounter % packMix.length];
           const type = typeMix[joinCounter % typeMix.length];
           joinCounter += 1;
@@ -1347,47 +1379,57 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
         agent.trained += train > 0 && agent.enroller === 0 ? 1 : 0;
       }
 
-      // customer orders monthly
+      // customer orders, every 4 weeks for each customer
       for (const p of people) {
-        if (p.quit) continue;
-        if (monthlyDue && p.customers > 0) {
-          p.customerOrders = p.customers;
-          const qv = p.customers * ORDER_QV;
-          p.customerQvWeeks[p.customerQvWeeks.length - 1] += qv;
-          p.pvWeeks[p.pvWeeks.length - 1] += qv;
-          addOwnVolume(p, qv);
-        }
+        const orders = p.quit ? 0 : p.customerCohorts[week % 4];
+        if (orders <= 0) continue;
+        p.customerOrders = orders;
+        const qv = orders * ORDER_QV;
+        p.customerQvWeeks[p.customerQvWeeks.length - 1] += qv;
+        p.pvWeeks[p.pvWeeks.length - 1] += qv;
+        addOwnVolume(p, qv);
       }
 
-      // customer dropouts ~8% a month
-      customerDropoutCredit += 0;
+      // customer dropouts ~8% a month, from each person's own customers
       for (const p of people) {
-        if (p.customers <= 0) continue;
-        customerDropoutCredit += p.customers * (0.08 / 4);
-      }
-      let customerLeaves = Math.floor(customerDropoutCredit);
-      customerDropoutCredit -= customerLeaves;
-      for (const p of [...people].sort((a, b) => b.customers - a.customers)) {
-        if (customerLeaves <= 0) break;
-        const leave = Math.min(p.customers, customerLeaves);
-        p.customers -= leave;
-        customerLeaves -= leave;
+        if (p.quit) continue;
+        p.customerLoss += p.customers * (0.08 / 4);
+        while (p.customerLoss >= 1 && p.customers > 0) {
+          removeCustomer(p);
+          p.customerLoss -= 1;
+        }
       }
 
       // payouts
+      updateGroups();
       const results = people.map((p) => ({ p, ...payPerson(p) }));
-      matchingBonus();
+      const thisWeek = {
+        volume: people.reduce((sum, p) => sum + p.pvWeeks[p.pvWeeks.length - 1], 0),
+        binary: 0,
+        matching: 0,
+      };
+      companyWeeks.push(thisWeek);
+      const binaryDue = results.reduce((sum, { pay }) => sum + pay.binary, 0);
+      const binaryScale = capScale('binary', binaryDue, BINARY_COMPANY_CAP);
+      for (const { pay } of results) pay.binary *= binaryScale;
+      thisWeek.binary = binaryDue * binaryScale;
+      const matching = matchingBonus(results.map(({ pay }) => pay.binary));
+      const matchingDue = matching.reduce((a, b) => a + b, 0);
+      const matchingScale = capScale('matching', matchingDue, MATCHING_COMPANY_CAP);
+      thisWeek.matching = matchingDue * matchingScale;
 
       for (const { p, pay } of results) {
-        if (p.id === 0) {
-          pay.matching = lastPay.matching;
-        }
+        pay.matching = matching[p.id] * matchingScale;
         const total = pay.retail + pay.premium + pay.intro + pay.level + pay.binary + pay.matching + pay.advancement;
         pay.total = total;
-        pay.paid = total >= 25 || p.id !== 0 ? total : 0;
+        pay.paid = total;
         p.earned += total;
         p.earnedWeeks[p.earnedWeeks.length - 1] = (p.earnedWeeks[p.earnedWeeks.length - 1] ?? 0) + total;
         if (p.id === 0) {
+          // Under $25 is held and added to a later payment.
+          heldPayUSD += total;
+          pay.paid = heldPayUSD >= 25 ? heldPayUSD : 0;
+          heldPayUSD -= pay.paid;
           lastPay = { ...pay, costs };
           cashUSD += pay.paid - costs;
           totalEarnedUSD += total;
@@ -1642,6 +1684,7 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
 
     function render() {
       const you = people[0];
+      updateGroups();
       const q = qualify(you);
       const income4 = sumLast(you.earnedWeeks, 4);
       const joined = people.length - 1;
@@ -1665,16 +1708,17 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
       out('presentLabel')!.textContent = String(present);
       out('trainLabel')!.textContent = String(train);
       const hours = find + present + train;
+      const hoursUSD = (find + present) * HOUR_USD;
       out('hoursNote')!.textContent = tr(
-        `${hours} hours this week. Meetings and travel cost about $3 an hour: $${hours * 3}. Up to 30 hours. Raising one slider above the remaining hours takes hours from the other two.`,
-        `${hours} jam minggu ini. Mesyuarat dan perjalanan menelan kos kira-kira $3 sejam: $${hours * 3}. Sehingga 30 jam. Menaikkan satu peluncur melebihi baki jam akan mengambil jam daripada dua peluncur yang lain.`,
+        `${hours} hours this week. Meetings and travel cost about $3 an hour: $${hoursUSD}. Training is free. Up to 30 hours. Raising one slider above the remaining hours takes hours from the other two.`,
+        `${hours} jam minggu ini. Mesyuarat dan perjalanan menelan kos kira-kira $3 sejam: $${hoursUSD}. Latihan adalah percuma. Sehingga 30 jam. Menaikkan satu peluncur melebihi baki jam akan mengambil jam daripada dua peluncur yang lain.`,
       );
 
       const factor = effortFactor();
       const event = root.querySelector<HTMLInputElement>('[name="event"]')!.checked;
       const ads = root.querySelector<HTMLInputElement>('[name="ads"]')!.checked;
-      const projectedCustomers = find * 0.06 * factor.customer + (ads ? 1 : 0);
-      const projectedAgents = present * 0.025 * factor.agent * (event ? 1.6 : 1) + (ads ? 0.2 : 0);
+      const projectedCustomers = customersFromHours(find) * factor.customer + (ads ? ADS_CUSTOMERS : 0);
+      const projectedAgents = present * 0.025 * factor.agent * (event ? 1.6 : 1) + (ads ? ADS_AGENTS : 0);
       out('newCustomers')!.textContent = (week ? lastEffort.customers : projectedCustomers).toFixed(2);
       out('newAgents')!.textContent = (week ? lastEffort.agents : projectedAgents).toFixed(2);
       out('custProgress')!.textContent = `${Math.round(you.custProgress * 100)}%`;
@@ -1686,7 +1730,7 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
       const reqs: string[] = [];
       if (you.paidRank < ranks.length) {
         reqs.push(`${tr('Personal volume (PV)', 'Jumlah jualan peribadi (PV)')} ${num(q.pv)} / ${num(next.pv)}`);
-        if (next.qdv) reqs.push(`${tr('Qualified downline volume, 50% leg rule', 'Jumlah jualan barisan bawah yang layak, peraturan kaki 50%')} ${num(q.qdv)} / ${num(next.qdv)}`);
+        if (next.qdv) reqs.push(`${tr('Qualified downline volume, 50% leg rule', 'Jumlah jualan barisan bawah yang layak, peraturan kaki 50%')} ${num(qualifiedVolume(q.legs, next.qdv))} / ${num(next.qdv)}`);
         if (next.ol2l) reqs.push(`${tr('Outside leg volume (OL2L)', 'Jumlah jualan kaki luar (OL2L)')} ${num(q.ol2l)} / ${num(next.ol2l)}`);
         if (next.balance) reqs.push(`${tr('Binary balance, each side', 'Baki binari, setiap belah')} ${num(q.balance)} / ${num(next.balance)}`);
       }
@@ -1765,21 +1809,21 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
       lastPay = emptyPay();
       joinCounter = 0;
       dropoutCredit = 0;
-      customerDropoutCredit = 0;
+      heldPayUSD = 0;
+      companyWeeks = [];
       lastEffort = { customers: 0, agents: 0 };
 
       cashUSD = Number(data.get('cash')) || 0;
-      const startCash = cashUSD;
       const you = makePerson(0, null, null, null, packKey, 'strong');
       people.push(you);
       const packUSD = pack.costRM / RATE;
       cashUSD -= packUSD;
       totalSpentUSD = packUSD;
       you.spent = packUSD;
+      you.lastOrderWeek = -3; // first monthly order falls in week 1
       you.pvWeeks = [pack.qv];
       you.customerQvWeeks = [0];
       you.earnedWeeks = [0];
-      void startCash;
 
       setup.hidden = true;
       play.hidden = false;
@@ -1788,7 +1832,18 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
 
     setup.addEventListener('submit', (event) => {
       event.preventDefault();
+      const cashInput = setup.querySelector<HTMLInputElement>('[name="cash"]')!;
+      const packSelect = setup.querySelector<HTMLSelectElement>('[name="pack"]')!;
+      const packUSD = packs[packSelect.value].costRM / RATE;
+      if (Number(cashInput.value) < packUSD) {
+        cashInput.setCustomValidity(tr(`This pack costs ${usd(packUSD)}. Start with at least that much cash.`, `Pakej ini berharga ${usd(packUSD)}. Mulakan dengan sekurang-kurangnya jumlah itu.`));
+        cashInput.reportValidity();
+        return;
+      }
       start();
+    });
+    setup.addEventListener('input', () => {
+      setup.querySelector<HTMLInputElement>('[name="cash"]')!.setCustomValidity('');
     });
 
     root.querySelector('[data-next]')!.addEventListener('click', () => playWeek());
