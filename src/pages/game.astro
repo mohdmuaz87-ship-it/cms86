@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductSimulator from '../components/ProductSimulator.astro';
+import { getLang, localizePath } from '../i18n/lang';
+
+const lang = getLang(Astro.url.pathname);
+const ms = lang === 'ms';
+---
+
+<Base
+  title={ms ? 'Permainan' : 'Game'}
+  description={
+    ms
+      ? 'Permainan pembelajaran Product X: lihat cara kaki binari dan pelan pampasan membayar semasa pasukan berkembang. Ini bukan janji pendapatan.'
+      : 'Product X learning game: see how binary legs and the compensation plan pay as a team grows. This is not a promise of income.'
+  }
+  path={localizePath('/game/', lang)}
+>
+  <ProductSimulator page />
+</Base>

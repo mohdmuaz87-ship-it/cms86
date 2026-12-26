@@ -59,6 +59,6 @@ It took me more than two years to go from those empty weeks to weeks where partn
 
 If you're thinking about network marketing and want to hear what the first year is really like, message me on WhatsApp. No sales pitch, and no income promises. Just the honest version.
 
-[Message me on WhatsApp](https://wa.me/60000000000?text=Hi%20CM%2C%20I%20read%20your%20post%20about%20starting%20in%202023.%20Can%20I%20ask%20a%20few%20questions%3F)
+[Message me on WhatsApp](https://wa.me/60123759498?text=Hi%20CM%2C%20I%20read%20your%20post%20about%20starting%20in%202023.%20Can%20I%20ask%20a%20few%20questions%3F)
 
 Next: [2024, when my first busy week was full of customers, not partners](/marketing-strategy/customers-before-partners-2024/).

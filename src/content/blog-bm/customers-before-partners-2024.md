@@ -70,6 +70,6 @@ Kalau kau buat network marketing kat Malaysia dan tahun pertama kau penuh dengan
 
 Kalau kau dah jual dan tengah tertanya-tanya patut ke bina team, mesej aku. Aku cerita macam mana sebenarnya tahun-tahun aku dengan customer.
 
-[Mesej aku kat WhatsApp](https://wa.me/60000000000?text=Hai%20CM%2C%20aku%20baca%20post%202024%20awak%20pasal%20customer%20dan%20partner.%20Boleh%20kita%20borak%3F)
+[Mesej aku kat WhatsApp](https://wa.me/60123759498?text=Hai%20CM%2C%20aku%20baca%20post%202024%20awak%20pasal%20customer%20dan%20partner.%20Boleh%20kita%20borak%3F)
 
 Seterusnya: [2025, bulan-bulan senyap aku dan kenapa aku tak berhenti](/bm/journey/quiet-months-2025/).

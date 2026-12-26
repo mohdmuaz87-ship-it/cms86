@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import StatsBoxes from '../components/StatsBoxes.astro';
 import CategoryDoors from '../components/CategoryDoors.astro';
-import ProductSimulator from '../components/ProductSimulator.astro';
+import GameTeaser from '../components/GameTeaser.astro';
 import PostList from '../components/PostList.astro';
 import { site } from '../config';
 import { getPosts } from '../lib/posts';
@@ -17,7 +17,14 @@ const posts = await getPosts(lang);
 <Base title={site.name} description={getSiteCopy(lang).positioning} path={localizePath('/', lang)} home>
   <Hero />
   <StatsBoxes />
-  <ProductSimulator />
+  <GameTeaser />
   <CategoryDoors />
   <PostList posts={posts} />
 </Base>
+
+<script>
+  if (window.location.hash === '#simulator') {
+    const dest = window.location.pathname.startsWith('/bm') ? '/bm/game/' : '/game/';
+    window.location.replace(dest);
+  }
+</script>

@@ -84,6 +84,8 @@ export const ui = {
   en: {
     myJourney: 'My Journey',
     stats: 'Stats',
+    game: 'Game',
+    mlmCompany: 'MLM company',
     about: 'About',
     chat: 'Chat',
     menu: 'Menu',
@@ -131,6 +133,8 @@ export const ui = {
   ms: {
     myJourney: 'Perjalanan Saya',
     stats: 'Statistik',
+    game: 'Permainan',
+    mlmCompany: 'Syarikat MLM',
     about: 'Tentang',
     chat: 'Hubungi',
     menu: 'Menu',

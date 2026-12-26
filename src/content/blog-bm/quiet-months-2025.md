@@ -65,6 +65,6 @@ Apa yang jadi lepas tu lain. Bulan Disember 2025, untuk kali pertama, partner mu
 
 Kalau bisnes online kau dah jadi senyap dan kau nak dengar macam mana aku lalui masa aku, mesej aku. Aku kongsi apa yang aku buat, termasuk apa yang tak jadi.
 
-[Mesej aku kat WhatsApp](https://wa.me/60000000000?text=Hai%20CM%2C%20aku%20baca%20post%20awak%20pasal%20bulan-bulan%20senyap%20tahun%202025.%20Boleh%20aku%20tanya%20sikit%3F)
+[Mesej aku kat WhatsApp](https://wa.me/60123759498?text=Hai%20CM%2C%20aku%20baca%20post%20awak%20pasal%20bulan-bulan%20senyap%20tahun%202025.%20Boleh%20aku%20tanya%20sikit%3F)
 
 Seterusnya: [Disember 2025 sampai April 2026, bila partner akhirnya mula join team aku](/bm/team-building/partners-start-joining-2026/).

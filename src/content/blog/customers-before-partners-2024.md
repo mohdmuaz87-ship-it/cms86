@@ -70,6 +70,6 @@ If you're doing network marketing in Malaysia and your first year is mostly cust
 
 If you're already selling and wondering whether to build a team, message me. I'll tell you what my customer years actually looked like.
 
-[Message me on WhatsApp](https://wa.me/60000000000?text=Hi%20CM%2C%20I%20read%20your%202024%20post%20about%20customers%20and%20partners.%20Can%20we%20talk%3F)
+[Message me on WhatsApp](https://wa.me/60123759498?text=Hi%20CM%2C%20I%20read%20your%202024%20post%20about%20customers%20and%20partners.%20Can%20we%20talk%3F)
 
 Next: [2025, my quiet months and why I didn't quit](/journey/quiet-months-2025/).

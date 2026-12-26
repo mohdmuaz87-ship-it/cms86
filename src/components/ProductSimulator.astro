@@ -1,370 +1,522 @@
 ---
 import { getLang } from '../i18n/lang';
+import Sim from '../scripts/simulator/engine.js';
+import { T } from '../scripts/simulator/strings.js';
 
+interface Props {
+  page?: boolean;
+}
+
+const { page = false } = Astro.props;
 const lang = getLang(Astro.url.pathname);
 const ms = lang === 'ms';
-const s = (en: string, bm: string) => (ms ? bm : en);
-
-const rankNamesEn = [
-  'Agent',
-  'Active Agent',
-  '1-Star Sapphire',
-  '2-Star Sapphire',
-  '3-Star Sapphire',
-  '1-Star Ruby',
-  '2-Star Ruby',
-  '3-Star Ruby',
-  '1-Star Emerald',
-  '2-Star Emerald',
-  '3-Star Emerald',
-  '1-Star Diamond',
-  '2-Star Diamond',
-  '3-Star Diamond',
-];
+const raw = ms ? T.bm : T.en;
+function keepProductX(value: unknown): unknown {
+  if (typeof value === 'string') {
+    let next = value.replaceAll('Produk X', 'Product X');
+    if (ms) {
+      const swaps: [string, string][] = [
+        ['Triple Diamond', 'Diamond Tiga'],
+        ['Double Diamond', 'Diamond Berganda'],
+        ['Single Diamond', 'Diamond Tunggal'],
+        ['Triple Emerald', 'Emerald Tiga'],
+        ['Double Emerald', 'Emerald Berganda'],
+        ['Single Emerald', 'Emerald Tunggal'],
+        ['Triple Ruby', 'Ruby Tiga'],
+        ['Double Ruby', 'Ruby Berganda'],
+        ['Single Ruby', 'Ruby Tunggal'],
+        ['Triple Sapphire', 'Sapphire Tiga'],
+        ['Double Sapphire', 'Sapphire Berganda'],
+        ['Single Sapphire', 'Sapphire Tunggal'],
+        ['Active Agent', 'Ejen Aktif'],
+      ];
+      for (const [en, bmName] of swaps) next = next.replaceAll(en, bmName);
+    }
+    return next;
+  }
+  if (typeof value === 'function') {
+    return (...args: unknown[]) => keepProductX((value as (...inner: unknown[]) => unknown)(...args));
+  }
+  if (Array.isArray(value)) return value.map(keepProductX);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, keepProductX(inner)]));
+  }
+  return value;
+}
+const t = keepProductX(raw) as typeof T.en;
+const rate = Sim.PLAN.rate;
+const ranks = Sim.PLAN.ranks;
+const packs = Sim.PLAN.packs;
 
 const rankNamesBm = [
   'Ejen',
   'Ejen Aktif',
-  'Sapphire 1 Bintang',
-  'Sapphire 2 Bintang',
-  'Sapphire 3 Bintang',
-  'Ruby 1 Bintang',
-  'Ruby 2 Bintang',
-  'Ruby 3 Bintang',
-  'Emerald 1 Bintang',
-  'Emerald 2 Bintang',
-  'Emerald 3 Bintang',
-  'Diamond 1 Bintang',
-  'Diamond 2 Bintang',
-  'Diamond 3 Bintang',
+  'Sapphire Tunggal',
+  'Sapphire Berganda',
+  'Sapphire Tiga',
+  'Ruby Tunggal',
+  'Ruby Berganda',
+  'Ruby Tiga',
+  'Emerald Tunggal',
+  'Emerald Berganda',
+  'Emerald Tiga',
+  'Diamond Tunggal',
+  'Diamond Berganda',
+  'Diamond Tiga',
 ];
+const rankName = (index: number) => (ms ? rankNamesBm[index] : ranks[index].n);
+const packName = (index: number) => (index === 0 ? (ms ? 'Permulaan' : 'Starter') : packs[index].n);
+const rm = (usd: number) => `RM${Math.round(usd * rate).toLocaleString('en-US')}`;
+const usd = (value: number) => `$${value.toLocaleString('en-US')}`;
 
-const rankNames = ms ? rankNamesBm : rankNamesEn;
+const panels = {
+  stats: t.statsH,
+  next: t.next,
+  path: t.pathH,
+  chart: t.chartH,
+  tree: t.treeH,
+  week: t.planH,
+  results: t.pvH(1),
+  log: t.logH,
+};
+const tabs = {
+  ranks: ms ? 'Pangkat' : 'Ranks',
+  results: ms ? 'Keputusan' : 'Results',
+  chart: ms ? 'Carta' : 'Chart',
+  team: ms ? 'Pasukan' : 'Team',
+  history: ms ? 'Sejarah' : 'History',
+};
 ---
 
-<section class="section section-simulator" id="simulator" aria-labelledby="simulator-heading" data-simulator data-lang={lang}>
+<section
+  class:list={['section', 'section-simulator', { 'section-simulator-page': page }]}
+  id="simulator"
+  aria-labelledby="simulator-heading"
+  data-simulator
+  data-lang={lang}
+>
   <div class="wrap-wide">
     <div class="section-head">
-      <p class="kicker">{s('Learning game', 'Permainan pembelajaran')}</p>
-      <h2 id="simulator-heading">{s('Product X: build your network', 'Product X: bina rangkaian anda')}</h2>
-      <p>
-        {
-          s(
-            'Start with cash, sell Product X at USD 100 a month, recruit agents who copy what you do, and get paid weekly under a full compensation plan.',
-            'Mulakan dengan wang tunai, jual Product X pada USD 100 sebulan, dan rekrut ejen yang mengikuti cara anda bekerja. Bayaran dibuat setiap minggu mengikut pelan pampasan yang lengkap.',
-          )
-        }
-      </p>
-      <p class="sim-disclaimer">
-        {
-          s(
-            'This is a learning game about how the plan pays. It is not a promise of income. The game models drop-outs: many agents stop within months, and most earn less than they spend.',
-            'Ini permainan pembelajaran tentang cara pelan ini membayar. Ia bukan janji pendapatan. Permainan ini turut mengira ejen yang berhenti: ramai berhenti dalam beberapa bulan, dan kebanyakan memperoleh kurang daripada yang dibelanjakan.',
-          )
-        }
-      </p>
+      <p class="kicker">{ms ? 'Permainan pembelajaran' : 'Learning game'}</p>
+      {page ? <h1 id="simulator-heading">{t.title}</h1> : <h2 id="simulator-heading">{t.title}</h2>}
+      <p>{t.sub}</p>
+      <div class="sim-toolbar">
+        <div class="sim-toggle" role="group" aria-label={ms ? 'Mata wang paparan' : 'Display currency'}>
+          <button type="button" data-currency="RM" aria-pressed="true">RM</button>
+          <button type="button" data-currency="USD" aria-pressed="false">USD</button>
+        </div>
+      </div>
+      <p class="sim-disclaimer">{t.disc}</p>
     </div>
 
     <div class="sim-shell">
       <form class="sim-setup" data-setup>
-        <h3>{s('Set up your game', 'Sediakan permainan anda')}</h3>
+        <h3>{t.setupH}</h3>
         <div class="sim-fields">
           <label>
-            <span>{s('Starting cash (USD)', 'Wang tunai permulaan (USD)')}</span>
-            <input type="number" name="cash" min="0" max="100000" step="50" value="1000" />
+            <span>{t.sCash} (<span data-cur-label>RM</span>)</span>
+            <input type="number" name="cash" min="100" step="100" value="5000" />
           </label>
           <label>
-            <span>{s('Your joining pack', 'Pakej penyertaan anda')}</span>
+            <span>{t.sPack}</span>
             <select name="pack">
-              <option value="starter">{s('Starter', 'Permulaan')}: RM440, 77 QV</option>
-              <option value="core" selected>Three-X: RM1,298, 180 QV</option>
-              <option value="advanced">Six-X: RM2,640, 360 QV</option>
-              <option value="plus">Eleven-X: RM5,280, 720 QV</option>
-              <option value="premium">Twenty-X: RM8,800, 1,200 QV</option>
-            </select>
-          </label>
-          <label>
-            <span>{s('Target rank (level 1 to 14)', 'Pangkat sasaran (tahap 1 hingga 14)')}</span>
-            <select name="targetRank">
               {
-                rankNames.map((name, index) => (
-                  <option value={String(index + 1)} selected={index === 13}>
-                    {index + 1}. {name}
+                packs.map((pack, index) => (
+                  <option value={String(index)} selected={index === 3}>
+                    {packName(index)}: {rm(pack.price)}, {index === 4
+                      ? ms
+                        ? '775 SV (555 sekarang, kemudian 110 pada setiap dua bulan seterusnya)'
+                        : '775 SV (555 now plus 110 in each of the next two months)'
+                      : `${pack.qv} SV`}
                   </option>
                 ))
               }
             </select>
           </label>
           <label>
-            <span>{s('Target income per 4 weeks (USD)', 'Pendapatan sasaran bagi setiap 4 minggu (USD)')}</span>
-            <input type="number" name="targetIncome" min="0" max="1000000" step="100" value="2000" />
+            <span>{t.sMode}</span>
+            <select name="mode">
+              <option value="rank" selected>{t.mRank}</option>
+              <option value="income">{t.mInc}</option>
+            </select>
+          </label>
+          <label data-rank-field>
+            <span>{t.sRank}</span>
+            <select name="targetRank">
+              {
+                ranks.map((_, index) => (
+                  <option value={String(index + 1)} selected={index === 13}>
+                    {index + 1}. {rankName(index)}
+                  </option>
+                ))
+              }
+            </select>
+          </label>
+          <label data-inc-field hidden>
+            <span>{t.sInc} (<span data-cur-label>RM</span>)</span>
+            <input type="number" name="targetIncome" min="100" step="100" value="8800" />
           </label>
           <label>
-            <span>{s('Game length (weeks)', 'Tempoh permainan (minggu)')}</span>
-            <input type="number" name="length" min="4" max="520" step="1" value="156" />
+            <span>{t.sWeeks}</span>
+            <input type="number" name="years" min="1" max="10" step="1" value="5" />
           </label>
           <label>
-            <span>{s('Difficulty', 'Tahap kesukaran')}</span>
+            <span>{t.sCost}</span>
+            <select name="cost">
+              <option value="pay">{t.cPay}</option>
+              <option value="free" selected>{t.cFree}</option>
+            </select>
+          </label>
+          <label>
+            <span>{t.sDiff}</span>
             <select name="difficulty">
-              <option value="easy">{s('Easy', 'Mudah')}</option>
-              <option value="normal" selected>{s('Normal', 'Biasa')}</option>
-              <option value="hard">{s('Hard', 'Sukar')}</option>
+              <option value="easy" selected>{t.dE}</option>
+              <option value="normal">{t.dN}</option>
+              <option value="hard">{t.dH}</option>
             </select>
           </label>
         </div>
-        <p class="sim-note">
-          {
-            s(
-              'How you win: reach the target rank and the target income in the last 4 weeks before time runs out. Three-X pack price and volume are from the simulator notes. Other pack prices are game assumptions. Plan figures are in USD; RM uses the rate of 4.40.',
-              'Cara untuk menang: capai pangkat sasaran dan pendapatan sasaran dalam 4 minggu terakhir sebelum masa tamat. Harga dan jumlah jualan pakej Three-X diambil daripada nota simulator. Harga pakej lain ialah andaian permainan. Angka pelan dinyatakan dalam USD; RM menggunakan kadar 4.40.',
-            )
-          }
-        </p>
-        <button class="btn" type="submit">{s('Start game', 'Mulakan permainan')}</button>
+        <button class="btn" type="submit">{t.start}</button>
       </form>
 
       <div class="sim-play" data-play hidden>
-        <div class="sim-status" aria-live="polite">
-          <div><span>{s('Week', 'Minggu')}</span><strong data-out="week">0 / 156</strong></div>
-          <div><span>{s('Cash', 'Wang tunai')}</span><strong data-out="cash">RM0</strong></div>
-          <div><span>{s('Income, last 4 weeks', 'Pendapatan, 4 minggu terakhir')}</span><strong data-out="income4">RM0</strong></div>
-          <div><span>{s('Paid rank this week', 'Pangkat berbayar minggu ini')}</span><strong data-out="paidRank">{rankNames[0]}</strong></div>
-          <div><span>{s('Career title', 'Gelaran kerjaya')}</span><strong data-out="career">{rankNames[0]}</strong></div>
-          <div><span>{s('Team: active / joined', 'Pasukan: aktif / menyertai')}</span><strong data-out="team">0 / 0</strong></div>
-          <div><span>{s('Your customers', 'Pelanggan anda')}</span><strong data-out="customers">0</strong></div>
-        </div>
-
-        <div class="sim-tree-head">
-          <span>{s('Left leg carry', 'Bawaan kaki kiri')}: <strong data-out="leftCarry">0</strong></span>
-          <span>{s('Goal', 'Matlamat')}: <strong data-out="goal">{rankNames[13]}</strong></span>
-          <span>{s('Right leg carry', 'Bawaan kaki kanan')}: <strong data-out="rightCarry">0</strong></span>
-        </div>
-        <div class="sim-tree" data-tree aria-label={s('Binary network showing left and right leg placement', 'Rangkaian binari yang menunjukkan penempatan kaki kiri dan kanan')}></div>
-        <p class="sim-legend">
-          <span><i class="sim-dot is-active"></i> {s('Bright: active agent', 'Terang: ejen aktif')}</span>
-          <span><i class="sim-dot is-dim"></i> {s('Dim: not active this month', 'Malap: tidak aktif bulan ini')}</span>
-          <span><i class="sim-dot is-quit"></i> {s('Ring: quit', 'Gelang: berhenti')}</span>
-          <span><i class="sim-line-left"></i> {s('Left-side placement', 'Penempatan di sebelah kiri')}</span>
-          <span><i class="sim-line-right"></i> {s('Right-side placement', 'Penempatan di sebelah kanan')}</span>
-        </p>
-
-        <div class="sim-chart-card">
-          <h3>{s('Income per 4 weeks and active team', 'Pendapatan setiap 4 minggu dan pasukan aktif')}</h3>
-          <svg class="sim-chart" data-chart viewBox="0 0 640 200" role="img" aria-label={s('Chart of income per 4 weeks and active team', 'Carta pendapatan setiap 4 minggu dan pasukan aktif')}></svg>
-          <p class="sim-legend">
-            <span><i class="sim-line-income"></i> {s('Income per 4 weeks (RM)', 'Pendapatan setiap 4 minggu (RM)')}</span>
-            <span><i class="sim-line-team"></i> {s('Active team', 'Pasukan aktif')}</span>
-          </p>
-        </div>
-
-        <div class="sim-columns">
-          <div class="sim-panel">
-            <h3>{s('Your week', 'Minggu anda')}</h3>
-            <label class="sim-range">
-              <span>{s('Find customers (hours)', 'Cari pelanggan (jam)')} <strong data-out="findLabel">6</strong></span>
-              <input type="range" name="find" min="0" max="30" value="6" data-hours />
-            </label>
-            <label class="sim-range">
-              <span>{s('Present the business (hours)', 'Bentangkan perniagaan (jam)')} <strong data-out="presentLabel">18</strong></span>
-              <input type="range" name="present" min="0" max="30" value="18" data-hours />
-            </label>
-            <label class="sim-range">
-              <span>{s('Train your team (hours)', 'Latih pasukan anda (jam)')} <strong data-out="trainLabel">6</strong></span>
-              <input type="range" name="train" min="0" max="30" value="6" data-hours />
-            </label>
-            <p class="sim-note" data-out="hoursNote"></p>
-            <p class="sim-note">
-              {s("New customers from this week's effort", 'Pelanggan baharu daripada usaha minggu ini')} <strong data-out="newCustomers">0</strong><br />
-              {s("New agents from this week's effort", 'Ejen baharu daripada usaha minggu ini')} <strong data-out="newAgents">0</strong><br />
-              {s('Progress to your next customer', 'Kemajuan ke pelanggan seterusnya')} <strong data-out="custProgress">0%</strong><br />
-              {s('Progress to your next agent', 'Kemajuan ke ejen seterusnya')} <strong data-out="agentProgress">0%</strong>
-            </p>
-            <label class="sim-check"><input type="checkbox" name="event" /> {s('Host an opportunity event ($150)', 'Anjurkan acara peluang ($150)')}</label>
-            <label class="sim-check"><input type="checkbox" name="ads" /> {s('Run social media ads ($60)', 'Jalankan iklan media sosial ($60)')}</label>
-            <label class="sim-check"><input type="checkbox" name="order" checked /> {s('Monthly Product X order ($100, keeps you active)', 'Pesanan bulanan Product X ($100, mengekalkan status aktif anda)')}</label>
+        <div class="sim-bar">
+          <div class="sim-bar-top">
+            <div class="sim-actions">
+              <button class="btn" type="button" data-play-1>{t.b1}</button>
+              <button class="btn btn-ghost" type="button" data-play-4>{t.b4}</button>
+              <button class="btn btn-ghost" type="button" data-undo>{t.bUndo}</button>
+              <button class="btn btn-ghost" type="button" data-new>{t.bNew}</button>
+              <button class="btn btn-ghost" type="button" data-reset-layout>{ms ? 'Set semula susun atur' : 'Reset layout'}</button>
+            </div>
+            <p class="sim-goal"><strong data-out="goal">{ms ? 'Sasaran' : 'Goal'}: {rankName(13)}</strong></p>
+          </div>
+          <p class="sim-working" data-working hidden>{t.working}</p>
+          <div class="sim-steppers">
+            <div class="sim-stepper">
+              <span>{t.ncShort}</span>
+              <button type="button" data-stepper="nc" data-delta="-1" aria-label={ms ? 'Kurangkan pelanggan' : 'Fewer customers'}>−</button>
+              <strong data-step="nc">1</strong>
+              <button type="button" data-stepper="nc" data-delta="1" aria-label={ms ? 'Tambah pelanggan' : 'More customers'}>+</button>
+            </div>
+            {
+              [1, 2, 3, 4].map((index) => (
+                <div class="sim-stepper">
+                  <span>{packName(index)}</span>
+                  <button type="button" data-stepper={`p${index}`} data-delta="-1" aria-label={`${ms ? 'Kurangkan' : 'Fewer'} ${packName(index)}`}>−</button>
+                  <strong data-step={`p${index}`}>{index === 1 ? '1' : '0'}</strong>
+                  <button type="button" data-stepper={`p${index}`} data-delta="1" aria-label={`${ms ? 'Tambah' : 'More'} ${packName(index)}`}>+</button>
+                </div>
+              ))
+            }
+          </div>
+          <div class="sim-week-opts">
+            <label class="sim-check"><input type="checkbox" name="order" checked /> {t.auto}</label>
             <label class="sim-select">
-              <span>{s('Place your new recruits', 'Tempatkan ahli baharu anda')}</span>
+              <span>{t.place}</span>
               <select name="placement">
-                <option value="auto" selected>{s('Auto (smaller leg)', 'Automatik (kaki yang lebih kecil)')}</option>
-                <option value="left">{s('Left leg', 'Kaki kiri')}</option>
-                <option value="right">{s('Right leg', 'Kaki kanan')}</option>
+                <option value="-1" selected>{t.pA}</option>
+                <option value="0">{t.pL}</option>
+                <option value="1">{t.pR}</option>
               </select>
             </label>
-            <div class="sim-actions">
-              <button class="btn" type="button" data-next>{s('Play next week', 'Main minggu seterusnya')}</button>
-              <button class="btn btn-ghost" type="button" data-restart>{s('Change setup', 'Tukar tetapan')}</button>
-            </div>
           </div>
-
-          <div class="sim-panel">
-            <h3>{s('Next rank', 'Pangkat seterusnya')}: <span data-out="nextRank">{rankNames[1]}</span></h3>
-            <ul class="sim-reqs" data-reqs></ul>
-
-            <h3>{s('Paid this week', 'Bayaran minggu ini')}</h3>
-            <table class="sim-table">
-              <tbody data-pay></tbody>
-            </table>
-          </div>
+          <p class="sim-note" data-cost-note></p>
         </div>
 
-        <div class="sim-panel sim-log-panel">
-          <h3>{s('What happened', 'Apa yang berlaku')}</h3>
-          <ul class="sim-log" data-log></ul>
+        <p class="sim-note" data-full hidden>{t.teamFull}</p>
+
+        <article class="sim-panel sim-live" data-panel="stats">
+          <div class="sim-live-head">
+            <h3>{panels.stats}</h3>
+            <p class="sim-week-result" data-week-result>
+              <span data-out="weekResultLabel">{ms ? 'Minggu ini jika anda set' : 'This week if you play'}</span>
+              <strong data-out="weekResultRank">{rankName(0)}</strong>
+              <span>{ms ? 'Pendapatan' : 'Income'} <span data-out="weekResultIncome">RM0</span></span>
+              <span>{ms ? 'Tunai' : 'Cash'} <span data-out="weekResultCash">RM0</span></span>
+            </p>
+          </div>
+          <div class="sim-status">
+            <div><span>{t.week}</span><strong data-out="week">0 / 260</strong></div>
+            <div><span>{t.cash}</span><strong data-out="cash">RM0</strong></div>
+            <div><span>{t.m4}</span><strong data-out="income4">RM0</strong></div>
+            <div><span>{t.rank}</span><strong data-out="paidRank">{rankName(0)}</strong></div>
+            <div><span>{t.title2}</span><strong data-out="career">{rankName(0)}</strong></div>
+            <div><span>{t.team}</span><strong data-out="team">0 / 0</strong></div>
+            <div><span>{t.cust}</span><strong data-out="customers">0</strong></div>
+          </div>
+        </article>
+
+        <div class="sim-tabs" role="tablist" aria-label={ms ? 'Butiran permainan' : 'Game details'}>
+          <button type="button" role="tab" id="sim-tab-ranks" data-tab="ranks" aria-controls="sim-panel-ranks" aria-selected="false">{tabs.ranks}</button>
+          <button type="button" role="tab" id="sim-tab-results" data-tab="results" aria-controls="sim-panel-results" aria-selected="false">{tabs.results}</button>
+          <button type="button" role="tab" id="sim-tab-chart" data-tab="chart" aria-controls="sim-panel-chart" aria-selected="false">{tabs.chart}</button>
+          <button type="button" role="tab" id="sim-tab-team" data-tab="team" aria-controls="sim-panel-team" aria-selected="false">{tabs.team}</button>
+          <button type="button" role="tab" id="sim-tab-history" data-tab="history" aria-controls="sim-panel-history" aria-selected="false">{tabs.history}</button>
         </div>
 
-        <div class="sim-panel sim-result" data-result hidden>
-          <h3 data-out="resultTitle">{s('Time is up', 'Masa telah tamat')}</h3>
-          <table class="sim-table">
-            <tbody data-result-rows></tbody>
-          </table>
-          <p class="sim-disclaimer">
-            {
-              s(
-                'Most of your team is likely below break-even, even in a good game. That is how plans like this usually play out, and why it is a game, not a promise.',
-                'Kebanyakan ahli pasukan anda berkemungkinan berada di bawah titik pulang modal, walaupun dalam permainan yang baik. Begitulah pelan seperti ini biasanya berlaku, dan sebab itulah ini ialah permainan, bukan janji.',
-              )
-            }
-          </p>
+        <div class="sim-tab-panels">
+          <div class="sim-tab-panel" id="sim-panel-ranks" data-tab-panel="ranks" role="tabpanel" aria-labelledby="sim-tab-ranks" hidden>
+            <article class="sim-panel" data-panel="next">
+              <h3>{panels.next}: <span data-out="nextRank">{rankName(2)}</span></h3>
+              <div data-next-body></div>
+            </article>
+            <article class="sim-panel" data-panel="path">
+              <h3>{panels.path}</h3>
+              <div data-path-body></div>
+            </article>
+          </div>
+
+          <div class="sim-tab-panel" id="sim-panel-results" data-tab-panel="results" role="tabpanel" aria-labelledby="sim-tab-results" hidden>
+            <article class="sim-panel" data-panel="results">
+              <h3 data-out="previewTitle">{panels.results}</h3>
+              <div data-results-body></div>
+            </article>
+          </div>
+
+          <div class="sim-tab-panel" id="sim-panel-chart" data-tab-panel="chart" role="tabpanel" aria-labelledby="sim-tab-chart" hidden>
+            <article class="sim-panel" data-panel="chart">
+              <h3>{panels.chart}</h3>
+              <svg class="sim-chart" data-chart viewBox="0 0 640 200" role="img" aria-label={t.chartH}></svg>
+            </article>
+          </div>
+
+          <div class="sim-tab-panel" id="sim-panel-team" data-tab-panel="team" role="tabpanel" aria-labelledby="sim-tab-team" hidden>
+            <article class="sim-panel" data-panel="tree">
+              <h3>{panels.tree}</h3>
+              <div class="sim-tree-head">
+                <span>{t.leftLeg}: <strong data-out="leftCarry">0</strong></span>
+                <span data-out="leftCount"></span>
+                <span>{t.rightLeg}: <strong data-out="rightCarry">0</strong></span>
+                <span data-out="rightCount"></span>
+              </div>
+              <div class="sim-tree-controls">
+                <label>{t.tLv} <input type="range" data-levels min="3" max="12" value="8" /> <strong data-out="levels">8</strong></label>
+                <label>{t.tZm} <input type="range" data-zoom min="0.5" max="1.6" step="0.1" value="1" /> <strong data-out="zoom">1.0</strong></label>
+                <button class="btn btn-ghost" type="button" data-find>{t.tYou}</button>
+              </div>
+              <div class="sim-tree" data-tree></div>
+              <p class="sim-legend">
+                <span>{t.keyA}</span>
+                <span>{t.keyI}</span>
+                <span>{t.keyQ}</span>
+              </p>
+              <p class="sim-legend">{t.tMore}</p>
+            </article>
+          </div>
+
+          <div class="sim-tab-panel" id="sim-panel-history" data-tab-panel="history" role="tabpanel" aria-labelledby="sim-tab-history" hidden>
+            <article class="sim-panel" data-panel="log">
+              <h3>{panels.log}</h3>
+              <ul class="sim-log" data-log></ul>
+            </article>
+          </div>
         </div>
       </div>
 
       <details class="sim-rules">
-        <summary>{s('The plan rules used in this game', 'Peraturan pelan yang digunakan dalam permainan ini')}</summary>
-        {
-          ms ? (
-            <>
-              <p>
-                Sumber: dokumen pelan pampasan Malaysia (LW0055-R01) dan ringkasan Cara Memperoleh Pendapatan di dalamnya, dengan nama syarikat dan produk dibuang. Angka pelan dinyatakan dalam USD; RM menggunakan kadar pelan iaitu 4.40.
-              </p>
-              <h4>Pangkat dan kelayakan (4 minggu bergolek)</h4>
-            </>
-          ) : (
-            <>
-              <p>
-                Source: the Malaysia compensation plan document (LW0055-R01) and its Ways to Earn summary, with the
-                company and product names removed. Plan figures are in USD; RM uses the plan's rate of 4.40.
-              </p>
-              <h4>Ranks and qualifications (rolling 4 weeks)</h4>
-            </>
-          )
-        }
+        <summary>{t.rulesH}</summary>
+        <p>
+          {
+            ms
+              ? 'Angka pelan dinyatakan dalam USD; RM menggunakan kadar 4.40. Jumlah bergulir selama 4 minggu, dan sebulan dikira sebagai 4 minggu.'
+              : 'Plan figures are in USD; RM uses a rate of 4.40. Totals roll over 4 weeks, and a month counts as 4 weeks.'
+          }
+        </p>
+        <h4>{ms ? 'Pangkat' : 'Ranks'}</h4>
         <div class="sim-table-scroll">
           <table class="sim-table">
             <thead>
               <tr>
-                <th>#</th><th>{s('Rank', 'Pangkat')}</th><th>PV</th><th>QDV</th><th>OL2L</th><th>{s('Binary balance', 'Baki binari')}</th><th>{s('Binary % / weekly cap', '% binari / had mingguan')}</th>
+                <th>#</th>
+                <th>{ms ? 'Pangkat' : 'Rank'}</th>
+                <th>PV</th>
+                <th>GV</th>
+                <th>{ms ? 'Di luar 2 teratas' : 'Outside top 2'}</th>
+                <th>{ms ? 'Imbangan binari, setiap sisi' : 'Binary balance, each side'}</th>
+                <th>{ms ? '% binari / had mingguan' : 'Binary % / weekly cap'}</th>
+                <th>{ms ? 'Bonus naik pangkat' : 'Promotion bonus'}</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>1</td><td>{rankNames[0]}</td><td></td><td></td><td></td><td></td><td></td></tr>
-              <tr><td>2</td><td>{rankNames[1]}</td><td>55</td><td></td><td></td><td></td><td></td></tr>
-              <tr><td>3</td><td>{rankNames[2]}</td><td>75</td><td>750</td><td></td><td></td><td>10% / RM440</td></tr>
-              <tr><td>4</td><td>{rankNames[3]}</td><td>75</td><td>1,500</td><td></td><td></td><td>10% / RM2,200</td></tr>
-              <tr><td>5</td><td>{rankNames[4]}</td><td>75</td><td>2,500</td><td></td><td></td><td>10% / RM6,600</td></tr>
-              <tr><td>6</td><td>{rankNames[5]}</td><td>110</td><td>5,000</td><td></td><td>1,000</td><td>11% / RM11,000</td></tr>
-              <tr><td>7</td><td>{rankNames[6]}</td><td>110</td><td>10,000</td><td></td><td>2,000</td><td>11% / RM15,400</td></tr>
-              <tr><td>8</td><td>{rankNames[7]}</td><td>110</td><td>20,000</td><td></td><td>3,000</td><td>11% / RM22,000</td></tr>
-              <tr><td>9</td><td>{rankNames[8]}</td><td>200</td><td>40,000</td><td>5,000</td><td>5,000</td><td>12% / RM33,000</td></tr>
-              <tr><td>10</td><td>{rankNames[9]}</td><td>200</td><td>100,000</td><td>10,000</td><td>10,000</td><td>12% / RM44,000</td></tr>
-              <tr><td>11</td><td>{rankNames[10]}</td><td>200</td><td>200,000</td><td>15,000</td><td>15,000</td><td>12% / RM66,000</td></tr>
-              <tr><td>12</td><td>{rankNames[11]}</td><td>200</td><td>400,000</td><td>50,000</td><td>20,000</td><td>13% / RM88,000</td></tr>
-              <tr><td>13</td><td>{rankNames[12]}</td><td>200</td><td>1,000,000</td><td>100,000</td><td>25,000</td><td>13% / RM110,000</td></tr>
-              <tr><td>14</td><td>{rankNames[13]}</td><td>200</td><td>2,500,000</td><td>200,000</td><td>30,000</td><td>13% / RM110,000</td></tr>
+              {
+                ranks.map((rank, index) => (
+                  <tr>
+                    <td>{index + 1}</td>
+                    <td>{rankName(index)}</td>
+                    <td>{rank.pv ? rank.pv : '—'}</td>
+                    <td>{rank.gv ? rank.gv.toLocaleString('en-US') : '—'}</td>
+                    <td>{rank.ol ? rank.ol.toLocaleString('en-US') : '—'}</td>
+                    <td>{rank.bb ? rank.bb.toLocaleString('en-US') : '—'}</td>
+                    <td>{rank.bp ? `${Math.round(rank.bp * 100)}% / ${usd(rank.bm)}` : '—'}</td>
+                    <td>{rank.prb ? usd(rank.prb) : '—'}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p>{ms ? 'Tidak lebih separuh daripada GV yang diperlukan boleh datang daripada satu kaki.' : 'No more than half of the required GV can come from one leg.'}</p>
+
+        <h4>{ms ? 'Pakej' : 'Packs'}</h4>
+        <div class="sim-table-scroll">
+          <table class="sim-table">
+            <thead>
+              <tr>
+                <th>{ms ? 'Pakej' : 'Pack'}</th>
+                <th>{ms ? 'Harga' : 'Price'}</th>
+                <th>SV</th>
+                <th>{ms ? 'Bonus jualan pakej' : 'Pack sale bonus'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                packs.map((pack, index) => (
+                  <tr>
+                    <td>{packName(index)}</td>
+                    <td>{usd(pack.price)}</td>
+                    <td>{index === 4 ? '775 (555 + 110 + 110)' : pack.qv}</td>
+                    <td>{usd(pack.psb)}</td>
+                  </tr>
+                ))
+              }
             </tbody>
           </table>
         </div>
 
+        <h4>{ms ? 'Bonus' : 'Bonuses'}</h4>
         {
           ms ? (
-            <>
-              <h4>Lapan cara memperoleh pendapatan</h4>
-              <ul>
-                <li>Keuntungan runcit: RM88 bagi setiap pesanan Product X daripada pelanggan anda sendiri. Ini ialah andaian, lihat di bawah.</li>
-                <li>Premium pelanggan: 5% pada 300 hingga 599 QV pelanggan, 10% pada 600 hingga 1,199, 20% pada 1,200 atau lebih (bergolek), dibayar berdasarkan QV pelanggan minggu ini.</li>
-                <li>Bonus pengenalan produk, dibayar kepada pendaftar yang aktif: Permulaan RM0, Three-X RM154, Six-X RM330, Eleven-X RM726, Twenty-X RM1,782.</li>
-                <li>Bonus pendapatan peringkat: 10% daripada BV peringkat pertama ejen anda, bermula daripada Sapphire 1 Bintang. Ejen dengan 0 PV dilangkau dan ejen seterusnya naik ke atas.</li>
-                <li>Bonus binari: bermula daripada Sapphire 1 Bintang dengan sekurang-kurangnya 300 BV di sebelah bayaran (sebelah yang lebih kecil). Jumlah jualan sebelah bayaran ditolak daripada kedua-dua belah apabila dibayar. Jumlah jualan sebelah bayaran bertahan selama 24 minggu, sebelah kuasa selama 52 minggu, dan kedua-dua belah dikosongkan jika anda tidak aktif.</li>
-                <li>Bonus padanan mentor: bermula daripada Ruby 1 Bintang, padanan sebanyak 20%, 15%, 10%, 7%, 7% dan 5% atau 7% bagi sehingga enam generasi pemimpin berpangkat Ruby 1 Bintang atau lebih tinggi, dengan had bagi setiap pemimpin antara $250 hingga $5,000.</li>
-                <li>Bonus kenaikan pangkat: Sapphire 2 Bintang RM440, Sapphire 3 Bintang RM1,100, Ruby 1 Bintang RM2,200, Ruby 2 Bintang RM4,400, Ruby 3 Bintang RM8,800, Emerald 1 Bintang RM22,000. Separuh apabila anda mula-mula mencapai gelaran itu, separuh lagi selepas 4 minggu tambahan pada pangkat itu dalam tempoh 52 minggu. Bagi Sapphire 2 Bintang hingga Ruby 1 Bintang, setiap separuh menjadi dua kali ganda jika dicapai dengan cepat (8 dan 16 minggu).</li>
-                <li>Kumpulan kepimpinan suku tahunan: pangkat Diamond memperoleh syer (1, 5 atau 15 seminggu). Permainan ini hanya mengira syer.</li>
-              </ul>
-
-              <h4>Usaha, bukan nasib</h4>
-              <ul>
-                <li>Setiap jam mencari pelanggan membawa 0.06 pelanggan baharu, iaitu kira-kira 1 pelanggan bagi setiap 17 jam pada tahap Biasa. Selepas 10 jam dalam seminggu, setiap jam tambahan membawa separuh sahaja.</li>
-                <li>Setiap jam membentangkan perniagaan membawa 0.025 ejen baharu, iaitu kira-kira 1 ejen bagi setiap 40 jam. Acara pada minggu itu mendarabkan kadar ini sebanyak 1.6. Iklan menambah 0.4 pelanggan dan 0.1 ejen.</li>
-                <li>Hasil separa dibawa ke minggu seterusnya: 0.6 pelanggan minggu ini ditambah 0.5 pada minggu berikutnya menghasilkan satu pelanggan, dengan baki 0.1. Tahap Mudah meningkatkan kadar ini sebanyak 15%; tahap Sukar menurunkannya sebanyak 20 hingga 25%.</li>
-                <li>Pasukan anda juga mengumpul hasil separa, dan perubahan kadar bagi tahap Mudah dan Sukar di atas turut digunakan pada mereka. Ejen menyertai dalam campuran tetap: 55% santai, 30% tetap dan 15% pembina yang kuat, dan setiap seorang membawa pelanggan dan ejen mengikut usaha mereka. Pakej penyertaan juga mengikut campuran tetap.</li>
-                <li>Mereka yang berhenti merupakan bahagian tetap setiap minggu: ejen yang baharu, tidak dilatih dan kurang berusaha berhenti dahulu. Melatih pasukan anda, serta ejen yang memperoleh $100 atau lebih sebulan, membuatkan mereka kekal lebih lama. Pelanggan berhenti pada kadar kira-kira 8% sebulan. Pilihan yang sama sentiasa memberikan hasil yang sama.</li>
-              </ul>
-
-              <h4>Andaian permainan</h4>
-              <ul>
-                <li>Product X berharga $100 sebulan dan membawa 77 QV, sepadan dengan harga dan jumlah jualan satu pek produk bulanan dalam helaian perancangan anda sendiri. BV dianggap sama dengan QV.</li>
-                <li>Keuntungan runcit bagi setiap pesanan tiada dalam dokumen pelan (dokumen itu merujuk kepada senarai harga). Permainan ini menggunakan $20, berdasarkan RM88 bagi setiap pek dalam helaian anda.</li>
-                <li>Tempoh bergolek 31 hari dimodelkan sebagai 4 minggu, dan sebulan sebagai 4 minggu. Setiap pelanggan membuat pesanan pada minggu mereka menyertai dan setiap 4 minggu selepas itu.</li>
-                <li>Anda hanya boleh membelanjakan wang tunai yang ada. Pesanan bulanan dibayar dahulu, kemudian acara dan iklan, kemudian jam anda. Bayaran di bawah $25 disimpan dan ditambah kepada bayaran kemudian.</li>
-                <li>Satu kaki pendaftaran boleh menyumbang paling banyak separuh daripada jumlah jualan barisan bawah yang diperlukan bagi sesuatu pangkat. OL2L ialah jumlah jualan di luar dua kaki pendaftaran terbesar anda. Baki binari ialah jumlah jualan yang masuk ke setiap belah dalam 4 minggu terakhir.</li>
-                <li>Ejen berhenti merekrut apabila kira-kira 600 orang telah menyertai, supaya permainan kekal pantas. Had padanan menggunakan $5,000 bagi setiap pemimpin pada semua pangkat.</li>
-                <li>Jumlah jualan pelanggan anda sendiri masuk ke sebelah binari anda yang lebih kecil. Pembelian sendiri melebihi 110 BV sebulan juga masuk ke sebelah bayaran anda, seperti yang dinyatakan dalam pelan.</li>
-                <li>Saiz kumpulan kepimpinan tidak diterbitkan, jadi nilai tunainya tidak dibayar dalam permainan. Had keseluruhan syarikat (31% untuk binari, 15% untuk padanan) digunakan pada jumlah jualan pasukan yang disimulasikan.</li>
-              </ul>
-            </>
+            <ul>
+              <li>Untung runcit: $20 bagi setiap pesanan Product X daripada pelanggan anda sendiri. Angka ini ialah andaian.</li>
+              <li>Bonus pelanggan: 5% pada 300 hingga 599 SV pelanggan, 10% pada 600 hingga 1,199, 20% pada 1,200 atau lebih (bergulir), dibayar atas SV pelanggan minggu ini.</li>
+              <li>Bonus jualan pakej: dibayar kepada pendaftar yang aktif, mengikut pakej di atas.</li>
+              <li>Bonus tahap pasukan: 10% daripada BV tahap pertama ejen anda, bermula daripada Sapphire Tunggal. Ejen dengan 0 PV dilangkau dan ejen seterusnya naik.</li>
+              <li>Bonus binari: bermula pada Sapphire Tunggal, dengan sekurang-kurangnya 300 BV di sisi lebih kecil. Volum yang dibayar ditolak daripada kedua-dua sisi. Volum sisi lebih kecil bertahan 24 minggu, sisi lebih besar 52. Kedua-duanya dikosongkan jika anda tidak aktif.</li>
+              <li>Bonus padanan pemimpin: bermula pada Ruby Tunggal, sehingga enam generasi pemimpin Ruby Tunggal ke atas, pada 20%, 15%, 10%, 7%, 7% dan 5% atau 7%, dihadkan setiap pemimpin pada $250 hingga $5,000.</li>
+              <li>Bonus naik pangkat: separuh apabila mula-mula mencapai gelaran, separuh lagi selepas 4 minggu pada pangkat itu dalam 52 minggu. Bagi Sapphire Berganda, Sapphire Tiga dan Ruby Tunggal, setiap separuh berganda jika diperoleh dengan cepat (8 dan 16 minggu).</li>
+              <li>Kumpulan pemimpin atasan: Diamond Tunggal, Berganda dan Tiga memperoleh 1, 5 atau 15 saham seminggu. Hanya saham dikira.</li>
+            </ul>
           ) : (
-            <>
-              <h4>Eight ways to earn</h4>
-              <ul>
-                <li>Retail profit: RM88 per Product X order from your own customers. Assumed, see below.</li>
-                <li>Customer premium: 5% at 300 to 599 customer QV, 10% at 600 to 1,199, 20% at 1,200 or more (rolling), paid on this week's customer QV.</li>
-                <li>Product introduction bonus, paid to an active enroller: Starter RM0, Three-X RM154, Six-X RM330, Eleven-X RM726, Twenty-X RM1,782.</li>
-                <li>Level earnings bonus: 10% of the BV of your first level of agents, from 1-Star Sapphire. Agents with 0 PV are skipped and the next agents move up.</li>
-                <li>Binary bonus: from 1-Star Sapphire with at least 300 BV on the pay (smaller) side. The pay side volume is taken off both sides when paid. Pay side volume lasts 24 weeks, power side 52 weeks, and both sides are cleared if you are not active.</li>
-                <li>Mentor matching bonus: from 1-Star Ruby, a match of 20%, 15%, 10%, 7%, 7% and 5% or 7% on up to six generations of 1-Star Ruby or higher leaders, capped per leader at $250 to $5,000.</li>
-                <li>Rank advancement bonus: 2-Star Sapphire RM440, 3-Star Sapphire RM1,100, 1-Star Ruby RM2,200, 2-Star Ruby RM4,400, 3-Star Ruby RM8,800, 1-Star Emerald RM22,000. Half when you first reach the title, half after 4 more weeks at that rank within 52 weeks. For 2-Star Sapphire to 1-Star Ruby, each half doubles if earned fast (8 and 16 weeks).</li>
-                <li>Quarterly leadership pool: Diamond ranks earn shares (1, 5 or 15 a week). The game counts shares only.</li>
-              </ul>
+            <ul>
+              <li>Retail profit: $20 per Product X order from your own customers. This figure is an assumption.</li>
+              <li>Customer bonus: 5% at 300 to 599 customer SV, 10% at 600 to 1,199, 20% at 1,200 or more (rolling), paid on this week's customer SV.</li>
+              <li>Pack sale bonus: paid to an active enroller, by pack as above.</li>
+              <li>Team level bonus: 10% of the BV of your first level of agents, from Single Sapphire. Agents with 0 PV are skipped and the next agents move up.</li>
+              <li>Binary bonus: from Single Sapphire, with at least 300 BV on the smaller side. The paid volume is taken off both sides. Smaller-side volume lasts 24 weeks, the larger side 52. Both are cleared if you are not active.</li>
+              <li>Leader matching bonus: from Single Ruby, on up to six generations of Single Ruby or higher leaders, at 20%, 15%, 10%, 7%, 7% and 5% or 7%, capped per leader at $250 to $5,000.</li>
+              <li>Promotion bonus: half on first reaching the title, half after 4 more weeks at that rank within 52 weeks. For Double Sapphire, Triple Sapphire and Single Ruby, each half doubles if earned fast (8 and 16 weeks).</li>
+              <li>Top leader pool: Single, Double and Triple Diamond earn 1, 5 or 15 shares a week. Only shares are counted.</li>
+            </ul>
+          )
+        }
 
-              <h4>Effort, not luck</h4>
-              <ul>
-                <li>Every hour finding customers brings 0.06 of a new customer, so about 1 customer per 17 hours on Normal. After 10 hours in a week, each extra hour brings half as much.</li>
-                <li>Every hour presenting the business brings 0.025 of a new agent, so about 1 agent per 40 hours. An event that week multiplies this by 1.6. Ads add 0.4 of a customer and 0.1 of an agent.</li>
-                <li>Part results carry over: 0.6 of a customer this week plus 0.5 next week makes one customer, with 0.1 left over. Easy raises these rates by 15%; Hard lowers them by 20 to 25%.</li>
-                <li>Your team also builds up part results, and the Easy and Hard changes above apply to them too. Agents join in a fixed mix: 55% casual, 30% steady and 15% strong builders, and each brings customers and agents in line with their effort. Joining packs follow a fixed mix too.</li>
-                <li>Drop-outs are a fixed share each week: new, untrained, low-effort agents leave first. Training your team, and agents earning $100 or more a month, make them stay longer. Customers stop at about 8% a month. The same choices always give the same result.</li>
-              </ul>
-
-              <h4>What the game assumes</h4>
-              <ul>
-                <li>Product X costs $100 a month and carries 77 QV, matching the price and volume of a monthly product sleeve in your own planning sheet. BV is taken as equal to QV.</li>
-                <li>Retail profit per order is not in the plan document (it points to the price list). The game uses $20, from your sheet's RM88 per sleeve.</li>
-                <li>The 31-day rolling period is modelled as 4 weeks, and a month as 4 weeks. Each customer orders in the week they join and every 4 weeks after that.</li>
-                <li>You can only spend cash you have. Your monthly order is paid first, then events and ads, then your hours. Pay under $25 is held and added to a later payment.</li>
-                <li>One enrolment leg can supply at most half of the downline volume a rank needs. OL2L is the volume outside your two largest enrolment legs. Binary balance is the volume added to each side in the last 4 weeks.</li>
-                <li>Agents stop recruiting once about 600 people have joined, to keep the game fast. The matching cap uses $5,000 per leader at every rank.</li>
-                <li>Your own customers' volume goes to your smaller binary side. Own purchases above 110 BV a month also go to your pay side, as the plan says.</li>
-                <li>The leadership pool's size is not published, so its cash value is not paid in the game. Company-wide caps (31% for binary, 15% for matching) are applied to the simulated team's volume.</li>
-              </ul>
-            </>
+        <h4>{ms ? 'Andaian' : 'Assumptions'}</h4>
+        {
+          ms ? (
+            <ul>
+              <li>Product X berharga $100 sebulan dan membawa 77 SV. BV dianggap sama dengan SV.</li>
+              <li>SV pelanggan dikira untuk PV, volum kumpulan, bonus pelanggan dan bonus tahap pasukan, tetapi tidak menambah volum binari.</li>
+              <li>Pembelian sendiri melebihi 110 BV sebulan masuk ke sisi anda yang lebih kecil.</li>
+              <li>Had seluruh syarikat (31% untuk binari, 15% untuk padanan) digunakan pada volum pasukan yang disimulasikan.</li>
+              <li>Ejen menyertai dalam campuran tetap: 55% santai, 30% tetap dan 15% pembina yang kuat.</li>
+              <li>Ejen baharu yang kurang berusaha berhenti dahulu. Ejen yang memperoleh $100 atau lebih sebulan kekal lebih lama. Pelanggan berhenti pada kira-kira 8% sebulan.</li>
+              <li>Pasukan menampung sehingga 60,000 orang.</li>
+            </ul>
+          ) : (
+            <ul>
+              <li>Product X costs $100 a month and carries 77 SV. BV is taken as equal to SV.</li>
+              <li>Customer SV counts for PV, group volume, customer bonus and team level bonus, but adds no binary volume.</li>
+              <li>Your own purchases above 110 BV a month go to your smaller side.</li>
+              <li>Company-wide caps (31% for binary, 15% for matching) apply to the simulated team's volume.</li>
+              <li>Agents join in a fixed mix: 55% casual, 30% steady and 15% strong builders.</li>
+              <li>New, low-effort agents leave first. Agents earning $100 or more a month stay longer. Customers stop at about 8% a month.</li>
+              <li>The team holds up to 60,000 people.</li>
+            </ul>
           )
         }
       </details>
     </div>
   </div>
+
+  <dialog class="sim-end" data-end>
+    <h3 data-end-title>{t.endWin}</h3>
+    <table class="sim-table">
+      <tbody data-end-rows></tbody>
+    </table>
+    <p class="sim-disclaimer" data-end-note>{t.endNote}</p>
+    <form method="dialog">
+      <button class="btn" type="submit" data-end-close>{t.close}</button>
+    </form>
+  </dialog>
 </section>
 
 <style>
   .section-simulator {
     background: transparent;
+    overflow-x: clip;
+    padding: 2.6rem 0;
+  }
+
+  .section-simulator :global(.section-head) {
+    margin-bottom: 1rem;
+  }
+
+  .section-simulator-page {
+    padding-top: 1.5rem;
+  }
+
+  .section-simulator :global(.section-head h1),
+  .section-simulator :global(.section-head h2) {
+    margin-bottom: 0.45rem;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+  }
+
+  .section-simulator :global(.section-head p) {
+    max-width: 46rem;
   }
 
   .sim-disclaimer {
-    margin-top: 0.6rem;
-    padding: 0.75rem 0.95rem;
+    margin-top: 0.55rem;
+    padding: 0.6rem 0.8rem;
     border: 1px solid var(--glass-border);
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.62);
     color: var(--ink);
-    font-size: 0.92rem;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .sim-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.65rem;
+  }
+
+  .sim-toggle {
+    display: inline-flex;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--glass);
+  }
+
+  .sim-toggle button {
+    min-height: 2.75rem;
+    min-width: 3.4rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .sim-toggle button[aria-pressed='true'] {
+    background: var(--cta-bg);
+    color: var(--cta-text);
+    box-shadow: inset 0 0 0 1px var(--cta-border);
   }
 
   .sim-shell {
@@ -381,7 +533,6 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
 
   .sim-setup,
   .sim-panel,
-  .sim-chart-card,
   .sim-rules,
   .sim-status > div {
     border: 1px solid var(--glass-border);
@@ -396,27 +547,27 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
 
   .sim-setup,
   .sim-panel,
-  .sim-chart-card,
-  .sim-rules {
-    padding: 1.25rem 1.3rem;
+  .sim-rules,
+  .sim-bar {
+    padding: 0.85rem 0.95rem;
   }
 
   .sim-setup h3,
-  .sim-panel h3,
-  .sim-chart-card h3 {
-    margin: 0 0 0.9rem;
-    font-size: 1.15rem;
+  .sim-panel h3 {
+    margin: 0;
+    font-size: 1.05rem;
   }
 
   .sim-fields {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.85rem;
+    gap: 0.65rem;
+    margin: 0.7rem 0 0.85rem;
   }
 
   .sim-fields label,
   .sim-select,
-  .sim-range {
+  .sim-tree-controls label {
     display: grid;
     gap: 0.35rem;
     font-size: 0.88rem;
@@ -427,7 +578,7 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
   .sim-fields select,
   .sim-select select {
     width: 100%;
-    min-height: 2.6rem;
+    min-height: 2.75rem;
     padding: 0.45rem 0.7rem;
     border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: 12px;
@@ -438,58 +589,294 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
   }
 
   .sim-note {
-    margin: 0.85rem 0;
+    margin: 0.45rem 0 0;
     color: var(--muted);
-    font-size: 0.88rem;
-    line-height: 1.5;
+    font-size: 0.84rem;
+    line-height: 1.45;
   }
 
   .sim-play {
     display: grid;
-    gap: 1rem;
+    gap: 0.7rem;
   }
 
   .sim-play[hidden],
-  .sim-result[hidden] {
+  .sim-setup[hidden],
+  [data-inc-field][hidden],
+  [data-rank-field][hidden],
+  [data-working][hidden],
+  [data-full][hidden] {
+    display: none;
+  }
+
+  .sim-bar {
+    display: grid;
+    gap: 0.55rem;
+    border: 2px solid var(--cta-border);
+    border-radius: var(--radius-glass);
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  }
+
+  .sim-bar-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.8rem;
+  }
+
+  .sim-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .sim-actions .btn {
+    min-height: 2.4rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.88rem;
+  }
+
+  .sim-goal,
+  .sim-working {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  .sim-steppers {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.28rem;
+  }
+
+  .sim-stepper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2.5rem 1.35rem 2.5rem;
+    align-items: center;
+    gap: 0.12rem;
+    min-height: 2.7rem;
+    padding: 0.1rem 0.12rem 0.1rem 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .sim-stepper span {
+    font-size: 0.75rem;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sim-stepper strong {
+    font-size: 0.95rem;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .sim-stepper button {
+    width: 2.5rem;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .sim-week-opts {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 0.45rem 0.7rem;
+    align-items: end;
+  }
+
+  .sim-live-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 0.8rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .sim-week-result {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.7rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+  }
+
+  .sim-week-result strong,
+  .sim-week-result [data-out='weekResultIncome'],
+  .sim-week-result [data-out='weekResultCash'] {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .sim-live {
+    border: 2px solid var(--cta-border);
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  }
+
+  .sim-live .sim-status > div,
+  .sim-week-result {
+    border: 1px solid var(--cta-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  .sim-week-result {
+    padding: 0.45rem 0.55rem;
+  }
+
+  .sim-tab-panels:not(:has(.sim-tab-panel:not([hidden]))) {
     display: none;
   }
 
   .sim-status {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.7rem;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.4rem;
   }
 
-  .sim-status > div {
+  .sim-status > div,
+  .sim-preview-stats > div {
     display: grid;
-    gap: 0.2rem;
-    padding: 0.9rem 1rem;
+    gap: 0.1rem;
+    padding: 0.45rem 0.55rem;
   }
 
-  .sim-status span {
+  .sim-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    overflow: hidden;
+    border: 2px solid var(--cta-border);
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .sim-tabs button {
+    flex: 1 1 0;
+    min-height: 2.4rem;
+    padding: 0.35rem 0.8rem;
+    border: 0;
+    border-right: 2px solid var(--cta-border);
+    border-radius: 0;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .sim-tabs button:last-child {
+    border-right: 0;
+  }
+
+  .sim-tabs button[aria-selected='true'] {
+    background: var(--cta-bg);
+    color: var(--cta-text);
+  }
+
+  .sim-tabs button:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .sim-tab-panels,
+  .sim-tab-panel {
+    display: grid;
+    gap: 0.7rem;
+    min-width: 0;
+  }
+
+  .sim-tab-panel[hidden] {
+    display: none;
+  }
+
+  .sim-tab-panel .sim-panel h3 {
+    margin-bottom: 0.55rem;
+  }
+
+  .sim-status span,
+  .sim-preview-stats span {
     color: var(--muted);
     font-size: 0.78rem;
   }
 
-  .sim-status strong {
-    font-size: 1.2rem;
-    letter-spacing: -0.02em;
+  .sim-preview-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-bottom: 0.8rem;
   }
 
-  .sim-tree-head {
+  .sim-progress {
+    margin: 0.55rem 0;
+  }
+
+  .sim-progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.8rem;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  .sim-progress-bar {
+    height: 0.55rem;
+    margin-top: 0.3rem;
+    border-radius: 99px;
+    background: rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  .sim-progress-bar i {
+    display: block;
+    height: 100%;
+    background: var(--warm);
+  }
+
+  .sim-tree-head,
+  .sim-tree-controls,
+  .sim-legend {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
+    gap: 0.45rem 1rem;
     color: var(--muted);
-    font-size: 0.88rem;
+    font-size: 0.86rem;
   }
 
-  .sim-tree-head strong {
-    color: var(--ink);
+  .sim-tree-controls {
+    margin: 0.7rem 0;
+    align-items: center;
+  }
+
+  [data-panel='tree'] {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .sim-tree {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     min-height: 3.5rem;
     max-height: 34rem;
     overflow: auto;
@@ -497,25 +884,57 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-glass);
     background: rgba(255, 255, 255, 0.45);
+    touch-action: pan-x pan-y;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sim-tree :global(.sim-tree-zoom) {
+    transform-origin: top left;
+  }
+
+  @media (min-width: 861px) {
+    .sim-tree {
+      overflow: scroll;
+      scrollbar-gutter: stable;
+      scrollbar-width: auto;
+      scrollbar-color: rgba(10, 10, 10, 0.4) rgba(10, 10, 10, 0.08);
+    }
+
+    .sim-tree::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    .sim-tree::-webkit-scrollbar-track {
+      background: rgba(10, 10, 10, 0.08);
+    }
+
+    .sim-tree::-webkit-scrollbar-thumb {
+      background: rgba(10, 10, 10, 0.38);
+      border-radius: 8px;
+    }
+
+    .sim-tree::-webkit-scrollbar-corner {
+      background: rgba(10, 10, 10, 0.08);
+    }
   }
 
   .sim-tree :global(svg) {
     display: block;
-    margin-inline: auto;
   }
 
   .sim-tree :global(.sim-link) {
     fill: none;
-    stroke: rgba(10, 10, 10, 0.28);
     stroke-width: 1.5;
   }
 
   .sim-tree :global(.sim-link.is-left) {
-    stroke: rgba(55, 105, 165, 0.55);
+    stroke: #3b6fb6;
   }
 
   .sim-tree :global(.sim-link.is-right) {
-    stroke: rgba(210, 85, 55, 0.5);
+    stroke: #d4654a;
   }
 
   .sim-tree :global(.sim-node circle) {
@@ -527,7 +946,7 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
   .sim-tree :global(.sim-node text) {
     fill: #fff;
     font-family: var(--sans);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     text-anchor: middle;
     dominant-baseline: central;
@@ -538,108 +957,37 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
     fill: var(--warm);
   }
 
-  .sim-tree :global(.sim-node.is-dim circle) {
-    fill: #b9b7b3;
+  .sim-tree :global(.sim-node.is-mine circle) {
+    fill: #c4512c;
   }
 
-  .sim-tree :global(.sim-node.is-dim text) {
-    fill: #3a3a3a;
-  }
-
-  .sim-tree :global(.sim-node.is-quit circle) {
+  .sim-tree :global(.sim-node.is-mine-off circle),
+  .sim-tree :global(.sim-node.is-off circle) {
     fill: #fff;
     stroke: #9a9894;
   }
 
+  .sim-tree :global(.sim-node.is-mine-off text),
+  .sim-tree :global(.sim-node.is-off text),
   .sim-tree :global(.sim-node.is-quit text) {
-    fill: #8a8884;
-  }
-
-  .sim-tree :global(.sim-leg-label) {
-    font-family: var(--sans);
-    font-size: 12px;
-    font-weight: 700;
-    text-anchor: middle;
-  }
-
-  .sim-tree :global(.sim-leg-label.is-left) {
-    fill: #3769a5;
-  }
-
-  .sim-tree :global(.sim-leg-label.is-right) {
-    fill: #c45135;
-  }
-
-  .sim-tree :global(.sim-empty) {
     fill: #6b6b6b;
-    font-family: var(--sans);
-    font-size: 13px;
+  }
+
+  .sim-tree :global(.sim-node.is-quit circle) {
+    fill: #f4f1ee;
+    stroke: #9a9894;
+    stroke-dasharray: 3 2;
+  }
+
+  .sim-tree :global(.sim-node.is-leader circle) {
+    stroke: #d4a017;
+    stroke-width: 3;
+  }
+
+  .sim-tree :global(.sim-more) {
+    fill: #6b6b6b;
+    font-size: 16px;
     text-anchor: middle;
-  }
-
-  .sim-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.1rem;
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.82rem;
-  }
-
-  .sim-dot,
-  .sim-line-income,
-  .sim-line-team {
-    display: inline-block;
-    width: 0.7rem;
-    height: 0.7rem;
-    margin-right: 0.35rem;
-    border-radius: 50%;
-    vertical-align: -1px;
-  }
-
-  .sim-dot.is-active {
-    background: #0a0a0a;
-  }
-
-  .sim-dot.is-dim {
-    background: #b9b7b3;
-  }
-
-  .sim-dot.is-quit {
-    border: 2px solid #9a9894;
-  }
-
-  .sim-line-income,
-  .sim-line-team {
-    width: 1.1rem;
-    height: 0.2rem;
-    border-radius: 2px;
-  }
-
-  .sim-line-income {
-    background: #0a0a0a;
-  }
-
-  .sim-line-team {
-    background: var(--warm);
-  }
-
-  .sim-line-left,
-  .sim-line-right {
-    display: inline-block;
-    width: 1.1rem;
-    height: 0.2rem;
-    margin-right: 0.35rem;
-    border-radius: 2px;
-    vertical-align: 2px;
-  }
-
-  .sim-line-left {
-    background: rgba(55, 105, 165, 0.8);
-  }
-
-  .sim-line-right {
-    background: rgba(210, 85, 55, 0.8);
   }
 
   .sim-chart {
@@ -647,78 +995,37 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
     height: auto;
   }
 
-  .sim-columns {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    align-items: start;
-  }
-
-  .sim-range {
-    margin-bottom: 0.75rem;
-  }
-
-  .sim-range span {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .sim-range strong {
-    color: var(--ink);
-  }
-
-  .sim-range input {
-    width: 100%;
-    accent-color: #0a0a0a;
-  }
-
   .sim-check {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
-    margin: 0.4rem 0;
-    font-size: 0.92rem;
-  }
-
-  .sim-check input {
-    width: 1rem;
-    height: 1rem;
-    accent-color: #0a0a0a;
+    gap: 0.5rem;
+    margin: 0;
+    min-height: 2.4rem;
+    font-size: 0.86rem;
+    color: var(--ink);
   }
 
   .sim-select {
-    margin: 0.8rem 0;
+    margin: 0;
   }
 
-  .sim-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
+  .sim-bar .sim-select select {
+    min-height: 2.4rem;
   }
 
-  .sim-reqs,
   .sim-log {
-    margin: 0 0 1.2rem;
+    margin: 0;
     padding-left: 1.1rem;
     color: var(--muted);
     font-size: 0.92rem;
-  }
-
-  .sim-log {
-    max-height: 18rem;
+    max-height: 22rem;
     overflow: auto;
-  }
-
-  .sim-log li + li,
-  .sim-reqs li + li {
-    margin-top: 0.25rem;
   }
 
   .sim-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
   }
 
   .sim-table th,
@@ -729,38 +1036,27 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
     vertical-align: top;
   }
 
-  .sim-table td:last-child,
-  .sim-table th:last-child {
-    text-align: right;
-    white-space: nowrap;
+  .sim-table tr.is-total td,
+  .sim-table tr.is-mix td {
+    font-weight: 700;
   }
 
-  .sim-table :global(tr.is-total td) {
-    font-weight: 700;
+  .sim-table tr.is-mix td {
+    background: rgba(194, 65, 12, 0.08);
   }
 
   .sim-table-scroll {
     width: 100%;
     max-width: 100%;
-    min-width: 0;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
-  }
-
-  .sim-table-scroll .sim-table {
-    width: max-content;
-    min-width: 100%;
-  }
-
-  .sim-table-scroll .sim-table th,
-  .sim-table-scroll .sim-table td {
-    white-space: nowrap;
   }
 
   .sim-rules summary {
     cursor: pointer;
     font-weight: 600;
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
   }
 
   .sim-rules h4 {
@@ -773,1097 +1069,112 @@ const rankNames = ms ? rankNamesBm : rankNamesEn;
     font-size: 0.92rem;
   }
 
-  @media (max-width: 800px) {
-    .sim-fields,
-    .sim-columns {
-      grid-template-columns: 1fr;
+  .sim-end {
+    width: min(36rem, calc(100% - 2rem));
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 1.2rem;
+  }
+
+  .section-simulator :focus-visible {
+    outline: 2px solid var(--warm);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 1100px) {
+    .sim-steppers {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
 
-    .sim-status {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .sim-stepper {
+      grid-template-columns: 2.5rem minmax(1.2rem, 1fr) 2.5rem;
+      grid-template-rows: auto auto;
+      justify-items: center;
+      gap: 0.08rem;
+      min-height: 0;
+      padding: 0.16rem 0.12rem 0.14rem;
+    }
+
+    .sim-stepper span {
+      grid-column: 1 / -1;
+      max-width: 100%;
+      text-align: center;
     }
   }
 
-  @media (max-width: 520px) {
-    .sim-status {
+  @media (max-width: 860px) {
+    .sim-fields,
+    .sim-preview-stats,
+    .sim-week-opts {
       grid-template-columns: 1fr;
+    }
+
+    .sim-status {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .section-simulator {
+      padding: 2rem 0;
+    }
+
+    .sim-table,
+    .sim-table thead,
+    .sim-table tbody,
+    .sim-table th,
+    .sim-table td,
+    .sim-table tr {
+      display: block;
+    }
+
+    .sim-table thead {
+      display: none;
+    }
+
+    .sim-table td {
+      white-space: normal;
+    }
+
+    .sim-steppers,
+    .sim-status {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .sim-steppers {
+      gap: 0.22rem;
+    }
+
+    .sim-stepper {
+      grid-template-columns: 2.5rem minmax(1.2rem, auto) 2.5rem;
+      justify-content: center;
+      padding: 0.14rem 0.16rem 0.12rem;
+    }
+
+    .sim-tabs button {
+      flex: 1 1 50%;
+      border-right: 2px solid var(--cta-border);
+      border-bottom: 2px solid var(--cta-border);
+    }
+
+    .sim-tabs button:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .sim-tabs button:nth-last-child(-n + 1),
+    .sim-tabs button:nth-child(5) {
+      border-bottom: 0;
+    }
+
+    .sim-tabs button:last-child {
+      flex-basis: 100%;
+      border-right: 0;
     }
   }
 </style>
 
 <script>
-  type Side = 'left' | 'right';
-  type AgentType = 'casual' | 'steady' | 'strong';
-
-  type Bucket = { week: number; amount: number };
-
-  type Person = {
-    id: number;
-    parent: number | null;
-    side: Side | null;
-    enroller: number | null;
-    left: number | null;
-    right: number | null;
-    depth: number;
-    joined: number;
-    type: AgentType;
-    pack: string;
-    quit: boolean;
-    customers: number;
-    customerCohorts: number[];
-    customerLoss: number;
-    custProgress: number;
-    agentProgress: number;
-    lastOrderWeek: number;
-    pvWeeks: number[];
-    customerQvWeeks: number[];
-    customerOrders: number;
-    carry: Record<Side, Bucket[]>;
-    sideWeeks: Record<Side, number[]>;
-    earned: number;
-    spent: number;
-    earnedWeeks: number[];
-    career: number;
-    paidRank: number;
-    trained: number;
-    advance: Record<number, { firstWeek: number; secondPaid: boolean; weeksHeld: number }>;
-    leg: Side | null;
-    introPending?: number;
-  };
-
-  const RATE = 4.4;
-  const ORDER_USD = 100;
-  const ORDER_QV = 77;
-  const RETAIL_USD = 20;
-  const HOUR_USD = 3;
-  const ACTIVE_PV = 55;
-  const MAX_PEOPLE = 600;
-  // Scales how fast agents recruit and sell (see teamRates). Tuned so the default
-  // 156-week game on Normal ends near 100 agents and $24,000 net.
-  const TEAM_PACE = 0.3;
-  // What one week of $60 ads brings in.
-  const ADS_CUSTOMERS = 0.4;
-  const ADS_AGENTS = 0.1;
-  const FULL_FIND_HOURS = 10;
-  const BINARY_COMPANY_CAP = 0.31;
-  const MATCHING_COMPANY_CAP = 0.15;
-  const MATCHING_LEADER_CAP_USD = 5000;
-
-  const packs: Record<string, { label: string; costRM: number; qv: number; bonusRM: number }> = {
-    starter: { label: 'Starter', costRM: 440, qv: 77, bonusRM: 0 },
-    core: { label: 'Three-X', costRM: 1298, qv: 180, bonusRM: 154 },
-    advanced: { label: 'Six-X', costRM: 2640, qv: 360, bonusRM: 330 },
-    plus: { label: 'Eleven-X', costRM: 5280, qv: 720, bonusRM: 726 },
-    premium: { label: 'Twenty-X', costRM: 8800, qv: 1200, bonusRM: 1782 },
-  };
-
-  const ranks = [
-    { name: 'Agent', pv: 0, qdv: 0, ol2l: 0, balance: 0, binary: 0, capRM: 0 },
-    { name: 'Active Agent', pv: 55, qdv: 0, ol2l: 0, balance: 0, binary: 0, capRM: 0 },
-    { name: '1-Star Sapphire', pv: 75, qdv: 750, ol2l: 0, balance: 0, binary: 0.1, capRM: 440 },
-    { name: '2-Star Sapphire', pv: 75, qdv: 1500, ol2l: 0, balance: 0, binary: 0.1, capRM: 2200 },
-    { name: '3-Star Sapphire', pv: 75, qdv: 2500, ol2l: 0, balance: 0, binary: 0.1, capRM: 6600 },
-    { name: '1-Star Ruby', pv: 110, qdv: 5000, ol2l: 0, balance: 1000, binary: 0.11, capRM: 11000 },
-    { name: '2-Star Ruby', pv: 110, qdv: 10000, ol2l: 0, balance: 2000, binary: 0.11, capRM: 15400 },
-    { name: '3-Star Ruby', pv: 110, qdv: 20000, ol2l: 0, balance: 3000, binary: 0.11, capRM: 22000 },
-    { name: '1-Star Emerald', pv: 200, qdv: 40000, ol2l: 5000, balance: 5000, binary: 0.12, capRM: 33000 },
-    { name: '2-Star Emerald', pv: 200, qdv: 100000, ol2l: 10000, balance: 10000, binary: 0.12, capRM: 44000 },
-    { name: '3-Star Emerald', pv: 200, qdv: 200000, ol2l: 15000, balance: 15000, binary: 0.12, capRM: 66000 },
-    { name: '1-Star Diamond', pv: 200, qdv: 400000, ol2l: 50000, balance: 20000, binary: 0.13, capRM: 88000 },
-    { name: '2-Star Diamond', pv: 200, qdv: 1000000, ol2l: 100000, balance: 25000, binary: 0.13, capRM: 110000 },
-    { name: '3-Star Diamond', pv: 200, qdv: 2500000, ol2l: 200000, balance: 30000, binary: 0.13, capRM: 110000 },
-  ];
-
-  const advancementRM: Record<number, number> = {
-    3: 440,
-    4: 1100,
-    5: 2200,
-    6: 4400,
-    7: 8800,
-    8: 22000,
-  };
-
-  const packMix = ['starter', 'core', 'core', 'advanced', 'starter', 'core', 'plus', 'core', 'advanced', 'premium'];
-  const typeMix: AgentType[] = ['casual', 'casual', 'steady', 'casual', 'strong', 'casual', 'steady', 'casual', 'steady', 'casual', 'casual', 'strong', 'steady', 'casual', 'casual', 'steady', 'casual', 'strong', 'casual', 'steady'];
-
-  const rm = (value: number) =>
-    `${value < 0 ? '-' : ''}RM${Math.round(Math.abs(value)).toLocaleString('en-GB')}`;
-  const usd = (value: number) =>
-    `${value < 0 ? '-' : ''}$${Math.round(Math.abs(value)).toLocaleString('en-GB')}`;
-  const num = (value: number) => Math.round(value).toLocaleString('en-GB');
-
-  const rankNamesBm = [
-    'Ejen',
-    'Ejen Aktif',
-    'Sapphire 1 Bintang',
-    'Sapphire 2 Bintang',
-    'Sapphire 3 Bintang',
-    'Ruby 1 Bintang',
-    'Ruby 2 Bintang',
-    'Ruby 3 Bintang',
-    'Emerald 1 Bintang',
-    'Emerald 2 Bintang',
-    'Emerald 3 Bintang',
-    'Diamond 1 Bintang',
-    'Diamond 2 Bintang',
-    'Diamond 3 Bintang',
-  ];
-
-  function initSimulator(root: HTMLElement) {
-    const isMs = root.dataset.lang === 'ms';
-    const tr = (en: string, bm: string) => (isMs ? bm : en);
-    if (isMs) {
-      ranks.forEach((rank, index) => {
-        rank.name = rankNamesBm[index] ?? rank.name;
-      });
-    }
-    const setup = root.querySelector<HTMLFormElement>('[data-setup]')!;
-    const play = root.querySelector<HTMLElement>('[data-play]')!;
-    const out = (key: string) => root.querySelector<HTMLElement>(`[data-out="${key}"]`);
-
-    let people: Person[] = [];
-    let week = 0;
-    let length = 156;
-    let cashUSD = 0;
-    let difficulty = 'normal';
-    let targetRank = 14;
-    let targetIncomeUSD = 2000;
-    let finished = false;
-    let goalWeek: number | null = null;
-    let log: string[] = [];
-    let history: { income4: number; active: number }[] = [];
-    let poolShares = 0;
-    let totalEarnedUSD = 0;
-    let totalSpentUSD = 0;
-    let highestPaid = 1;
-    let lastPay = emptyPay();
-    let joinCounter = 0;
-    let dropoutCredit = 0;
-    let heldPayUSD = 0;
-    let groupVolume: number[] = [];
-    let enrolled: number[][] = [];
-    let companyWeeks: { volume: number; binary: number; matching: number }[] = [];
-    let lastEffort = { customers: 0, agents: 0 };
-
-    function emptyPay() {
-      return {
-        retail: 0,
-        premium: 0,
-        intro: 0,
-        level: 0,
-        binary: 0,
-        matching: 0,
-        advancement: 0,
-        total: 0,
-        paid: 0,
-        costs: 0,
-      };
-    }
-
-    function makePerson(id: number, parent: number | null, side: Side | null, enroller: number | null, pack: string, type: AgentType): Person {
-      const parentPerson = parent == null ? null : people[parent];
-      return {
-        id,
-        parent,
-        side,
-        enroller,
-        left: null,
-        right: null,
-        depth: parentPerson ? parentPerson.depth + 1 : 0,
-        joined: week,
-        type,
-        pack,
-        quit: false,
-        customers: 0,
-        customerCohorts: [0, 0, 0, 0],
-        customerLoss: 0,
-        custProgress: 0,
-        agentProgress: 0,
-        lastOrderWeek: week,
-        pvWeeks: [],
-        customerQvWeeks: [0],
-        customerOrders: 0,
-        carry: { left: [], right: [] },
-        sideWeeks: { left: [0], right: [0] },
-        earned: 0,
-        spent: 0,
-        earnedWeeks: [0],
-        career: 1,
-        paidRank: 1,
-        trained: 0,
-        advance: {},
-        leg: side,
-      };
-    }
-
-    function isActive(p: Person) {
-      // Any personal volume counts, including orders from your own customers.
-      // One extra week is allowed because the plan period is 31 days, not 28.
-      return !p.quit && sumLast(p.pvWeeks, 5) >= ACTIVE_PV;
-    }
-
-    function sumLast(values: number[], count: number) {
-      return values.slice(-count).reduce((a, b) => a + b, 0);
-    }
-
-    function carryTotal(p: Person, side: Side) {
-      return p.carry[side].reduce((a, b) => a + b.amount, 0);
-    }
-
-    function sideOf(descendant: Person, ancestor: Person): Side | null {
-      let current: Person | undefined = descendant;
-      while (current && current.parent != null && current.parent !== ancestor.id) {
-        current = people[current.parent];
-      }
-      if (!current || current.parent !== ancestor.id) return null;
-      return current.side;
-    }
-
-    function addCarry(p: Person, side: Side, amount: number) {
-      if (p.quit) return;
-      p.carry[side].push({ week, amount });
-      p.sideWeeks[side][p.sideWeeks[side].length - 1] += amount;
-    }
-
-    // Rolling 4-week volume of every enrolment leg. Enrollers always have a lower id than their recruits.
-    function updateGroups() {
-      groupVolume = people.map((p) => (p.quit ? 0 : sumLast(p.pvWeeks, 4)));
-      enrolled = people.map(() => []);
-      for (let id = people.length - 1; id > 0; id--) {
-        const enroller = people[id].enroller!;
-        groupVolume[enroller] += groupVolume[id];
-        enrolled[enroller].push(id);
-      }
-      enrolled.forEach((ids) => ids.reverse());
-    }
-
-    function addVolume(source: Person, amount: number) {
-      if (amount <= 0) return;
-      let child = source;
-      while (child.parent != null) {
-        const parent = people[child.parent];
-        addCarry(parent, child.side ?? 'left', amount);
-        child = parent;
-      }
-    }
-
-    function addOwnVolume(p: Person, amount: number) {
-      if (amount <= 0 || p.quit) return;
-      const side: Side = carryTotal(p, 'left') <= carryTotal(p, 'right') ? 'left' : 'right';
-      // volume from own customers sits on the smaller side of this person
-      addCarry(p, side, amount);
-      // and continues up the tree on the side this person occupies
-      addVolume(p, amount);
-    }
-
-    function place(enroller: Person, placement: string, pack: string, type: AgentType) {
-      const person = makePerson(people.length, null, null, enroller.id, pack, type);
-      people.push(person);
-
-      let cursor = enroller;
-      let side: Side;
-      if (placement === 'left') side = 'left';
-      else if (placement === 'right') side = 'right';
-      else side = carryTotal(enroller, 'left') <= carryTotal(enroller, 'right') ? 'left' : 'right';
-
-      while (cursor[side] != null) {
-        cursor = people[cursor[side]!];
-        side = carryTotal(cursor, 'left') <= carryTotal(cursor, 'right') ? 'left' : 'right';
-      }
-      cursor[side] = person.id;
-      person.parent = cursor.id;
-      person.side = side;
-      person.depth = cursor.depth + 1;
-      person.leg = sideOf(person, people[0]);
-
-      const info = packs[pack];
-      person.spent += info.costRM / RATE;
-      addVolume(person, info.qv);
-      person.pvWeeks.push(info.qv);
-
-      if (!enroller.quit && isActive(enroller)) {
-        const bonus = info.bonusRM / RATE;
-        enroller.introPending = (enroller.introPending ?? 0) + bonus;
-      }
-      return person;
-    }
-
-    // 50% leg rule: one enrolment leg can supply at most half of the volume a rank requires.
-    function qualifiedVolume(legs: number[], required: number) {
-      return legs.reduce((sum, volume) => sum + Math.min(volume, required / 2), 0);
-    }
-
-    function qualify(p: Person) {
-      const pv = sumLast(p.pvWeeks, 4);
-      const legs = enrolled[p.id].map((id) => groupVolume[id]).sort((a, b) => b - a);
-      // Volume that arrived on each binary side in the last 4 weeks, whether or not it has been paid out.
-      const balance = Math.min(sumLast(p.sideWeeks.left, 4), sumLast(p.sideWeeks.right, 4));
-      // OL2L: volume outside the two largest enrolment legs.
-      const ol2l = legs.slice(2).reduce((a, b) => a + b, 0);
-      let rank = 1;
-      if (isActive(p)) {
-        for (let i = 1; i < ranks.length; i++) {
-          const r = ranks[i];
-          if (pv >= r.pv && qualifiedVolume(legs, r.qdv) >= r.qdv && balance >= r.balance && ol2l >= r.ol2l) rank = i + 1;
-          else break;
-        }
-      }
-      return { rank, pv, balance, ol2l, legs };
-    }
-
-    function expireCarry(p: Person) {
-      const left = carryTotal(p, 'left');
-      const right = carryTotal(p, 'right');
-      const paySide: Side = left <= right ? 'left' : 'right';
-      (['left', 'right'] as Side[]).forEach((side) => {
-        const life = side === paySide ? 24 : 52;
-        p.carry[side] = p.carry[side].filter((b) => week - b.week < life);
-      });
-      if (!isActive(p)) {
-        p.carry.left = [];
-        p.carry.right = [];
-      }
-    }
-
-    function removeVolume(p: Person, side: Side, amount: number) {
-      let remaining = amount;
-      const buckets = p.carry[side];
-      while (remaining > 0 && buckets.length) {
-        const first = buckets[0];
-        const take = Math.min(first.amount, remaining);
-        first.amount -= take;
-        remaining -= take;
-        if (first.amount <= 0.0001) buckets.shift();
-      }
-    }
-
-    function firstLevelBV(p: Person): number {
-      return enrolled[p.id].reduce((total, id) => {
-        const agent = people[id];
-        // No volume in the rolling period: skip this agent and move the next ones up.
-        if (agent.quit || sumLast(agent.pvWeeks, 4) <= 0) return total + firstLevelBV(agent);
-        return total + agent.pvWeeks[agent.pvWeeks.length - 1];
-      }, 0);
-    }
-
-    function payPerson(p: Person) {
-      const q = qualify(p);
-      p.paidRank = q.rank;
-      const pay = emptyPay();
-      if (p.quit) return { pay, q };
-
-      const active = isActive(p);
-      const weeklyCustomerOrders = p.customerOrders;
-      pay.retail = weeklyCustomerOrders * RETAIL_USD;
-      pay.intro = p.introPending ?? 0;
-      p.introPending = 0;
-
-      const rollingCustomerQv = sumLast(p.customerQvWeeks, 4);
-      let premiumRate = 0;
-      if (rollingCustomerQv >= 1200) premiumRate = 0.2;
-      else if (rollingCustomerQv >= 600) premiumRate = 0.1;
-      else if (rollingCustomerQv >= 300) premiumRate = 0.05;
-      pay.premium = active ? weeklyCustomerOrders * ORDER_QV * premiumRate : 0;
-
-      if (active && q.rank >= 3) {
-        pay.level = firstLevelBV(p) * 0.1;
-      }
-
-      if (active && q.rank >= 3) {
-        const left = carryTotal(p, 'left');
-        const right = carryTotal(p, 'right');
-        const paySide: Side = left <= right ? 'left' : 'right';
-        const payVolume = Math.min(left, right);
-        if (payVolume >= 300) {
-          const rankInfo = ranks[q.rank - 1];
-          const bonusUSD = Math.min(payVolume * rankInfo.binary, rankInfo.capRM / RATE);
-          pay.binary = bonusUSD;
-          removeVolume(p, 'left', payVolume);
-          removeVolume(p, 'right', payVolume);
-        }
-      }
-
-      // rank advancement
-      if (q.rank > p.career) {
-        for (let r = p.career + 1; r <= q.rank; r++) {
-          const full = advancementRM[r - 1];
-          if (full && !p.advance[r]) {
-            let half = full / 2 / RATE;
-            const weeksSinceJoin = week - p.joined;
-            if (r >= 4 && r <= 6 && weeksSinceJoin <= 8) half *= 2;
-            pay.advancement += half;
-            p.advance[r] = { firstWeek: week, secondPaid: false, weeksHeld: 0 };
-          }
-          if (p.id === 0) log.push(tr(`Week ${week}: New career title: ${ranks[r - 1].name}.`, `Minggu ${week}: Gelaran kerjaya baharu: ${ranks[r - 1].name}.`));
-        }
-        p.career = q.rank;
-      }
-      for (const [key, info] of Object.entries(p.advance)) {
-        const r = Number(key);
-        if (info.secondPaid || info.firstWeek === week || q.rank < r) continue;
-        info.weeksHeld += 1;
-        if (info.weeksHeld >= 4 && week - info.firstWeek <= 52) {
-          let half = (advancementRM[r - 1] ?? 0) / 2 / RATE;
-          if (r >= 4 && r <= 6 && info.firstWeek - p.joined <= 16) half *= 2;
-          pay.advancement += half;
-          info.secondPaid = true;
-        }
-      }
-
-      if (p.id === 0 && q.rank >= 12) {
-        poolShares += q.rank === 12 ? 1 : q.rank === 13 ? 5 : 15;
-      }
-
-      return { pay, q };
-    }
-
-    // Share of this week's bonus that fits under a company-wide cap on the last 4 weeks of volume.
-    function capScale(kind: 'binary' | 'matching', due: number, limit: number) {
-      if (due <= 0) return 1;
-      const recent = companyWeeks.slice(-4);
-      const volume = recent.reduce((sum, w) => sum + w.volume, 0);
-      const alreadyPaid = recent.reduce((sum, w) => sum + w[kind], 0);
-      return Math.min(1, Math.max(0, volume * limit - alreadyPaid) / due);
-    }
-
-    function matchingBonus(binary: number[]) {
-      const rates = [0.2, 0.15, 0.1, 0.07, 0.07, 0.05];
-      return people.map((leader) => {
-        if (leader.paidRank < 6 || !isActive(leader)) return 0;
-        let bonus = 0;
-        const visit = (id: number, gen: number) => {
-          for (const childId of enrolled[id]) {
-            const isLeader = people[childId].paidRank >= 6;
-            if (isLeader) bonus += Math.min(binary[childId] * rates[gen], MATCHING_LEADER_CAP_USD);
-            const nextGen = isLeader ? gen + 1 : gen;
-            if (nextGen < rates.length) visit(childId, nextGen);
-          }
-        };
-        visit(leader.id, 0);
-        return bonus;
-      });
-    }
-
-    // Finding customers gets harder in a long week: hours past the limit bring half as much.
-    function customersFromHours(hours: number) {
-      return (Math.min(hours, FULL_FIND_HOURS) + Math.max(0, hours - FULL_FIND_HOURS) * 0.5) * 0.06;
-    }
-
-    function effortFactor() {
-      if (difficulty === 'easy') return { customer: 1.15, agent: 1.15 };
-      if (difficulty === 'hard') return { customer: 0.8, agent: 0.75 };
-      return { customer: 1, agent: 1 };
-    }
-
-    // Customers order in the week they join and every 4 weeks after that.
-    function addCustomers(p: Person, count: number) {
-      p.customers += count;
-      p.customerCohorts[week % 4] += count;
-    }
-
-    function removeCustomer(p: Person) {
-      p.customers -= 1;
-      p.customerCohorts[p.customerCohorts.indexOf(Math.max(...p.customerCohorts))] -= 1;
-    }
-
-    function playWeek() {
-      if (finished) return;
-      week += 1;
-      lastPay = emptyPay();
-      for (const p of people) {
-        p.pvWeeks.push(0);
-        p.customerQvWeeks.push(0);
-        p.customerOrders = 0;
-        p.earnedWeeks.push(0);
-        p.sideWeeks.left.push(0);
-        p.sideWeeks.right.push(0);
-      }
-
-      let find = Number(root.querySelector<HTMLInputElement>('[name="find"]')!.value);
-      let present = Number(root.querySelector<HTMLInputElement>('[name="present"]')!.value);
-      const train = Number(root.querySelector<HTMLInputElement>('[name="train"]')!.value);
-      let event = root.querySelector<HTMLInputElement>('[name="event"]')!.checked;
-      let ads = root.querySelector<HTMLInputElement>('[name="ads"]')!.checked;
-      const order = root.querySelector<HTMLInputElement>('[name="order"]')!.checked;
-      const placement = root.querySelector<HTMLSelectElement>('[name="placement"]')!.value;
-      const you = people[0];
-      const factor = effortFactor();
-
-      // You can only spend cash you have. The order comes first because it keeps you active.
-      let costs = 0;
-      if (order && week - you.lastOrderWeek >= 4) {
-        if (cashUSD >= ORDER_USD) {
-          costs += ORDER_USD;
-          you.lastOrderWeek = week;
-          you.pvWeeks[you.pvWeeks.length - 1] += ORDER_QV;
-          if (ORDER_QV > 110) addOwnVolume(you, ORDER_QV - 110);
-        } else {
-          log.push(tr(`Week ${week}: Not enough cash for your Product X order. You may drop out of active status.`, `Minggu ${week}: Wang tunai tidak mencukupi untuk pesanan Product X anda. Status aktif anda mungkin terhenti.`));
-        }
-      }
-      let cutBack = false;
-      if (event) {
-        if (cashUSD - costs >= 150) costs += 150;
-        else { event = false; cutBack = true; }
-      }
-      if (ads) {
-        if (cashUSD - costs >= 60) costs += 60;
-        else { ads = false; cutBack = true; }
-      }
-      const hoursCost = (find + present) * HOUR_USD;
-      const affordable = hoursCost > 0 ? Math.min(1, Math.max(0, cashUSD - costs) / hoursCost) : 1;
-      if (affordable < 1) cutBack = true;
-      find *= affordable;
-      present *= affordable;
-      costs += hoursCost * affordable;
-      if (cutBack) log.push(tr(`Week ${week}: Not enough cash for all your activities, so you did less this week.`, `Minggu ${week}: Wang tunai tidak mencukupi untuk semua aktiviti anda, jadi anda melakukan kurang pada minggu ini.`));
-
-      let customerGain = customersFromHours(find) * factor.customer + (ads ? ADS_CUSTOMERS : 0);
-      let agentGain = present * 0.025 * factor.agent * (event ? 1.6 : 1) + (ads ? ADS_AGENTS : 0);
-      lastEffort = { customers: customerGain, agents: agentGain };
-
-      you.custProgress += customerGain;
-      const newCustomers = Math.floor(you.custProgress + 1e-9);
-      you.custProgress -= newCustomers;
-      addCustomers(you, newCustomers);
-
-      you.agentProgress += agentGain;
-      const newAgents = Math.floor(you.agentProgress + 1e-9);
-      you.agentProgress -= newAgents;
-      for (let i = 0; i < newAgents; i++) {
-        const pack = packMix[joinCounter % packMix.length];
-        const type = typeMix[joinCounter % typeMix.length];
-        joinCounter += 1;
-        place(you, placement, pack, type);
-        log.push(tr(`Week ${week}: You enrolled 1 agent yourself.`, `Minggu ${week}: Anda sendiri mendaftarkan 1 ejen.`));
-      }
-
-      // team effort
-      const teamRates: Record<AgentType, { c: number; a: number }> = {
-        casual: { c: 0.04, a: 0.015 },
-        steady: { c: 0.12, a: 0.05 },
-        strong: { c: 0.25, a: 0.12 },
-      };
-      const existing = people.slice(1).filter((p) => !p.quit);
-      for (const agent of existing) {
-        // agent monthly order, including agents who can return to active status
-        if (week - agent.lastOrderWeek >= 4) {
-          const orderCost = ORDER_USD;
-          if (agent.earned - agent.spent >= -200 || agent.type !== 'casual') {
-            agent.spent += orderCost;
-            agent.lastOrderWeek = week;
-            agent.pvWeeks[agent.pvWeeks.length - 1] += ORDER_QV;
-            addVolume(agent, ORDER_QV);
-          }
-        }
-        if (!isActive(agent)) continue;
-        const ratesFor = teamRates[agent.type];
-        const trainingBoost = 1 + Math.min(0.3, train * 0.01);
-        agent.custProgress += ratesFor.c * factor.customer * TEAM_PACE;
-        const gained = Math.floor(agent.custProgress + 1e-9);
-        agent.custProgress -= gained;
-        addCustomers(agent, gained);
-
-        agent.agentProgress += ratesFor.a * factor.agent * TEAM_PACE * trainingBoost;
-        const recruited = Math.floor(agent.agentProgress + 1e-9);
-        agent.agentProgress -= recruited;
-        for (let i = 0; i < recruited; i++) {
-          if (people.length > MAX_PEOPLE) break;
-          const pack = packMix[joinCounter % packMix.length];
-          const type = typeMix[joinCounter % typeMix.length];
-          joinCounter += 1;
-          place(agent, 'auto', pack, type);
-          log.push(tr(`Week ${week}: 1 new agent joined your team.`, `Minggu ${week}: 1 ejen baharu menyertai pasukan anda.`));
-        }
-
-        agent.trained += train > 0 && agent.enroller === 0 ? 1 : 0;
-      }
-
-      // customer orders, every 4 weeks for each customer
-      for (const p of people) {
-        const orders = p.quit ? 0 : p.customerCohorts[week % 4];
-        if (orders <= 0) continue;
-        p.customerOrders = orders;
-        const qv = orders * ORDER_QV;
-        p.customerQvWeeks[p.customerQvWeeks.length - 1] += qv;
-        p.pvWeeks[p.pvWeeks.length - 1] += qv;
-        addOwnVolume(p, qv);
-      }
-
-      // customer dropouts ~8% a month, from each person's own customers
-      for (const p of people) {
-        if (p.quit) continue;
-        p.customerLoss += p.customers * (0.08 / 4);
-        while (p.customerLoss >= 1 && p.customers > 0) {
-          removeCustomer(p);
-          p.customerLoss -= 1;
-        }
-      }
-
-      // payouts
-      updateGroups();
-      const results = people.map((p) => ({ p, ...payPerson(p) }));
-      const thisWeek = {
-        volume: people.reduce((sum, p) => sum + p.pvWeeks[p.pvWeeks.length - 1], 0),
-        binary: 0,
-        matching: 0,
-      };
-      companyWeeks.push(thisWeek);
-      const binaryDue = results.reduce((sum, { pay }) => sum + pay.binary, 0);
-      const binaryScale = capScale('binary', binaryDue, BINARY_COMPANY_CAP);
-      for (const { pay } of results) pay.binary *= binaryScale;
-      thisWeek.binary = binaryDue * binaryScale;
-      const matching = matchingBonus(results.map(({ pay }) => pay.binary));
-      const matchingDue = matching.reduce((a, b) => a + b, 0);
-      const matchingScale = capScale('matching', matchingDue, MATCHING_COMPANY_CAP);
-      thisWeek.matching = matchingDue * matchingScale;
-
-      for (const { p, pay } of results) {
-        pay.matching = matching[p.id] * matchingScale;
-        const total = pay.retail + pay.premium + pay.intro + pay.level + pay.binary + pay.matching + pay.advancement;
-        pay.total = total;
-        pay.paid = total;
-        p.earned += total;
-        p.earnedWeeks[p.earnedWeeks.length - 1] = (p.earnedWeeks[p.earnedWeeks.length - 1] ?? 0) + total;
-        if (p.id === 0) {
-          // Under $25 is held and added to a later payment.
-          heldPayUSD += total;
-          pay.paid = heldPayUSD >= 25 ? heldPayUSD : 0;
-          heldPayUSD -= pay.paid;
-          lastPay = { ...pay, costs };
-          cashUSD += pay.paid - costs;
-          totalEarnedUSD += total;
-          totalSpentUSD += costs;
-          highestPaid = Math.max(highestPaid, p.paidRank);
-        }
-      }
-
-      // pack spending by you is counted at start; agents costs already tracked
-      you.spent = totalSpentUSD;
-
-      // dropouts
-      const candidates = people
-        .slice(1)
-        .filter((p) => !p.quit)
-        .sort((a, b) => {
-          const score = (p: Person) =>
-            (p.type === 'casual' ? 0 : p.type === 'steady' ? 1 : 2) +
-            (p.trained > 0 ? 1 : 0) +
-            (sumLast(p.earnedWeeks, 4) >= 100 ? 2 : 0) +
-            Math.min(1, (week - p.joined) / 20);
-          return score(a) - score(b);
-        });
-      const baseRate = difficulty === 'hard' ? 0.035 : difficulty === 'easy' ? 0.02 : 0.028;
-      dropoutCredit += candidates.length * baseRate * (train >= 6 ? 0.8 : 1);
-      let quits = Math.floor(dropoutCredit);
-      dropoutCredit -= quits;
-      for (const p of candidates) {
-        if (quits <= 0) break;
-        if (week - p.joined < 2) continue;
-        p.quit = true;
-        p.carry.left = [];
-        p.carry.right = [];
-        quits -= 1;
-        log.push(tr(`Week ${week}: 1 agent quit and stopped ordering.`, `Minggu ${week}: 1 ejen berhenti dan tidak lagi membuat pesanan.`));
-      }
-
-      for (const p of people) expireCarry(p);
-
-      const income4 = sumLast(you.earnedWeeks, 4);
-      const activeTeam = people.slice(1).filter((p) => isActive(p)).length;
-      history.push({ income4: income4 * RATE, active: activeTeam });
-
-      if (goalWeek == null && you.career >= targetRank && income4 >= targetIncomeUSD) {
-        goalWeek = week;
-        log.push(tr(`Week ${week}: You reached your goal.`, `Minggu ${week}: Anda telah mencapai matlamat anda.`));
-      }
-
-      if (week >= length) {
-        finished = true;
-      }
-      log = log.slice(-80);
-      render();
-    }
-
-    function renderTree() {
-      const tree = root.querySelector<HTMLElement>('[data-tree]')!;
-      if (!people.length) {
-        tree.innerHTML = '';
-        return;
-      }
-
-      const nodeGap = 46;
-      const levelGap = 68;
-      const radius = 16;
-      const top = 48;
-      const positions = new Map<number, { x: number; y: number }>();
-      let cursor = 0;
-      let maxDepth = 0;
-
-      const measure = (id: number): number => {
-        const p = people[id];
-        const leftWidth = p.left == null ? 0 : measure(p.left);
-        const rightWidth = p.right == null ? 0 : measure(p.right);
-        if (p.left == null && p.right == null) return 1;
-        return Math.max(1, leftWidth + rightWidth + (p.left != null && p.right != null ? 0 : 0));
-      };
-      void measure;
-
-      const layout = (id: number, depth: number): number => {
-        const p = people[id];
-        maxDepth = Math.max(maxDepth, depth);
-        const childXs: number[] = [];
-        if (p.left != null) childXs.push(layout(p.left, depth + 1));
-        if (p.left == null && p.right != null) {
-          // keep an empty slot on the left so the right child stays on the right
-          cursor += 1;
-        }
-        let x: number;
-        if (p.right != null) childXs.push(layout(p.right, depth + 1));
-        if (p.right == null && p.left != null) {
-          cursor += 1;
-        }
-
-        if (childXs.length === 0) {
-          x = cursor * nodeGap + nodeGap / 2;
-          cursor += 1;
-        } else if (p.left != null && p.right != null) {
-          x = (childXs[0] + childXs[1]) / 2;
-        } else if (p.left != null) {
-          x = childXs[0] + nodeGap / 2;
-        } else {
-          x = childXs[0] - nodeGap / 2;
-        }
-        positions.set(id, { x, y: top + depth * levelGap });
-        return x;
-      };
-
-      layout(0, 0);
-
-      let minX = Infinity;
-      let maxX = -Infinity;
-      positions.forEach((pos) => {
-        minX = Math.min(minX, pos.x);
-        maxX = Math.max(maxX, pos.x);
-      });
-      const shift = 36 - minX;
-      positions.forEach((pos) => {
-        pos.x += shift;
-      });
-
-      const width = Math.max(320, maxX - minX + 72);
-      const height = top + maxDepth * levelGap + 42;
-      const rootPos = positions.get(0)!;
-
-      const links: string[] = [];
-      const nodes: string[] = [];
-
-      for (const p of people) {
-        const pos = positions.get(p.id);
-        if (!pos) continue;
-        if (p.parent != null) {
-          const parent = positions.get(p.parent);
-          if (parent) {
-            const midY = (parent.y + pos.y) / 2;
-            const sideClass = p.side === 'left' ? 'is-left' : 'is-right';
-            links.push(
-              `<path class="sim-link ${sideClass}" d="M ${parent.x} ${parent.y + radius} V ${midY} H ${pos.x} V ${pos.y - radius}" />`,
-            );
-          }
-        }
-
-        const classes = ['sim-node'];
-        if (p.id === 0) classes.push('is-you');
-        else if (p.quit) classes.push('is-quit');
-        else if (!isActive(p)) classes.push('is-dim');
-
-        const youLabel = tr('You', 'Anda');
-        const label = p.id === 0 ? youLabel : String(p.id);
-        const state = p.id === 0
-          ? youLabel
-          : p.quit
-            ? tr('quit', 'berhenti')
-            : isActive(p)
-              ? tr('active', 'aktif')
-              : tr('not active this month', 'tidak aktif bulan ini');
-        const sideWord = p.side === 'left' ? tr('left', 'kiri') : tr('right', 'kanan');
-        const legWord = p.leg === 'left' ? tr('Left', 'Kiri') : tr('Right', 'Kanan');
-        const parentName = p.parent === 0 ? youLabel : p.parent;
-        const enrollerName = p.enroller === 0 ? tr('you', 'anda') : tr(`agent ${p.enroller}`, `ejen ${p.enroller}`);
-        const placed =
-          p.id === 0
-            ? tr('Top of the network', 'Puncak rangkaian')
-            : tr(
-                `Placed on the ${p.side} side of agent ${p.parent === 0 ? 'You' : p.parent}. ${p.leg === 'left' ? 'Left' : 'Right'} leg of your network. Enrolled by ${p.enroller === 0 ? 'you' : `agent ${p.enroller}`}. Joined week ${p.joined}.`,
-                `Ditempatkan di sebelah ${sideWord} ejen ${parentName}. Kaki ${legWord.toLowerCase()} rangkaian anda. Didaftarkan oleh ${enrollerName}. Menyertai pada minggu ${p.joined}.`,
-              );
-        const r = p.id === 0 ? 20 : radius;
-        const titleName = p.id === 0 ? youLabel : tr(`Agent ${label}`, `Ejen ${label}`);
-        nodes.push(
-          `<g class="${classes.join(' ')}"><title>${titleName}: ${state}. ${placed}</title><circle cx="${pos.x}" cy="${pos.y}" r="${r}" /><text x="${pos.x}" y="${pos.y}">${label}</text></g>`,
-        );
-      }
-
-      const leftCount = people.filter((p) => p.leg === 'left').length;
-      const rightCount = people.filter((p) => p.leg === 'right').length;
-      const leftNoun = leftCount === 1 ? tr('agent', 'ejen') : tr('agents', 'ejen');
-      const rightNoun = rightCount === 1 ? tr('agent', 'ejen') : tr('agents', 'ejen');
-      const labels = `
-        <text class="sim-leg-label is-left" x="${Math.min(Math.max(70, rootPos.x - 110), width - 70)}" y="20">${tr('Left leg', 'Kaki kiri')} · ${leftCount} ${leftNoun}</text>
-        <text class="sim-leg-label is-right" x="${Math.min(Math.max(70, rootPos.x + 110), width - 70)}" y="20">${tr('Right leg', 'Kaki kanan')} · ${rightCount} ${rightNoun}</text>
-      `;
-      const empty =
-        people.length === 1
-          ? `<text class="sim-empty" x="${width / 2}" y="${height - 12}">${tr('New agents will appear on your left or right leg', 'Ejen baharu akan muncul di kaki kiri atau kaki kanan anda')}</text>`
-          : '';
-
-      tree.innerHTML = `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${tr('Binary tree of your network with left and right legs', 'Pokok binari rangkaian anda dengan kaki kiri dan kanan')}">${labels}${links.join('')}${nodes.join('')}${empty}</svg>`;
-      const svg = tree.querySelector('svg');
-      const scale = svg ? svg.getBoundingClientRect().width / width : 1;
-      tree.scrollLeft = Math.max(0, rootPos.x * (scale || 1) - tree.clientWidth / 2);
-    }
-
-    function renderChart() {
-      const svg = root.querySelector<SVGSVGElement>('[data-chart]')!;
-      const w = 640;
-      const h = 200;
-      const pad = 28;
-      if (!history.length) {
-        svg.innerHTML = `<text x="${w / 2}" y="${h / 2}" text-anchor="middle" fill="#6b6b6b" font-size="14">${tr('Play a week to see the chart', 'Main satu minggu untuk melihat carta')}</text>`;
-        return;
-      }
-      const maxIncome = Math.max(1, ...history.map((p) => p.income4));
-      const maxTeam = Math.max(1, ...history.map((p) => p.active));
-      const x = (i: number) => pad + (history.length === 1 ? 0 : (i / (history.length - 1)) * (w - pad * 2));
-      const incomePts = history.map((p, i) => `${x(i).toFixed(1)},${(h - pad - (p.income4 / maxIncome) * (h - pad * 2)).toFixed(1)}`).join(' ');
-      const teamPts = history.map((p, i) => `${x(i).toFixed(1)},${(h - pad - (p.active / maxTeam) * (h - pad * 2)).toFixed(1)}`).join(' ');
-      svg.innerHTML = `
-        <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="rgba(0,0,0,0.15)" />
-        <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h - pad}" stroke="rgba(0,0,0,0.15)" />
-        <polyline fill="none" stroke="#0a0a0a" stroke-width="2.5" points="${incomePts}" />
-        <polyline fill="none" stroke="#e85d3b" stroke-width="2.5" points="${teamPts}" />
-        <text x="${pad}" y="${pad - 8}" fill="#6b6b6b" font-size="12">${tr('Peak income', 'Pendapatan tertinggi')} ${rm(maxIncome)} · ${tr('peak active team', 'pasukan aktif tertinggi')} ${maxTeam}</text>
-        <text x="${pad}" y="${h - 6}" fill="#6b6b6b" font-size="12">${tr('Week', 'Minggu')} 1</text>
-        <text x="${w - pad}" y="${h - 6}" text-anchor="end" fill="#6b6b6b" font-size="12">${tr('Week', 'Minggu')} ${week}</text>
-      `;
-    }
-
-    function renderResult() {
-      const panel = root.querySelector<HTMLElement>('[data-result]')!;
-      panel.hidden = !finished;
-      if (!finished) return;
-      const agents = people.slice(1);
-      const quit = agents.filter((p) => p.quit).length;
-      const profitable = agents.filter((p) => p.earned > p.spent).length;
-      const results = agents.map((p) => p.earned - p.spent).sort((a, b) => a - b);
-      const median = results.length
-        ? results.length % 2
-          ? results[(results.length - 1) / 2]
-          : (results[results.length / 2 - 1] + results[results.length / 2]) / 2
-        : 0;
-      const pct = (n: number) => (agents.length ? Math.round((n / agents.length) * 100) : 0);
-      out('resultTitle')!.textContent = goalWeek
-        ? tr('Time is up — goal reached', 'Masa telah tamat — matlamat dicapai')
-        : tr('Time is up', 'Masa telah tamat');
-      const rows: [string, string][] = [
-        [tr('Week you reached the goal', 'Minggu anda mencapai matlamat'), goalWeek ? String(goalWeek) : tr('Not reached', 'Tidak dicapai')],
-        [tr('Highest paid rank', 'Pangkat berbayar tertinggi'), ranks[highestPaid - 1].name],
-        [tr('Income in the last 4 weeks', 'Pendapatan dalam 4 minggu terakhir'), usd(sumLast(people[0].earnedWeeks, 4))],
-        [tr('Total you earned', 'Jumlah yang anda peroleh'), usd(totalEarnedUSD)],
-        [tr('Total you spent (packs, orders, activities)', 'Jumlah yang anda belanjakan (pakej, pesanan, aktiviti)'), usd(totalSpentUSD)],
-        [tr('Your net result', 'Hasil bersih anda'), usd(totalEarnedUSD - totalSpentUSD)],
-        [tr('Agents who joined your team', 'Ejen yang menyertai pasukan anda'), String(agents.length)],
-        [tr('Agents who quit', 'Ejen yang berhenti'), `${quit} (${pct(quit)}%)`],
-        [tr('Agents who earned more than they spent', 'Ejen yang memperoleh lebih daripada yang mereka belanjakan'), `${profitable} (${pct(profitable)}%)`],
-        [tr("Median agent's result (earned minus spent)", 'Hasil median ejen (pendapatan tolak perbelanjaan)'), usd(median)],
-      ];
-      root.querySelector<HTMLElement>('[data-result-rows]')!.innerHTML = rows
-        .map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`)
-        .join('');
-    }
-
-    function render() {
-      const you = people[0];
-      updateGroups();
-      const q = qualify(you);
-      const income4 = sumLast(you.earnedWeeks, 4);
-      const joined = people.length - 1;
-      const active = people.slice(1).filter((p) => isActive(p)).length;
-
-      out('week')!.textContent = `${week} / ${length}`;
-      out('cash')!.textContent = rm(cashUSD * RATE);
-      out('income4')!.textContent = rm(income4 * RATE);
-      out('paidRank')!.textContent = ranks[you.paidRank - 1].name;
-      out('career')!.textContent = ranks[you.career - 1].name;
-      out('team')!.textContent = `${active} / ${joined}`;
-      out('customers')!.textContent = String(you.customers);
-      out('leftCarry')!.textContent = num(carryTotal(you, 'left'));
-      out('rightCarry')!.textContent = num(carryTotal(you, 'right'));
-      out('goal')!.textContent = ranks[targetRank - 1].name;
-
-      const find = Number(root.querySelector<HTMLInputElement>('[name="find"]')!.value);
-      const present = Number(root.querySelector<HTMLInputElement>('[name="present"]')!.value);
-      const train = Number(root.querySelector<HTMLInputElement>('[name="train"]')!.value);
-      out('findLabel')!.textContent = String(find);
-      out('presentLabel')!.textContent = String(present);
-      out('trainLabel')!.textContent = String(train);
-      const hours = find + present + train;
-      const hoursUSD = (find + present) * HOUR_USD;
-      out('hoursNote')!.textContent = tr(
-        `${hours} hours this week. Meetings and travel cost about $3 an hour: $${hoursUSD}. Training is free. Up to 30 hours. Raising one slider above the remaining hours takes hours from the other two.`,
-        `${hours} jam minggu ini. Mesyuarat dan perjalanan menelan kos kira-kira $3 sejam: $${hoursUSD}. Latihan adalah percuma. Sehingga 30 jam. Menaikkan satu peluncur melebihi baki jam akan mengambil jam daripada dua peluncur yang lain.`,
-      );
-
-      const factor = effortFactor();
-      const event = root.querySelector<HTMLInputElement>('[name="event"]')!.checked;
-      const ads = root.querySelector<HTMLInputElement>('[name="ads"]')!.checked;
-      const projectedCustomers = customersFromHours(find) * factor.customer + (ads ? ADS_CUSTOMERS : 0);
-      const projectedAgents = present * 0.025 * factor.agent * (event ? 1.6 : 1) + (ads ? ADS_AGENTS : 0);
-      out('newCustomers')!.textContent = (week ? lastEffort.customers : projectedCustomers).toFixed(2);
-      out('newAgents')!.textContent = (week ? lastEffort.agents : projectedAgents).toFixed(2);
-      out('custProgress')!.textContent = `${Math.round(you.custProgress * 100)}%`;
-      out('agentProgress')!.textContent = `${Math.round(you.agentProgress * 100)}%`;
-
-      const nextIndex = Math.min(ranks.length, Math.max(you.paidRank + 1, 2));
-      const next = ranks[nextIndex - 1];
-      out('nextRank')!.textContent = you.paidRank >= ranks.length ? tr('Top rank reached', 'Pangkat tertinggi dicapai') : next.name;
-      const reqs: string[] = [];
-      if (you.paidRank < ranks.length) {
-        reqs.push(`${tr('Personal volume (PV)', 'Jumlah jualan peribadi (PV)')} ${num(q.pv)} / ${num(next.pv)}`);
-        if (next.qdv) reqs.push(`${tr('Qualified downline volume, 50% leg rule', 'Jumlah jualan barisan bawah yang layak, peraturan kaki 50%')} ${num(qualifiedVolume(q.legs, next.qdv))} / ${num(next.qdv)}`);
-        if (next.ol2l) reqs.push(`${tr('Outside leg volume (OL2L)', 'Jumlah jualan kaki luar (OL2L)')} ${num(q.ol2l)} / ${num(next.ol2l)}`);
-        if (next.balance) reqs.push(`${tr('Binary balance, each side', 'Baki binari, setiap belah')} ${num(q.balance)} / ${num(next.balance)}`);
-      }
-      root.querySelector<HTMLElement>('[data-reqs]')!.innerHTML = reqs.map((r) => `<li>${r}</li>`).join('');
-
-      const payRows: [string, string, boolean?][] = [
-        [tr('Retail profit', 'Keuntungan runcit'), rm(lastPay.retail * RATE)],
-        [tr('Customer premium', 'Premium pelanggan'), rm(lastPay.premium * RATE)],
-        [tr('Product introduction bonus', 'Bonus pengenalan produk'), rm(lastPay.intro * RATE)],
-        [tr('Level earnings bonus', 'Bonus pendapatan peringkat'), rm(lastPay.level * RATE)],
-        [tr('Binary bonus', 'Bonus binari'), rm(lastPay.binary * RATE)],
-        [tr('Mentor matching bonus', 'Bonus padanan mentor'), rm(lastPay.matching * RATE)],
-        [tr('Rank advancement bonus', 'Bonus kenaikan pangkat'), rm(lastPay.advancement * RATE)],
-        [tr('Total earned', 'Jumlah pendapatan'), rm(lastPay.total * RATE), true],
-        [tr('Paid to cash (minimum $25)', 'Dibayar kepada wang tunai (minimum $25)'), rm(lastPay.paid * RATE)],
-        [tr('Your costs this week', 'Kos anda minggu ini'), `-${rm(lastPay.costs * RATE)}`],
-        [tr('Leadership pool shares', 'Syer kumpulan kepimpinan'), String(poolShares)],
-      ];
-      root.querySelector<HTMLElement>('[data-pay]')!.innerHTML = payRows
-        .map(([k, v, total]) => `<tr class="${total ? 'is-total' : ''}"><td>${k}</td><td>${v}</td></tr>`)
-        .join('');
-
-      root.querySelector<HTMLElement>('[data-log]')!.innerHTML = log.length
-        ? [...log].reverse().map((line) => `<li>${line}</li>`).join('')
-        : `<li>${tr('No weeks played yet.', 'Belum ada minggu yang dimainkan.')}</li>`;
-
-      const nextBtn = root.querySelector<HTMLButtonElement>('[data-next]')!;
-      nextBtn.disabled = finished;
-      nextBtn.textContent = finished ? tr('Game finished', 'Permainan tamat') : tr('Play next week', 'Main minggu seterusnya');
-
-      renderTree();
-      renderChart();
-      renderResult();
-    }
-
-    function limitHours(changed: HTMLInputElement) {
-      const inputs = [...root.querySelectorAll<HTMLInputElement>('[data-hours]')];
-      const total = inputs.reduce((sum, input) => sum + Number(input.value), 0);
-      let excess = total - 30;
-      if (excess <= 0) return;
-
-      // Keep the weekly total at 30 by taking the extra hours from the other sliders.
-      const others = inputs
-        .filter((input) => input !== changed)
-        .sort((a, b) => Number(b.value) - Number(a.value));
-      for (const other of others) {
-        if (excess <= 0) break;
-        const available = Number(other.value);
-        const take = Math.min(available, excess);
-        other.value = String(available - take);
-        excess -= take;
-      }
-      if (excess > 0) {
-        changed.value = String(Math.max(0, Number(changed.value) - excess));
-      }
-    }
-
-    function start() {
-      const data = new FormData(setup);
-      length = Math.max(4, Math.min(520, Number(data.get('length')) || 156));
-      difficulty = String(data.get('difficulty') || 'normal');
-      targetRank = Number(data.get('targetRank')) || 14;
-      targetIncomeUSD = Number(data.get('targetIncome')) || 0;
-      const packKey = String(data.get('pack') || 'core');
-      const pack = packs[packKey] ?? packs.core;
-
-      week = 0;
-      people = [];
-      finished = false;
-      goalWeek = null;
-      log = [];
-      history = [];
-      poolShares = 0;
-      totalEarnedUSD = 0;
-      highestPaid = 1;
-      lastPay = emptyPay();
-      joinCounter = 0;
-      dropoutCredit = 0;
-      heldPayUSD = 0;
-      companyWeeks = [];
-      lastEffort = { customers: 0, agents: 0 };
-
-      cashUSD = Number(data.get('cash')) || 0;
-      const you = makePerson(0, null, null, null, packKey, 'strong');
-      people.push(you);
-      const packUSD = pack.costRM / RATE;
-      cashUSD -= packUSD;
-      totalSpentUSD = packUSD;
-      you.spent = packUSD;
-      you.lastOrderWeek = -3; // first monthly order falls in week 1
-      you.pvWeeks = [pack.qv];
-      you.customerQvWeeks = [0];
-      you.earnedWeeks = [0];
-
-      setup.hidden = true;
-      play.hidden = false;
-      render();
-    }
-
-    setup.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const cashInput = setup.querySelector<HTMLInputElement>('[name="cash"]')!;
-      const packSelect = setup.querySelector<HTMLSelectElement>('[name="pack"]')!;
-      const packUSD = packs[packSelect.value].costRM / RATE;
-      if (Number(cashInput.value) < packUSD) {
-        cashInput.setCustomValidity(tr(`This pack costs ${usd(packUSD)}. Start with at least that much cash.`, `Pakej ini berharga ${usd(packUSD)}. Mulakan dengan sekurang-kurangnya jumlah itu.`));
-        cashInput.reportValidity();
-        return;
-      }
-      start();
-    });
-    setup.addEventListener('input', () => {
-      setup.querySelector<HTMLInputElement>('[name="cash"]')!.setCustomValidity('');
-    });
-
-    root.querySelector('[data-next]')!.addEventListener('click', () => playWeek());
-    root.querySelector('[data-restart]')!.addEventListener('click', () => {
-      play.hidden = true;
-      setup.hidden = false;
-    });
-
-    root.querySelectorAll<HTMLInputElement>('[data-hours]').forEach((input) => {
-      input.addEventListener('input', () => {
-        limitHours(input);
-        if (people.length) render();
-      });
-    });
-    root.querySelectorAll<HTMLInputElement>('[name="event"], [name="ads"], [name="order"]').forEach((input) => {
-      input.addEventListener('change', () => {
-        if (people.length && week === 0) render();
-      });
-    });
-  }
+  import { initSimulator } from '../scripts/simulator/ui.ts';
 
   document.querySelectorAll<HTMLElement>('[data-simulator]').forEach(initSimulator);
 </script>

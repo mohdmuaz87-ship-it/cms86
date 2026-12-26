@@ -1,0 +1,101 @@
+---
+import { getLang, localizePath } from '../i18n/lang';
+
+const lang = getLang(Astro.url.pathname);
+const ms = lang === 'ms';
+const gameHref = localizePath('/game/', lang);
+const preview = ms ? '/game/preview-bm.png' : '/game/preview-en.png';
+const previewSize = ms ? { width: 1040, height: 945 } : { width: 1040, height: 1056 };
+---
+
+<section class="section section-game-teaser" aria-labelledby="game-teaser-heading">
+  <div class="wrap-wide">
+    <div class="section-head">
+      <p class="kicker">{ms ? 'Permainan pembelajaran' : 'Learning game'}</p>
+      <h2 id="game-teaser-heading">
+        {ms ? 'Simulator perniagaan Product X' : 'Product X business simulator'}
+      </h2>
+      <p>
+        {
+          ms
+            ? 'Lihat kaki binari dan pokok pasukan semasa anda bermain minggu demi minggu.'
+            : 'See the binary legs and team tree as you play week by week.'
+        }
+      </p>
+      <p class="game-teaser-note">
+        {
+          ms
+            ? 'Ini permainan pembelajaran, bukan janji pendapatan.'
+            : 'This is a learning game, not a promise of income.'
+        }
+      </p>
+    </div>
+    <a class="game-teaser-shot" href={gameHref}>
+      <img
+        src={preview}
+        alt={
+          ms
+            ? 'Permainan pembelajaran Product X yang menunjukkan kawalan mingguan, statistik pasukan, dan kaki kiri serta kaki kanan binari.'
+            : 'Product X learning game showing weekly play controls, team stats, and the binary left and right legs.'
+        }
+        width={previewSize.width}
+        height={previewSize.height}
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+    <p class="game-teaser-actions">
+      <a class="btn" href={gameHref}>{ms ? 'Main permainan' : 'Play game'}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .section-game-teaser {
+    padding: 2.6rem 0;
+  }
+
+  .section-game-teaser :global(.section-head) {
+    margin-bottom: 1.25rem;
+  }
+
+  .section-game-teaser :global(.section-head p) {
+    max-width: 40rem;
+  }
+
+  .game-teaser-note {
+    margin-top: 0.7rem;
+    color: var(--ink);
+    font-size: 0.92rem;
+  }
+
+  .game-teaser-shot {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-glass);
+    background: var(--glass);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      0 12px 32px rgba(0, 0, 0, 0.06);
+  }
+
+  .game-teaser-shot:hover {
+    color: inherit;
+  }
+
+  .game-teaser-shot img {
+    width: 100%;
+    height: auto;
+  }
+
+  .game-teaser-actions {
+    margin: 1.25rem 0 0;
+  }
+
+  @media (max-width: 600px) {
+    .section-game-teaser {
+      padding: 2rem 0;
+    }
+  }
+</style>

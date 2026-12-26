@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import MlmCompanyBody from '../../components/MlmCompanyBody.astro';
+import { catalog, companyBySlug } from '../../data/mlm';
+import { getLang, localizePath } from '../../i18n/lang';
+
+export function getStaticPaths() {
+  return catalog.map((company) => ({ params: { slug: company.slug } }));
+}
+
+const lang = getLang(Astro.url.pathname);
+const ms = lang === 'ms';
+const slug = Astro.params.slug ?? '';
+const company = companyBySlug(slug);
+
+if (!company) {
+  throw new Error(`Unknown MLM company slug: ${slug}`);
+}
+
+const title = ms ? `${company.name}: syarikat MLM di Malaysia` : `${company.name} MLM company in Malaysia`;
+const description = ms
+  ? `Angka awam untuk ${company.name} di Malaysia: permintaan carian, dan jika ada, jualan, pertumbuhan serta anggaran payout.`
+  : `Public figures for ${company.name} in Malaysia: search demand, and where available, sales, growth and estimated payout.`;
+---
+
+<Base title={title} description={description} path={localizePath(`/mlm-company/${company.slug}/`, lang)}>
+  <header class="page-hero wrap">
+    <p class="kicker">{ms ? 'Syarikat MLM' : 'MLM company'}</p>
+    <h1 class="display">{company.name}</h1>
+    <p class="muted">
+      {
+        ms
+          ? `Halaman perbandingan untuk ${company.name}, berdasarkan angka awam. Nama syarikat dan angka dikekalkan seperti dalam sumber.`
+          : `A comparison page for ${company.name}, based on public figures. The company name and figures are kept as they appear in the sources.`
+      }
+    </p>
+  </header>
+  <div class="wrap-wide mlm-page" style="padding-bottom: 3rem;">
+    <MlmCompanyBody lang={lang} company={company} />
+  </div>
+</Base>

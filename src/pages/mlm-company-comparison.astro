@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import MlmComparisonTool from '../components/MlmComparisonTool.astro';
+import MlmFiguresTable from '../components/MlmFiguresTable.astro';
+import { getLang, localizePath } from '../i18n/lang';
+import { READ_DATE, READ_DATE_MS } from '../data/mlm';
+
+const lang = getLang(Astro.url.pathname);
+const ms = lang === 'ms';
+---
+
+<Base
+  title={
+    ms
+      ? 'Perbandingan Syarikat MLM: 21 Syarikat Aktif di Malaysia'
+      : 'MLM Company Comparison: 21 Companies Active in Malaysia'
+  }
+  description={
+    ms
+      ? 'Bandingkan 21 syarikat MLM dan jualan langsung yang aktif di Malaysia secara bersebelahan: jualan tahunan, kedudukan momentum, anggaran payout komisen dan gred.'
+      : 'Compare 21 MLM and direct selling companies active in Malaysia side by side: yearly sales, momentum rank, estimated commission payout and grade.'
+  }
+  path={localizePath('/mlm-company-comparison/', lang)}
+>
+  <header class="page-hero wrap">
+    <p class="kicker">{ms ? 'Perbandingan' : 'Comparison'}</p>
+    <h1 class="display">
+      {ms ? 'Perbandingan syarikat MLM' : 'MLM company comparison'}
+    </h1>
+    <p class="muted">
+      {
+        ms
+          ? `Bandingkan 21 syarikat MLM dan jualan langsung yang aktif di Malaysia. Angka dibaca pada ${READ_DATE_MS}. Payout ialah anggaran Business For Home.`
+          : `Compare 21 MLM and direct selling companies active in Malaysia. Figures read on ${READ_DATE}. Payout is a Business For Home estimate.`
+      }
+    </p>
+    <p>
+      <a href={localizePath('/mlm-company/', lang)}>
+        {ms ? 'Kembali ke senarai syarikat MLM' : 'Back to the MLM company list'}
+      </a>
+    </p>
+  </header>
+
+  <div class="wrap-wide mlm-page" style="padding-bottom: 3rem;">
+    <MlmComparisonTool lang={lang} />
+    <MlmFiguresTable lang={lang} id="figures" />
+    <section class="mlm-block">
+      <h2>{ms ? 'Sumber' : 'Sources'}</h2>
+      <p>
+        {
+          ms
+            ? `Angka syarikat dibaca pada ${READ_DATE_MS}. Banyak daripadanya ialah anggaran Business For Home, termasuk payout komisen.`
+            : `Company figures were read on ${READ_DATE}. Many of them are Business For Home estimates, including commission payout.`
+        }
+      </p>
+      <ul>
+        <li>
+          <a href="https://businessforhome.org/?p=211459" rel="noopener noreferrer" target="_blank">Business For Home Top 500</a>
+        </li>
+        <li>
+          <a href="https://businessforhome.org/momentum-ranks/" rel="noopener noreferrer" target="_blank">Business For Home momentum ranks</a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</Base>

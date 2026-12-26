@@ -1,0 +1,103 @@
+---
+import { figureRows, figureNotes, companyPath, countryLabel, basisLabel, READ_DATE, READ_DATE_MS } from '../data/mlm';
+import { localizePath, type Lang } from '../i18n/lang';
+
+interface Props {
+  lang: Lang;
+  id?: string;
+}
+
+const { lang, id } = Astro.props;
+const ms = lang === 'ms';
+---
+
+<section class="mlm-block" id={id}>
+  <h2>{ms ? 'Angka syarikat MLM' : 'MLM company figures'}</h2>
+  <p>
+    {
+      ms
+        ? 'Jualan dalam US$ juta. Anggaran payout ialah anggaran Business For Home, sebagai peratus daripada jualan. Angka ini dibaca pada 26 Disember 2026 dan tidak diubah. Tanda — bermaksud sumber tidak menunjukkan nilai.'
+        : 'Sales are in US$ millions. Payout is Business For Home’s own estimate, as a percentage of sales. Figures were read on 26 December 2026 and are shown unchanged. A dash means the source shows no value.'
+    }
+  </p>
+  <div class="mlm-table-scroll">
+    <table class="mlm-table">
+      <caption>
+        {
+          ms
+            ? `Jualan, pertumbuhan, kedudukan momentum, anggaran payout dan gred. Sumber: Business For Home. Dibaca ${READ_DATE_MS}.`
+            : `Sales, growth, momentum rank, estimated payout and grade. Source: Business For Home. Read ${READ_DATE}.`
+        }
+      </caption>
+      <thead>
+        <tr>
+          <th>{ms ? 'Syarikat' : 'Company'}</th>
+          <th>{ms ? 'Negara' : 'Country'}</th>
+          <th class="num">Sales 2024</th>
+          <th class="num">Sales 2025</th>
+          <th>{ms ? 'Asas 2025' : '2025 basis'}</th>
+          <th class="num">{ms ? 'Pertumbuhan' : 'Growth'}</th>
+          <th class="num">{ms ? 'Kedudukan momentum' : 'Momentum rank'}</th>
+          <th class="num">{ms ? 'Anggaran payout' : 'Est. payout'}</th>
+          <th>{ms ? 'Gred' : 'Grade'}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          figureRows.map((row) => (
+            <tr>
+              <th scope="row">
+                <a href={localizePath(companyPath(row.name), lang)}>{row.name}</a>
+              </th>
+              <td>{countryLabel(row.country, ms)}</td>
+              <td class="num">{row.sales2024}</td>
+              <td class="num">{row.sales2025}</td>
+              <td>{basisLabel(row.basis, ms)}</td>
+              <td class="num">{row.growth}</td>
+              <td class="num">{row.momentum}</td>
+              <td class="num">{row.payout}</td>
+              <td>{row.grade}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <ul class="mlm-notes">
+    <li>
+      <strong>Vorwerk (Thermomix):</strong>{' '}
+      {ms
+        ? 'Angka adalah untuk seluruh kumpulan Vorwerk; Thermomix tidak disenaraikan secara berasingan.'
+        : figureNotes.vorwerk}
+    </li>
+    <li>
+      <strong>Enagic (Kangen):</strong>{' '}
+      {ms
+        ? 'Business For Home menyenaraikan Enagic USA sahaja, bukan Enagic di seluruh dunia.'
+        : figureNotes.enagic}
+    </li>
+    <li>
+      {ms
+        ? 'Business For Home menunjukkan payout 35% yang sama untuk kebanyakan syarikat dalam senarai ini.'
+        : figureNotes.payout}
+    </li>
+    <li>
+      {ms
+        ? 'Jika 2024 dan 2025 membawa angka yang sama, pertumbuhan ditunjukkan sebagai 0%.'
+        : figureNotes.growth}
+    </li>
+  </ul>
+  <p class="mlm-source">
+    {
+      ms
+        ? 'Anggaran payout ialah anggaran Business For Home, bukan angka rasmi syarikat. Angka jualan dan payout syarikat ini bukan janji pendapatan pembaca.'
+        : 'Payout figures are Business For Home estimates, not company-reported numbers. These sales and payout figures are not a promise of what a reader will earn.'
+    }
+    {' '}
+    <a href="https://businessforhome.org/?p=211459" rel="noopener noreferrer" target="_blank">Business For Home Top 500</a>
+    {' · '}
+    <a href="https://businessforhome.org/momentum-ranks/" rel="noopener noreferrer" target="_blank">
+      {ms ? 'Kedudukan momentum' : 'momentum ranks'}
+    </a>
+  </p>
+</section>

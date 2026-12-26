@@ -77,6 +77,6 @@ These are my numbers, not a prediction of what you'll earn. Most people in direc
 
 If you already sell and want to understand how partners help a team grow, join my webinar or message me directly.
 
-[Join the webinar](/webinar/) · [Message me on WhatsApp](https://wa.me/60000000000?text=Hi%20CM%2C%20I%20read%20your%20post%20about%20partners%20joining%20in%202026.%20I%E2%80%99d%20like%20to%20know%20more.)
+[Join the webinar](/webinar/) · [Message me on WhatsApp](https://wa.me/60123759498?text=Hi%20CM%2C%20I%20read%20your%20post%20about%20partners%20joining%20in%202026.%20I%E2%80%99d%20like%20to%20know%20more.)
 
 Next: [My best MLM month was RM95,000. Here's why I don't count it](/achievement/best-month-june-2026/).

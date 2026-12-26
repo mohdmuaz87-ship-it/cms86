@@ -65,6 +65,6 @@ What came next was different. In December 2025, for the first time, partners sta
 
 If your online business has gone quiet and you want to hear how I got through mine, message me. I'll share what I did, including what didn't work.
 
-[Message me on WhatsApp](https://wa.me/60000000000?text=Hi%20CM%2C%20I%20read%20your%20post%20about%20the%20quiet%20months%20in%202025.%20Can%20I%20ask%20you%20something%3F)
+[Message me on WhatsApp](https://wa.me/60123759498?text=Hi%20CM%2C%20I%20read%20your%20post%20about%20the%20quiet%20months%20in%202025.%20Can%20I%20ask%20you%20something%3F)
 
 Next: [December 2025 to April 2026, when partners finally started joining my team](/team-building/partners-start-joining-2026/).

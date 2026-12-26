@@ -1,0 +1,203 @@
+---
+import {
+  type CatalogCompany,
+  catalog,
+  companyPath,
+  hashSlug,
+  formatSales,
+  formatGrowth,
+  countryLabel,
+  basisLabel,
+  figureNotes,
+  READ_DATE,
+  READ_DATE_MS,
+} from '../data/mlm';
+import { localizePath, type Lang } from '../i18n/lang';
+
+interface Props {
+  lang: Lang;
+  company: CatalogCompany;
+}
+
+const { lang, company } = Astro.props;
+const ms = lang === 'ms';
+const pdf = company.pdf;
+const separate = company.separate;
+const fig = company.figures;
+const bfh = company.bfh?.bfh;
+const peers = catalog.filter((c) => c.slug !== company.slug).slice(0, 8);
+const compareWith = company.name === 'Amway' ? 'Herbalife' : 'Amway';
+---
+
+<article class="mlm-block">
+  <p>
+    <a href={localizePath('/mlm-company/', lang)}>{ms ? 'Semua syarikat MLM' : 'All MLM companies'}</a>
+    {' · '}
+    <a href={localizePath('/mlm-company-comparison/', lang)}>
+      {ms ? 'Alat perbandingan' : 'Comparison tool'}
+    </a>
+    {
+      fig && (
+        <>
+          {' · '}
+          <a href={`${localizePath('/mlm-company-comparison/', lang)}#${hashSlug(company.name)}-vs-${hashSlug(compareWith)}`}>
+            {ms ? `Bandingkan ${company.name} dengan ${compareWith}` : `Compare ${company.name} with ${compareWith}`}
+          </a>
+        </>
+      )
+    }
+  </p>
+
+  <h2>{ms ? 'Permintaan carian di Malaysia' : 'Search demand in Malaysia'}</h2>
+  {
+    pdf ? (
+      <>
+        <p>
+          {ms
+            ? `${company.name} berada di kedudukan ${pdf.rank} dalam ranking permintaan carian berdasarkan laporan data Google untuk Malaysia, dibaca ${READ_DATE_MS}. Angka carian ialah purata Google 12 bulan untuk nama syarikat dan bentuk “… Malaysia”.`
+            : `${company.name} is ranked ${pdf.rank} in the Google data report search-demand list for Malaysia, read ${READ_DATE}. Search figures are the 12-month Google average for the company name plus its “… Malaysia” form.`}
+        </p>
+        <div class="mlm-facts">
+          <div><span>{ms ? 'Carian / bulan' : 'Searches / month'}</span><strong>{pdf.searches}</strong></div>
+          <div><span>{ms ? 'Perubahan, 1 tahun' : 'Change, 1 year'}</span><strong>{pdf.change1y}</strong></div>
+          <div><span>KD</span><strong>{pdf.kdName}</strong></div>
+          <div><span>{ms ? 'KD nama + Malaysia' : 'KD name + Malaysia'}</span><strong>{pdf.kdMalaysia}</strong></div>
+          <div><span>CPC (US$)</span><strong>{pdf.cpc}</strong></div>
+          <div><span>{ms ? 'Trafik tapak / bulan' : 'Site traffic / month'}</span><strong>{pdf.siteTraffic}</strong></div>
+          <div><span>{ms ? 'Terma ranking' : 'Ranking terms'}</span><strong>{pdf.rankingTerms}</strong></div>
+        </div>
+        <p class="mlm-source">
+          {ms ? 'Terma yang dikira:' : 'Terms counted:'} {pdf.terms}. {ms ? 'Tapak yang diukur:' : 'Sites measured:'} {pdf.sites}.
+          {ms
+            ? ' Sumber: laporan data Google. Jumlah carian bukan ukuran jualan atau pendapatan.'
+            : ' Source: Google data report. Search volume is not a measure of sales or income.'}
+        </p>
+      </>
+    ) : separate ? (
+      <>
+        <p>
+          {ms
+            ? `${company.name} disenaraikan dalam laporan data Google sebagai jenama yang banyak dicari tetapi di luar ranking 30 syarikat, kerana nama ini tidak muncul dalam direktori ahli DSAM.`
+            : `${company.name} is listed in the Google data report as a heavily searched brand left out of the 30-company ranking, because the name does not appear in the DSAM member directory.`}
+        </p>
+        <div class="mlm-facts">
+          <div><span>{ms ? 'Carian / bulan' : 'Searches / month'}</span><strong>{separate.searches}</strong></div>
+          <div><span>KD</span><strong>{separate.kdName}</strong></div>
+        </div>
+        <p class="mlm-source">
+          {ms
+            ? `${
+                company.name === 'Public Gold'
+                  ? 'Peniaga emas; jumlah carian banyak didorong oleh minat harga emas'
+                  : company.name === 'Cuckoo'
+                    ? 'Sewaan peralatan rumah, serupa dengan Coway'
+                    : company.name === 'USANA'
+                      ? 'Pemasaran rangkaian pemakanan'
+                      : company.name === 'Ogawa'
+                        ? 'Kerusi urut, kebanyakannya runcit'
+                        : separate.note
+              }. Sumber: laporan data Google, 26 Disember 2026.`
+            : `${separate.note}. Source: Google data report, 26 December 2026.`}
+        </p>
+      </>
+    ) : (
+      <p>{ms ? 'Angka permintaan carian untuk syarikat ini tiada dalam sumber yang digunakan.' : 'Search-demand figures for this company are not in the sources used here.'}</p>
+    )
+  }
+
+  <h2>{ms ? 'Jualan, pertumbuhan dan payout' : 'Sales, growth and payout'}</h2>
+  {
+    fig && bfh ? (
+      <>
+        <p>
+          {ms
+            ? `Angka di bawah datang daripada fail perbandingan Business For Home, dibaca ${READ_DATE_MS}. Payout ialah anggaran Business For Home, bukan angka rasmi syarikat. Angka ini bukan janji pendapatan.`
+            : `The figures below come from the Business For Home comparison file, read ${READ_DATE}. Payout is a Business For Home estimate, not a company-reported number. These figures are not a promise of income.`}
+        </p>
+        <div class="mlm-facts">
+          <div><span>{ms ? 'Negara' : 'Country'}</span><strong>{countryLabel(fig.country, ms)}</strong></div>
+          <div><span>Sales 2024</span><strong>{fig.sales2024}</strong></div>
+          <div><span>Sales 2025</span><strong>{fig.sales2025}</strong></div>
+          <div><span>{ms ? 'Asas 2025' : '2025 basis'}</span><strong>{basisLabel(fig.basis, ms)}</strong></div>
+          <div><span>{ms ? 'Pertumbuhan' : 'Growth'}</span><strong>{fig.growth}</strong></div>
+          <div><span>{ms ? 'Kedudukan momentum' : 'Momentum rank'}</span><strong>{fig.momentum}</strong></div>
+          <div><span>{ms ? 'Anggaran payout' : 'Est. payout'}</span><strong>{fig.payout}</strong></div>
+          <div><span>{ms ? 'Gred' : 'Grade'}</span><strong>{fig.grade}</strong></div>
+        </div>
+        <h3>{ms ? 'Hasil tahunan, US$ juta' : 'Yearly revenue, US$ millions'}</h3>
+        <div class="mlm-table-scroll">
+          <table class="mlm-table">
+            <thead>
+              <tr>
+                {Object.keys(bfh.revenue).map((year) => (
+                  <th class="num">{year}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                {Object.values(bfh.revenue).map((value) => (
+                  <td class="num">{formatSales(value)}</td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>{ms ? 'Fakta profil' : 'Profile facts'}</h3>
+        <div class="mlm-table-scroll">
+          <table class="mlm-table">
+            <tbody>
+              <tr><th>{ms ? 'Disenaraikan sebagai' : 'Listed as'}</th><td>{bfh.listed_as}</td></tr>
+              <tr><th>CEO</th><td>{bfh.ceo ?? '—'}</td></tr>
+              <tr><th>{ms ? 'Laman web' : 'Website'}</th><td>{bfh.website ?? '—'}</td></tr>
+              <tr><th>{ms ? 'Kedudukan Top 500, 2026' : 'Top 500 rank, 2026'}</th><td>{bfh.top500_rank_2026 ?? '—'}</td></tr>
+              <tr><th>{ms ? 'Mata momentum' : 'Momentum points'}</th><td>{bfh.momentum_points == null ? (ms ? 'tidak ditunjukkan' : 'not shown') : formatSales(bfh.momentum_points)}</td></tr>
+              <tr><th>{ms ? 'Anggaran payout setahun, US$ juta' : 'Est. payout per year, US$ millions'}</th><td>{bfh.payout_year_usd_m == null ? '—' : String(bfh.payout_year_usd_m)}</td></tr>
+              <tr><th>{ms ? 'Pertumbuhan, US$ juta' : 'Growth, US$ millions'}</th><td>{bfh.growth_usd_m == null ? '—' : String(bfh.growth_usd_m)}</td></tr>
+              <tr><th>{ms ? 'Ulasan pengedar' : 'Distributor reviews'}</th><td>{bfh.review_count == null ? '—' : `${bfh.review_count} · ${bfh.review_score ?? 'n/a'}/5`}</td></tr>
+              <tr><th>{ms ? 'Pelanggan YouTube' : 'YouTube subscribers'}</th><td>{bfh.youtube_subscribers == null ? (ms ? 'tidak ditunjukkan' : 'not shown') : formatSales(bfh.youtube_subscribers)}</td></tr>
+              <tr><th>SimilarWeb</th><td>{bfh.similarweb_rank == null ? '—' : formatSales(bfh.similarweb_rank)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        {bfh.note && (
+          <p class="mlm-note-box">
+            <strong>{company.name}:</strong>{' '}
+            {ms && company.name === 'Vorwerk (Thermomix)'
+              ? 'Angka adalah untuk seluruh kumpulan Vorwerk; Thermomix tidak disenaraikan secara berasingan.'
+              : ms && company.name === 'Enagic (Kangen)'
+                ? 'Business For Home menyenaraikan Enagic USA sahaja, bukan Enagic di seluruh dunia.'
+                : bfh.note}
+          </p>
+        )}
+        <p class="mlm-source">
+          <a href={bfh.url} rel="noopener noreferrer" target="_blank">Business For Home profile</a>
+          {' · '}
+          {figureNotes.payout}
+        </p>
+      </>
+    ) : (
+      <p>
+        {ms
+          ? `Jualan, pertumbuhan, payout, kedudukan momentum dan gred untuk ${company.name} tiada dalam fail perbandingan Business For Home yang digunakan di sini, dan juga tiada dalam laporan data Google. Angka itu dibiarkan keluar.`
+          : `Sales, growth, payout, momentum rank and grade for ${company.name} are not in the Business For Home comparison file used here, and they are not in the Google data report. Those figures are left out.`}
+      </p>
+    )
+  }
+
+  <h2>{ms ? 'Syarikat lain dalam senarai' : 'Other companies on the list'}</h2>
+  <ul class="mlm-peer-list">
+    {
+      peers.map((peer) => (
+        <li>
+          <a href={localizePath(companyPath(peer.name), lang)}>{peer.name}</a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="disclosure">
+    {ms
+      ? 'Halaman ini menyusun angka awam untuk perbandingan. Ia bukan laman rasmi syarikat ini, tidak membuat dakwaan produk atau kesihatan, dan tidak menjanjikan pembaca akan memperoleh jualan atau payout syarikat.'
+      : 'This page lines up public figures for comparison. It is not the company’s official site, it makes no product or health claims, and it does not promise that a reader will earn the company’s sales or payout.'}
+  </p>
+</article>

@@ -1,0 +1,209 @@
+---
+import Base from '../layouts/Base.astro';
+import MlmFiguresTable from '../components/MlmFiguresTable.astro';
+import MlmSearchInfographic from '../components/MlmSearchInfographic.astro';
+import { site, whatsappHref } from '../config';
+import { getLang, localizePath } from '../i18n/lang';
+import { t } from '../i18n/ui';
+import { READ_DATE, READ_DATE_MS } from '../data/mlm';
+
+const lang = getLang(Astro.url.pathname);
+const ms = lang === 'ms';
+const copy = t(lang);
+
+const href = whatsappHref(
+  ms
+    ? 'Hai CM, aku baca halaman Syarikat MLM kat CMS86 dan nak tahu lagi.'
+    : 'Hi CM, I read your MLM company page on CMS86 and want to know more.',
+);
+---
+
+<Base
+  title={ms ? 'Syarikat MLM' : 'MLM company'}
+  description={
+    ms
+      ? 'Senarai dan perbandingan syarikat MLM serta jualan langsung di Malaysia, termasuk permintaan carian, jualan, pertumbuhan dan anggaran payout.'
+      : 'A list and comparison of MLM and direct selling companies in Malaysia, with search demand, sales, growth and estimated payout.'
+  }
+  path={localizePath('/mlm-company/', lang)}
+>
+  <header class="page-hero wrap">
+    <p class="kicker">{ms ? 'Syarikat MLM' : 'MLM company'}</p>
+    <h1 class="display">
+      {ms ? 'Syarikat MLM yang aku buat' : 'The MLM company I work with'}
+    </h1>
+    <p class="muted">
+      {
+        ms
+          ? 'Aku pengedar bebas. Halaman ni cerita pendek pasal jenis syarikat tu, dari pengalaman aku sendiri sejak Julai 2023. Di bawah ada perbandingan syarikat MLM di Malaysia, berdasarkan permintaan carian dan angka awam.'
+          : 'I am an independent distributor. This page is a short note on what kind of company this is, from my own work since July 2023. Below that is a comparison of MLM companies in Malaysia, based on search demand and public figures.'
+      }
+    </p>
+    <div class="post-byline">
+      <span>{copy.by} <a href={localizePath('/about/', lang)}>{site.author}</a></span>
+    </div>
+  </header>
+
+  <div class="wrap prose" style="padding-bottom: 1rem;">
+    {
+      ms ? (
+        <>
+          <h2>Jenis syarikat ni</h2>
+          <p>
+            Ni syarikat MLM, juga dipanggil network marketing atau jualan langsung. Aku tak jalankan
+            syarikat tu. Aku pengedar bebas, dan aku boleh dapat income dari jualan serta dari orang
+            yang join bawah aku.
+          </p>
+          <p>
+            Dalam MLM, orang datang sebab dua sebab yang memang lain. Customer nak produk. Partner
+            nak bisnes. Tahun 2024, aku belajar asingkan dua jenis borak tu.
+          </p>
+          <p>
+            {site.name} ialah laman peribadi aku pasal perjalanan ni. Ia bukan laman rasmi syarikat
+            tu. Aku mula pada Julai 2023. Team aku ada orang di Malaysia, Singapura dan Indonesia.
+          </p>
+
+          <h2>Apa yang halaman ni tak buat</h2>
+          <p>
+            Aku masih tak namakan syarikat yang aku buat atau produk dia kat sini. Aku tak buat
+            sebarang dakwaan kesihatan di laman ni. Kebanyakan orang dalam jualan langsung dapat
+            sikit je, atau langsung tak dapat apa-apa. Angka income yang aku kongsi ialah hasil aku
+            sendiri, bukan ramalan income korang. Jadual di bawah menamakan syarikat lain untuk
+            perbandingan awam. Angka tu bukan janji korang akan dapat jualan atau payout syarikat
+            tu. Korang tak perlu beli atau join apa-apa untuk baca di sini atau untuk mesej aku.
+          </p>
+        </>
+      ) : (
+        <>
+          <h2>What kind of company this is</h2>
+          <p>
+            This is an MLM company, also called network marketing or direct selling. I do not run
+            the company. I am an independent distributor, and I can earn from sales and from people
+            who join under me.
+          </p>
+          <p>
+            In MLM, people come in for two different reasons. Customers want the product. Partners
+            want a business. In 2024 I learned to keep those two conversations separate.
+          </p>
+          <p>
+            {site.name} is my personal site about this journey. It is not the company’s website. I
+            started in July 2023. My team includes people in Malaysia, Singapore and Indonesia.
+          </p>
+
+          <h2>What this page does not do</h2>
+          <p>
+            I still do not name the company I work with, or its products, here. I make no health
+            claims on this site. Most people in direct selling earn little or nothing. Income
+            figures I share are my own results, not a forecast of yours. The tables below name other
+            companies for a public comparison. Those figures are not a promise that you will earn a
+            company’s sales or payout. You do not have to buy or join anything to read here or to
+            message me.
+          </p>
+        </>
+      )
+    }
+  </div>
+
+  <div class="wrap-wide mlm-page">
+    <MlmSearchInfographic lang={lang} />
+  </div>
+
+  <div class="wrap prose" style="padding-bottom: 1rem;">
+    {
+      ms ? (
+        <>
+          <h2>Cara nak tahu lagi</h2>
+          <p>
+            Kalau nak ikut cerita tu ikut urutan, mula dengan{' '}
+            <a href={localizePath('/start-here/', lang)}>Mula di sini</a>. Baca juga{' '}
+            <a href={localizePath('/about/', lang)}>Tentang</a>,{' '}
+            <a href={localizePath('/stats/', lang)}>Statistik</a> dan{' '}
+            <a href={localizePath('/disclosure/', lang)}>Pendedahan</a>. Ada juga{' '}
+            <a href={localizePath('/game/', lang)}>permainan pembelajaran</a>. Tu permainan
+            pasal macam mana plan tu bayar. Tu bukan janji income.
+          </p>
+
+          <h2>Borak dengan aku</h2>
+          <p class="disclosure" style="margin-top: 0;">
+            Aku pengedar bebas untuk satu syarikat jualan langsung, dan aku boleh dapat income dari
+            jualan. Kebanyakan orang dalam jualan langsung dapat sikit je, atau langsung tak dapat
+            apa-apa. Korang tak perlu beli atau join apa-apa untuk mesej aku.
+          </p>
+          <p>
+            Kalau nak dengar cerita ni dari aku sendiri, mesej je aku kat WhatsApp. Takde janji
+            income, kita borak je.
+          </p>
+          <p>
+            <a class="btn" href={href} rel="noopener noreferrer" target="_blank">Mesej aku kat WhatsApp</a>
+          </p>
+        </>
+      ) : (
+        <>
+          <h2>How to learn more</h2>
+          <p>
+            If you want the story in order, start with{' '}
+            <a href={localizePath('/start-here/', lang)}>Start here</a>. You can also read{' '}
+            <a href={localizePath('/about/', lang)}>About</a>,{' '}
+            <a href={localizePath('/stats/', lang)}>Stats</a> and{' '}
+            <a href={localizePath('/disclosure/', lang)}>Disclosure</a>. You can also try the{' '}
+            <a href={localizePath('/game/', lang)}>learning game</a>. That game is about
+            how the plan pays. It is not a promise of income.
+          </p>
+
+          <h2>Talk to me</h2>
+          <p class="disclosure" style="margin-top: 0;">
+            {site.disclosureLine} Most people in direct selling earn little or nothing. You do not
+            have to buy or join anything to message me.
+          </p>
+          <p>
+            If you want to hear this from me, message me on WhatsApp. No income promises. We can just
+            chat.
+          </p>
+          <p>
+            <a class="btn" href={href} rel="noopener noreferrer" target="_blank">Message me on WhatsApp</a>
+          </p>
+        </>
+      )
+    }
+  </div>
+
+  <div class="wrap-wide mlm-page" style="padding-bottom: 3rem;">
+    <section class="mlm-block" id="comparison-file">
+      <h2>{ms ? 'Perbandingan syarikat MLM' : 'MLM company comparison'}</h2>
+      <p>
+        {
+          ms
+            ? `Tajuk halaman perbandingan: MLM Company Comparison: 21 Companies Active in Malaysia. Penerangan: bandingkan 21 syarikat MLM dan jualan langsung yang aktif di Malaysia secara bersebelahan, termasuk jualan tahunan, kedudukan momentum, anggaran payout komisen dan gred. Data dibaca pada ${READ_DATE_MS}.`
+            : `Comparison page title: MLM Company Comparison: 21 Companies Active in Malaysia. Description: compare 21 MLM and direct selling companies active in Malaysia side by side: yearly sales, momentum rank, estimated commission payout and grade. Data read on ${READ_DATE}.`
+        }
+      </p>
+      <p>
+        <a href={localizePath('/mlm-company-comparison/', lang)}>
+          {ms ? 'Buka halaman /mlm-company-comparison/' : 'Open /mlm-company-comparison/'}
+        </a>
+      </p>
+    </section>
+    <MlmFiguresTable lang={lang} />
+    <section class="mlm-block">
+      <h2>{ms ? 'Sumber' : 'Sources'}</h2>
+      <ul>
+        <li>
+          <a href="https://businessforhome.org/?p=211459" rel="noopener noreferrer" target="_blank">Business For Home Top 500</a>
+        </li>
+        <li>
+          <a href="https://businessforhome.org/momentum-ranks/" rel="noopener noreferrer" target="_blank">Business For Home momentum ranks</a>
+        </li>
+        <li>
+          {ms
+            ? 'Halaman profil setiap syarikat dipautkan dalam jadual angka dan pada halaman syarikat.'
+            : 'Each company’s profile page is linked from the figures table and from the company page.'}
+        </li>
+        <li>
+          {ms
+            ? `Permintaan carian: laporan data Google, Malaysia, ${READ_DATE_MS}.`
+            : `Search demand: Google data report, Malaysia, ${READ_DATE}.`}
+        </li>
+      </ul>
+    </section>
+  </div>
+</Base>

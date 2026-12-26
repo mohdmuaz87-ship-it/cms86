@@ -1,0 +1,114 @@
+---
+import { pdfRanked, pdfMovers, figureRows, companyPath } from '../data/mlm';
+import { localizePath, type Lang } from '../i18n/lang';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ms = lang === 'ms';
+const top15 = pdfRanked.slice(0, 15);
+const maxSearches = top15[0].searchesN;
+const sales = figureRows
+  .map((row) => ({ name: row.name, sales: row.sales2025, n: Number(row.sales2025.replace(/,/g, '')) }))
+  .sort((a, b) => b.n - a.n)
+  .slice(0, 8);
+const maxSales = sales[0].n;
+---
+
+<section class="mlm-block">
+  <h2>{ms ? 'Permintaan carian di Malaysia' : 'Search demand in Malaysia'}</h2>
+  <p>
+    {
+      ms
+        ? 'Carta ini menggunakan purata carian Google sebulan di Malaysia daripada laporan data Google, 26 Disember 2026. Amway mencatat 209,000 carian sebulan, 35% daripada permintaan merentas 30 syarikat yang disenaraikan. Lima teratas memegang 68%.'
+        : 'This chart uses the 12-month Google search average for Malaysia from the Google data report, 26 December 2026. Amway draws 209,000 searches a month, 35% of demand across the 30 companies ranked here. The top five hold 68%.'
+    }
+  </p>
+  <div class="mlm-bars">
+    {
+      top15.map((row) => (
+        <div class="mlm-bar-row">
+          <a href={localizePath(companyPath(row.name), lang)}>{row.name}</a>
+          <div class="mlm-bar-track">
+            <span class="mlm-bar-fill" style={`width:${(row.searchesN / maxSearches) * 100}%`}></span>
+          </div>
+          <span class="mlm-bar-value">{row.searches}</span>
+        </div>
+      ))
+    }
+  </div>
+  <p class="mlm-source">
+    {
+      ms
+        ? 'Carian ialah purata 12 bulan untuk Malaysia, termasuk nama syarikat dan bentuk “… Malaysia”. Sumber: laporan data Google, 26 Disember 2026. Jumlah carian bukan ukuran jualan atau pendapatan.'
+        : 'Searches are the 12-month average for Malaysia, counting the company name plus its “… Malaysia” form. Source: Google data report, 26 December 2026. Search volume is not a measure of sales or income.'
+    }
+  </p>
+</section>
+
+<section class="mlm-block">
+  <h2>{ms ? 'Jualan 2025, syarikat yang lebih besar dalam senarai' : '2025 sales, larger companies on the list'}</h2>
+  <p>
+    {
+      ms
+        ? 'Carta ini menggunakan jualan 2025 daripada jadual perbandingan Business For Home, dalam US$ juta. Hanya syarikat yang ada dalam fail perbandingan ditunjukkan. Angka ini bukan pendapatan pengedar.'
+        : 'This chart uses 2025 sales from the Business For Home comparison table, in US$ millions. Only companies in the comparison file are shown. These figures are company sales, not distributor income.'
+    }
+  </p>
+  <div class="mlm-bars">
+    {
+      sales.map((row) => (
+        <div class="mlm-bar-row">
+          <a href={localizePath(companyPath(row.name), lang)}>{row.name}</a>
+          <div class="mlm-bar-track">
+            <span class="mlm-bar-fill is-sales" style={`width:${(row.n / maxSales) * 100}%`}></span>
+          </div>
+          <span class="mlm-bar-value">{row.sales}</span>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<section class="mlm-block">
+  <h2>{ms ? 'Carian jenama yang naik dan yang merosot' : 'Brand searches that rose and faded'}</h2>
+  <p>
+    {
+      ms
+        ? 'Angka ini ialah purata carian sebulan untuk terma jenama utama, 2019 berbanding 2026, berdasarkan laporan data Google. Ini terma utama sahaja, jadi ia boleh berbeza daripada jumlah carian dalam ranking.'
+        : 'These figures are average monthly searches for the main brand term, 2019 against 2026, based on the Google data report. They cover the main term only, so they can differ from the ranking totals.'
+    }
+  </p>
+  <div class="mlm-split">
+    <div>
+      <h3>{ms ? 'Naik' : 'Rising'}</h3>
+      <ul class="mlm-mover-list">
+        {
+          pdfMovers.rising.map((row) => (
+            <li>
+              <a href={localizePath(companyPath(row.name), lang)}>{row.name}</a>
+              <span>{row.y2019} → {row.y2026}</span>
+              <strong>{row.change}</strong>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h3>{ms ? 'Merosot' : 'Fading'}</h3>
+      <ul class="mlm-mover-list">
+        {
+          pdfMovers.fading.map((row) => (
+            <li>
+              <a href={localizePath(companyPath(row.name), lang)}>{row.name}</a>
+              <span>{row.y2019} → {row.y2026}</span>
+              <strong>{row.change}</strong>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

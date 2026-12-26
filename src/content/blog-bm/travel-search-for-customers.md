@@ -63,4 +63,4 @@ Search tu pasal apa yang orang travel tengah cari. Influencer cerita pasal Produ
 
 Kalau kau nak penjelasan yang lebih penuh pasal macam mana aku jumpa customer cara ni, join webinar aku atau mesej aku. Aku cerita kat situ. Takde janji income.
 
-[Join webinar](/bm/webinar/) · [Mesej aku kat WhatsApp](https://wa.me/60000000000?text=Hai%20CM%2C%20aku%20baca%20post%20awak%20pasal%20customer%20yang%20nak%20travel.%20Boleh%20cerita%20lagi%3F)
+[Join webinar](/bm/webinar/) · [Mesej aku kat WhatsApp](https://wa.me/60123759498?text=Hai%20CM%2C%20aku%20baca%20post%20awak%20pasal%20customer%20yang%20nak%20travel.%20Boleh%20cerita%20lagi%3F)

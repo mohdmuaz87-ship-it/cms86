@@ -1,0 +1,495 @@
+---
+import type { Lang } from '../i18n/lang';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const ms = lang === 'ms';
+---
+
+<div class="mlmc" data-lang={lang}>
+  <div class="head">
+    <div class="wrap">
+      <h2>{ms ? 'Perbandingan syarikat MLM' : 'MLM company comparison'}</h2>
+      <p>
+        {
+          ms
+            ? 'Pilih dua daripada 21 syarikat jualan langsung yang aktif di Malaysia, kemudian lihat jualan, momentum dan anggaran komisen mereka bersebelahan.'
+            : 'Pick two of 21 direct selling companies active in Malaysia and see their sales, momentum, and commission payout side by side.'
+        }
+      </p>
+      <div class="pick">
+        <div>
+          <label for="mlmc-sa">{ms ? 'Syarikat A' : 'Company A'}</label>
+          <select id="mlmc-sa"></select>
+        </div>
+        <button id="mlmc-swap" type="button" aria-label={ms ? 'Tukar dua syarikat' : 'Swap the two companies'}>⇄</button>
+        <div>
+          <label for="mlmc-sb">{ms ? 'Syarikat B' : 'Company B'}</label>
+          <select id="mlmc-sb"></select>
+        </div>
+      </div>
+      <p class="keys">
+        {ms ? 'Papan kekunci: tekan → untuk Syarikat B seterusnya, ← untuk yang sebelumnya.' : 'Keyboard: press → for the next Company B, ← for the previous one.'}
+      </p>
+    </div>
+    <div class="track"></div>
+  </div>
+  <div class="wrap">
+    <div class="score" id="mlmc-score"></div>
+    <section>
+      <h3>{ms ? 'Jualan tahunan, 2020 hingga 2025' : 'Yearly sales, 2020 to 2025'}</h3>
+      <p>
+        {
+          ms
+            ? 'Hasil dalam US$ juta pada skala log, supaya syarikat besar dan kecil boleh dibaca pada satu carta. Jurang yang sama bermaksud perubahan peratus yang sama. Daripada profil Business For Home setiap syarikat.'
+            : 'Revenue in US$ millions on a log scale, so a big and a small company can be read on one chart. Equal gaps mean equal percentage change. From each company’s Business For Home profile.'
+        }
+      </p>
+      <svg id="mlmc-chart" role="img" aria-label={ms ? 'Carta garis hasil' : 'Revenue line chart'}></svg>
+      <div class="legend" id="mlmc-legend"></div>
+    </section>
+    <section>
+      <h3>{ms ? 'Angka Business For Home' : 'Business For Home figures'}</h3>
+      <p>
+        {
+          ms
+            ? 'Momentum ialah skor harian Business For Home bagi aktiviti dalam talian, pertumbuhan dan penglibatan (kedudukan 1 paling kuat daripada kira-kira 735 syarikat). Payout komisen ialah anggaran Business For Home sendiri.'
+            : 'Momentum is Business For Home’s daily score of online activity, growth and engagement (rank 1 is the strongest of about 735 companies). Commission payout is Business For Home’s own estimate.'
+        }
+      </p>
+      <div id="mlmc-bfh"></div>
+    </section>
+    <section>
+      <h3>{ms ? 'Fakta syarikat' : 'Company facts'}</h3>
+      <div id="mlmc-facts"></div>
+    </section>
+    <section id="mlmc-gaps"></section>
+  </div>
+  <div class="foot">
+    <div class="wrap">
+      <p>
+        {
+          ms
+            ? 'Angka syarikat datang daripada halaman syarikat Business For Home dan senarai Top 500 (2026, berdasarkan hasil 2025), dibaca pada 26 Disember 2026. Angka ini berubah dari semasa ke semasa, dan banyak daripadanya ialah anggaran Business For Home, bukan angka yang dilaporkan syarikat. Payout komisen ditunjukkan sebagai peratus daripada jualan, seperti yang dianggarkan Business For Home.'
+            : 'Company figures come from Business For Home company pages and its Top 500 list (2026, based on 2025 revenue), read on 26 December 2026. They change over time, and many are Business For Home estimates rather than company-reported numbers. Commission payout is shown as a percentage of sales, as Business For Home estimates it.'
+        }
+      </p>
+      <ul id="mlmc-src"></ul>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+.mlmc {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #111418;
+  --mute: #5b6470;
+  --line: #e3e6eb;
+  --panel: #f4f6f9;
+  --a: #0a5cff;
+  --b: #7b2cbf;
+  --amber: #ffb400;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 Inter, system-ui, sans-serif;
+  overflow-x: clip;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  margin: 0 0 2rem;
+}
+.mlmc,
+.mlmc * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.mlmc a { color: inherit; }
+.mlmc .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+.mlmc .head { background: #111418; color: #fff; padding: 20px 0 0; border-radius: 18px 18px 0 0; }
+.mlmc h2 { font-weight: 800; font-size: clamp(26px, 5vw, 40px); line-height: 1.05; margin: 0 0 6px; color: #fff; letter-spacing: -0.03em; }
+.mlmc .head p { margin: 0 0 16px; color: #c9d0da; max-width: 62ch; }
+.mlmc .track { height: 10px; background: linear-gradient(90deg, var(--a) 0 50%, var(--b) 50% 100%); }
+.mlmc .pick { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: end; padding: 4px 0 20px; }
+.mlmc .pick label { display: block; font-size: 13px; color: #c9d0da; margin-bottom: 4px; }
+.mlmc .pick select { width: 100%; font: 600 16px Inter, sans-serif; padding: 11px 10px; border-radius: 10px; border: 3px solid var(--a); background: #fff; color: #111418; min-height: 48px; }
+.mlmc #mlmc-sb { border-color: var(--b); }
+.mlmc .head .keys { margin: -8px 0 16px; font-size: 13px; }
+.mlmc #mlmc-swap { min-height: 48px; min-width: 48px; border-radius: 50%; border: 2px solid #fff; background: transparent; color: #fff; font: 800 18px Inter, sans-serif; cursor: pointer; }
+.mlmc :is(button, select, a):focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.mlmc .score { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 22px 0 8px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+.mlmc .side { padding: 16px; }
+.mlmc .side.a { border-top: 8px solid var(--a); }
+.mlmc .side.b { border-top: 8px solid var(--b); }
+.mlmc .side h2 { margin: 0; font-size: clamp(20px, 4.4vw, 30px); line-height: 1.1; font-weight: 800; color: var(--ink); }
+.mlmc .side .sub { color: var(--mute); font-size: 14px; margin-bottom: 10px; }
+.mlmc .big { display: grid; gap: 10px; }
+.mlmc .big .k { display: block; font-size: 13px; color: var(--mute); }
+.mlmc .big b { font-size: clamp(20px, 4.5vw, 28px); font-weight: 800; line-height: 1.1; }
+.mlmc .win { display: inline-block; margin-inline-start: 6px; font-size: 12px; font-weight: 600; background: var(--amber); color: #111418; border-radius: 99px; padding: 1px 8px; vertical-align: middle; }
+.mlmc section { margin: 30px 0; }
+.mlmc section h3 { font-size: 22px; font-weight: 800; margin: 0 0 4px; line-height: 1.2; }
+.mlmc section > p { margin: 0 0 12px; color: var(--mute); font-size: 15px; }
+.mlmc .row { padding: 12px 0; border-top: 1px solid var(--line); }
+.mlmc .row .lab { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.mlmc .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; margin: 4px 0; }
+.mlmc .bar i { display: block; height: 14px; border-radius: 7px; background: var(--panel); overflow: hidden; }
+.mlmc .bar i em { display: block; height: 100%; border-radius: 7px; }
+.mlmc .bar.a em { background: var(--a); }
+.mlmc .bar.b em { background: var(--b); }
+.mlmc .bar span { font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mlmc .bar span.na { color: var(--mute); font-size: 13px; white-space: normal; }
+.mlmc .bar span.win { font-size: 12px; }
+.mlmc .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.mlmc .pair > div { font-size: 16px; overflow-wrap: anywhere; }
+.mlmc .pair .ka { border-inline-start: 4px solid var(--a); padding-inline-start: 8px; }
+.mlmc .pair .kb { border-inline-start: 4px solid var(--b); padding-inline-start: 8px; }
+.mlmc .hint { font-size: 13px; color: var(--mute); margin-top: 4px; }
+.mlmc #mlmc-chart { width: 100%; height: 260px; display: block; }
+.mlmc #mlmc-chart text { font: 13px Inter, sans-serif; fill: var(--mute); }
+.mlmc .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; margin-top: 6px; }
+.mlmc .legend b { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-inline-end: 6px; vertical-align: middle; }
+.mlmc .note { background: var(--panel); border-radius: 12px; padding: 12px 14px; margin: 8px 0; font-size: 15px; }
+.mlmc .note strong { display: block; }
+.mlmc .foot { border-top: 10px solid #111418; margin-top: 40px; padding: 18px 0 40px; font-size: 14px; color: var(--mute); }
+.mlmc .foot ul { padding-inline-start: 18px; }
+@media (max-width: 600px) {
+  .mlmc .side { padding: 12px; }
+  .mlmc .pick { grid-template-columns: minmax(0, 1fr); }
+  .mlmc #mlmc-swap { justify-self: start; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mlmc .bar em { transition: width 0.35s; }
+}
+</style>
+
+<script>
+  const root = document.querySelector('.mlmc');
+  if (root) {
+    const ms = root.getAttribute('data-lang') === 'ms';
+    const L = ms
+      ? {
+          ahead: ' <span class="win">di depan</span>',
+          na: 'Tiada di Business For Home',
+          notShown: 'Tidak ditunjukkan',
+          sales2025: 'Jualan 2025',
+          momentum: 'Kedudukan momentum',
+          payout: 'Anggaran payout komisen',
+          noProfile: 'Tiada profil Business For Home',
+          grade: 'gred',
+          salesUsd: 'Jualan 2025 (US$)',
+          growth: 'Pertumbuhan jualan, 2024 ke 2025',
+          momentumLow: 'Kedudukan momentum (lebih rendah lebih baik)',
+          top500: 'Kedudukan jualan Top 500, senarai 2026',
+          payoutPct: 'Anggaran payout komisen (% daripada jualan)',
+          businessGrade: 'Gred bisnes',
+          reviews: 'Ulasan pengedar di Business For Home',
+          youtube: 'Pelanggan YouTube',
+          similarweb: 'Kedudukan laman SimilarWeb (lebih rendah lebih baik)',
+          listedAs: 'Disenaraikan di Business For Home sebagai',
+          country: 'Negara',
+          ceo: 'CEO',
+          website: 'Laman web',
+          sourcePage: 'Halaman sumber',
+          notes: 'Nota tentang dua syarikat ini',
+          neither: 'Kedua-dua syarikat tiada angka hasil di Business For Home.',
+          reviewsWord: 'ulasan',
+          notShownPts: 'tidak ditunjukkan',
+          profile: 'Profil Business For Home',
+          top500Link: 'Business For Home: Top 500+ largest direct sales companies 2026',
+          momentumLink: 'Business For Home: momentum ranks',
+          profileNote: 'Halaman profil syarikat dipautkan di bawah Fakta syarikat.',
+          verified: 'disahkan',
+          estimated: 'anggaran',
+        }
+      : {
+          ahead: ' <span class="win">ahead</span>',
+          na: 'Not on Business For Home',
+          notShown: 'Not shown',
+          sales2025: 'Sales 2025',
+          momentum: 'Momentum rank',
+          payout: 'Est. commission payout',
+          noProfile: 'No Business For Home profile',
+          grade: 'grade',
+          salesUsd: 'Sales 2025 (US$)',
+          growth: 'Sales growth, 2024 to 2025',
+          momentumLow: 'Momentum rank (lower is better)',
+          top500: 'Top 500 sales rank, 2026 list',
+          payoutPct: 'Est. commission payout (% of sales)',
+          businessGrade: 'Business grade',
+          reviews: 'Distributor reviews on Business For Home',
+          youtube: 'YouTube subscribers',
+          similarweb: 'SimilarWeb website rank (lower is better)',
+          listedAs: 'Listed on Business For Home as',
+          country: 'Country',
+          ceo: 'CEO',
+          website: 'Website',
+          sourcePage: 'Source page',
+          notes: 'Notes on these two',
+          neither: 'Neither company has revenue figures on Business For Home.',
+          reviewsWord: 'reviews',
+          notShownPts: 'not shown',
+          profile: 'Business For Home profile',
+          top500Link: 'Business For Home: Top 500+ largest direct sales companies 2026',
+          momentumLink: 'Business For Home: momentum ranks',
+          profileNote: 'Company profile pages are linked under Company facts.',
+          verified: 'verified',
+          estimated: 'estimated',
+        };
+
+    const D = await (await fetch('/data/mlm-companies.json')).json();
+    const C = D.companies;
+    const $ = (i) => document.getElementById('mlmc-' + i);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const slug = (n) => n.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const nf = new Intl.NumberFormat('en-US');
+    const usdm = (v) => {
+      if (v == null) return null;
+      const s = v < 0 ? '−' : '', x = Math.abs(v);
+      return s + (x >= 1000 ? '$' + (x / 1000).toFixed(2).replace(/\.?0+$/, '') + 'B' : '$' + nf.format(Math.round(x * 10) / 10) + 'M');
+    };
+    const pct = (v) => (v == null ? null : (v > 0 ? '+' : '') + v + '%');
+    const NA = L.na;
+    const WIN = L.ahead;
+    const B = (c) => c.bfh || {};
+    const rev25 = (c) => B(c).revenue?.['2025'] ?? null;
+
+    let a = C.findIndex((c) => c.name === 'Amway'),
+      b = C.findIndex((c) => c.name === 'Herbalife');
+    $('sa').innerHTML = $('sb').innerHTML = C.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join('');
+
+    function winner(va, vb, dir) {
+      if (va == null || vb == null || va === vb) return 0;
+      return (dir === 'low' ? va < vb : va > vb) ? 1 : 2;
+    }
+    function big(c, side, o) {
+      const x = B(c),
+        i = side === 'a' ? 1 : 2,
+        w = (k) => (o[k] === i ? WIN : ''),
+        na = '<small>n/a</small>';
+      return `<div class="side ${side}"><h2>${esc(c.name)}</h2>
+    <div class="sub">${c.bfh ? esc(x.country) + ' · ' + L.grade + ' ' + esc(x.grade) : L.noProfile}</div><div class="big">
+    <div><span class="k">${L.sales2025}</span><b>${usdm(rev25(c)) ?? na}</b>${w('r')}</div>
+    <div><span class="k">${L.momentum}</span><b>${x.momentum_rank ? '#' + x.momentum_rank : na}</b>${w('m')}</div>
+    <div><span class="k">${L.payout}</span><b>${x.payout_pct != null ? x.payout_pct + '%' : na}</b>${w('p')}</div></div></div>`;
+    }
+    const hintHtml = (h) => (h ? `<div class="hint">${esc(h)}</div>` : '');
+    function rowBars(lab, va, vb, fmt, dir, hint, naText) {
+      const w = winner(va, vb, dir || 'high'),
+        mx = Math.max(Math.abs(va || 0), Math.abs(vb || 0)) || 1;
+      const one = (v, s, i) =>
+        `<div class="bar ${s}"><i><em style="width:${v == null ? 0 : Math.max(2, (Math.abs(v) / mx) * 100)}%"></em></i>${v == null ? `<span class="na">${naText || NA}</span>` : `<span>${esc(fmt(v))}${w === i ? WIN : ''}</span>`}</div>`;
+      return `<div class="row"><div class="lab">${esc(lab)}</div>${one(va, 'a', 1)}${one(vb, 'b', 2)}${hintHtml(hint)}</div>`;
+    }
+    function rowRank(lab, va, vb, hint) {
+      const w = winner(va, vb, 'low');
+      const one = (v, k, i) =>
+        `<div class="${k}">${v == null ? `<span class="hint">${NA}</span>` : '#' + esc(nf.format(v)) + (w === i ? WIN : '')}</div>`;
+      return `<div class="row"><div class="lab">${esc(lab)}</div><div class="pair">${one(va, 'ka', 1)}${one(vb, 'kb', 2)}</div>${hintHtml(hint)}</div>`;
+    }
+    const rowText = (lab, va, vb) =>
+      `<div class="row"><div class="lab">${esc(lab)}</div><div class="pair"><div class="ka">${va}</div><div class="kb">${vb}</div></div></div>`;
+
+    function draw() {
+      const svg = $('chart'),
+        W = svg.clientWidth || 600,
+        H = 260,
+        pl = 58,
+        pr = 14,
+        pt = 14,
+        pb = 28;
+      const yrs = ['2020', '2021', '2022', '2023', '2024', '2025'],
+        sets = [
+          [C[a], 'var(--a)'],
+          [C[b], 'var(--b)'],
+        ];
+      const vals = sets.flatMap(([c]) => yrs.map((y) => B(c).revenue?.[y]).filter((v) => v != null));
+      if (!vals.length) {
+        svg.innerHTML = `<text x="10" y="40">${L.neither}</text>`;
+        return;
+      }
+      const lo = Math.log10(Math.min(...vals) / 1.4),
+        hi = Math.log10(Math.max(...vals) * 1.4);
+      const X = (i) => pl + (i * (W - pl - pr)) / 5,
+        Y = (v) => pt + (H - pt - pb) * (1 - (Math.log10(v) - lo) / (hi - lo));
+      const tickSet = (msTicks) => {
+        const t = [];
+        for (let e = Math.floor(lo); e <= Math.ceil(hi); e++)
+          for (const m of msTicks) {
+            const v = m * 10 ** e,
+              l = Math.log10(v);
+            if (l >= lo && l <= hi) t.push(v);
+          }
+        return t;
+      };
+      let tk = tickSet([1, 2, 5]);
+      if (tk.length > 7) tk = tickSet([1]);
+      else if (tk.length < 3) {
+        tk = tickSet([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+        if (tk.length > 7) tk = tickSet([1, 2, 3, 5, 7]);
+      }
+      if (tk.length < 2) tk = [...new Set([Math.min(...vals), Math.max(...vals)])];
+      let g = '';
+      for (const v of tk) g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl - 8}" y="${Y(v) + 4}" text-anchor="end">${esc(usdm(v))}</text>`;
+      yrs.forEach((y, i) => (g += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${y}</text>`));
+      sets.forEach(([c, col]) => {
+        const r = B(c).revenue;
+        if (!r) return;
+        g +=
+          `<polyline points="${yrs.map((y, i) => `${X(i)},${Y(r[y])}`).join(' ')}" fill="none" stroke="${col}" stroke-width="4" stroke-linejoin="round"/>` +
+          yrs.map((y, i) => `<circle cx="${X(i)}" cy="${Y(r[y])}" r="4.5" fill="${col}"><title>${esc(c.name)} ${y}: ${esc(usdm(r[y]))}</title></circle>`).join('');
+      });
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.innerHTML = g;
+    }
+
+    function basisWord(x) {
+      if (!x.revenue_2025_basis) return 'n/a';
+      const raw = x.revenue_2025_basis.toLowerCase();
+      if (raw === 'verified') return L.verified;
+      if (raw === 'estimated') return L.estimated;
+      return raw;
+    }
+
+    function render() {
+      const A = C[a],
+        Z = C[b],
+        xa = B(A),
+        xb = B(Z);
+      $('sa').value = a;
+      $('sb').value = b;
+      const o = {
+        r: winner(rev25(A), rev25(Z)),
+        m: winner(xa.momentum_rank, xb.momentum_rank, 'low'),
+        p: winner(xa.payout_pct, xb.payout_pct),
+      };
+      $('score').innerHTML = big(A, 'a', o) + big(Z, 'b', o);
+      $('legend').innerHTML = `<span><b style="background:var(--a)"></b>${esc(A.name)}</span><span><b style="background:var(--b)"></b>${esc(Z.name)}</span>`;
+      draw();
+      const t = (v) => (v == null ? `<span class="hint">${NA}</span>` : esc(v));
+      const pts = (x) => (x.momentum_points ? nf.format(x.momentum_points) : L.notShownPts);
+      $('bfh').innerHTML = [
+        rowBars(
+          L.salesUsd,
+          rev25(A),
+          rev25(Z),
+          usdm,
+          'high',
+          ms
+            ? `Angka 2025: ${A.name} ${basisWord(xa)}, ${Z.name} ${basisWord(xb)} (seperti ditanda Business For Home).`
+            : `2025 figure: ${A.name} ${basisWord(xa)}, ${Z.name} ${basisWord(xb)} (as marked by Business For Home).`,
+        ),
+        rowBars(
+          L.growth,
+          xa.growth_pct,
+          xb.growth_pct,
+          pct,
+          'high',
+          ms
+            ? `Dalam dolar: ${A.name} ${usdm(xa.growth_usd_m) ?? 'n/a'}, ${Z.name} ${usdm(xb.growth_usd_m) ?? 'n/a'}. Jika kedua-dua tahun membawa angka yang sama, pertumbuhan ditunjukkan sebagai 0%.`
+            : `In dollars: ${A.name} ${usdm(xa.growth_usd_m) ?? 'n/a'}, ${Z.name} ${usdm(xb.growth_usd_m) ?? 'n/a'}. Where both years carry the same figure, growth shows as 0%.`,
+        ),
+        rowRank(
+          L.momentumLow,
+          xa.momentum_rank,
+          xb.momentum_rank,
+          xa.momentum_points || xb.momentum_points
+            ? ms
+              ? `Mata momentum: ${A.name} ${pts(xa)}, ${Z.name} ${pts(xb)} (daripada 16,000).`
+              : `Momentum points: ${A.name} ${pts(xa)}, ${Z.name} ${pts(xb)} (out of 16,000).`
+            : '',
+        ),
+        rowRank(L.top500, xa.top500_rank_2026, xb.top500_rank_2026),
+        rowBars(
+          L.payoutPct,
+          xa.payout_pct,
+          xb.payout_pct,
+          (v) => v + '%',
+          'high',
+          ms
+            ? 'Business For Home menunjukkan 35% yang sama untuk kebanyakan syarikat dalam senarai ini.'
+            : 'Business For Home shows the same 35% for most companies in this list.',
+        ),
+        rowText(L.businessGrade, t(xa.grade), t(xb.grade)),
+        rowBars(
+          L.reviews,
+          xa.review_count,
+          xb.review_count,
+          (v) => nf.format(v) + ' ' + L.reviewsWord,
+          null,
+          ms
+            ? `Skor purata: ${A.name} ${xa.review_score ?? 'n/a'}/5, ${Z.name} ${xb.review_score ?? 'n/a'}/5.`
+            : `Average score: ${A.name} ${xa.review_score ?? 'n/a'}/5, ${Z.name} ${xb.review_score ?? 'n/a'}/5.`,
+        ),
+        rowBars(L.youtube, xa.youtube_subscribers, xb.youtube_subscribers, (v) => nf.format(v), null, null, L.notShown),
+        rowRank(L.similarweb, xa.similarweb_rank, xb.similarweb_rank),
+      ].join('');
+      const link = (x) => (x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${L.profile}</a>` : t(null));
+      $('facts').innerHTML = [
+        rowText(L.listedAs, t(xa.listed_as), t(xb.listed_as)),
+        rowText(L.country, t(xa.country), t(xb.country)),
+        rowText(L.ceo, t(xa.ceo), t(xb.ceo)),
+        rowText(L.website, t(xa.website), t(xb.website)),
+        rowText(L.sourcePage, link(xa), link(xb)),
+      ].join('');
+      const notes = [...new Set([A, Z])]
+        .filter((x) => B(x).note)
+        .map((x) => `<div class="note"><strong>${esc(x.name)}</strong>${esc(x.bfh.note)}</div>`)
+        .join('');
+      $('gaps').innerHTML = notes ? `<h3>${L.notes}</h3>${notes}` : '';
+      const h = slug(A.name) + '-vs-' + slug(Z.name);
+      if (location.hash.slice(1) !== h) history.replaceState(history.state, '', '#' + h);
+    }
+
+    $('src').innerHTML = `<li><a href="${esc(D.meta.bfh_top500_url)}" target="_blank" rel="noopener">${L.top500Link}</a></li>
+  <li><a href="${esc(D.meta.bfh_momentum_url)}" target="_blank" rel="noopener">${L.momentumLink}</a></li>
+  <li>${L.profileNote}</li>`;
+
+    function fromHash() {
+      const m = location.hash.slice(1).split('-vs-');
+      if (m.length !== 2) return false;
+      const i = C.findIndex((c) => slug(c.name) === m[0]),
+        j = C.findIndex((c) => slug(c.name) === m[1]);
+      if (i < 0 || j < 0) return false;
+      a = i;
+      b = j;
+      return true;
+    }
+    $('sa').addEventListener('change', (e) => {
+      a = +e.target.value;
+      render();
+    });
+    $('sb').addEventListener('change', (e) => {
+      b = +e.target.value;
+      render();
+    });
+    $('swap').addEventListener('click', () => {
+      [a, b] = [b, a];
+      render();
+    });
+    const stepB = (d) => {
+      do {
+        b = (b + d + C.length) % C.length;
+      } while (b === a);
+      render();
+    };
+    addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.isContentEditable || /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepB(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepB(-1);
+      }
+    });
+    addEventListener('hashchange', () => {
+      if (fromHash()) render();
+    });
+    fromHash();
+    render();
+    new ResizeObserver(draw).observe($('chart'));
+  }
+</script>

@@ -90,6 +90,6 @@ These are my numbers, not a prediction of what you'll earn. Most people in direc
 
 In my webinar, I go through the whole year: the spike, the drop, and what I'm building now. Or just message me and ask me anything.
 
-[Join the webinar](/webinar/) · [Message me on WhatsApp](https://wa.me/60000000000?text=Hi%20CM%2C%20I%20read%20your%20post%20about%20June%202026.%20Can%20you%20tell%20me%20more%3F)
+[Join the webinar](/webinar/) · [Message me on WhatsApp](https://wa.me/60123759498?text=Hi%20CM%2C%20I%20read%20your%20post%20about%20June%202026.%20Can%20you%20tell%20me%20more%3F)
 
 Next: [How I found customers who were getting ready to travel](/marketing-strategy/travel-search-for-customers/).

@@ -59,6 +59,6 @@ Aku ambil masa lebih dua tahun untuk pergi dari minggu-minggu kosong tu ke mingg
 
 Kalau kau tengah fikir nak buat network marketing dan nak dengar macam mana sebenarnya tahun pertama, mesej aku kat WhatsApp. Takde pujuk jual, takde janji income. Cerita jujur je.
 
-[Mesej aku kat WhatsApp](https://wa.me/60000000000?text=Hai%20CM%2C%20aku%20baca%20post%20awak%20pasal%20mula%20tahun%202023.%20Boleh%20aku%20tanya%20beberapa%20soalan%3F)
+[Mesej aku kat WhatsApp](https://wa.me/60123759498?text=Hai%20CM%2C%20aku%20baca%20post%20awak%20pasal%20mula%20tahun%202023.%20Boleh%20aku%20tanya%20beberapa%20soalan%3F)
 
 Seterusnya: [2024, tahun minggu sibuk pertama aku penuh dengan customer, bukan partner](/bm/marketing-strategy/customers-before-partners-2024/).

@@ -7,7 +7,7 @@ export const site = {
   author: 'CM',
   url: 'https://autumnal-teal-wildcat-94.hostingersite.com',
   /** Digits only, country code included. Replace before go-live. */
-  whatsappNumber: '60000000000',
+  whatsappNumber: '60123759498',
   webinarCta: 'Message me about the journey',
   disclosureLine:
     'I am an independent distributor for a direct-selling company and can earn from sales.',

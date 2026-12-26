@@ -77,6 +77,6 @@ Ni angka aku, bukan ramalan income korang. Kebanyakan orang dalam direct selling
 
 Kalau kau dah jual dan nak faham macam mana partner bantu team berkembang, join webinar aku atau mesej aku terus.
 
-[Join webinar](/bm/webinar/) · [Mesej aku kat WhatsApp](https://wa.me/60000000000?text=Hai%20CM%2C%20aku%20baca%20post%20awak%20pasal%20partner%20yang%20join%20tahun%202026.%20Aku%20nak%20tahu%20lagi.)
+[Join webinar](/bm/webinar/) · [Mesej aku kat WhatsApp](https://wa.me/60123759498?text=Hai%20CM%2C%20aku%20baca%20post%20awak%20pasal%20partner%20yang%20join%20tahun%202026.%20Aku%20nak%20tahu%20lagi.)
 
 Seterusnya: [Bulan MLM paling best aku RM95,000. Tapi aku tak kira pun bulan tu](/bm/achievement/best-month-june-2026/).

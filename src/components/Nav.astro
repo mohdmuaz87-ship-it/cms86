@@ -23,6 +23,8 @@ const journeyLinks = [
 
 const links = [
   { href: localizePath('/stats/', lang), label: copy.stats },
+  { href: localizePath('/game/', lang), label: copy.game },
+  { href: localizePath('/mlm-company/', lang), label: copy.mlmCompany },
   { href: localizePath('/about/', lang), label: copy.about },
 ];
 
@@ -115,6 +117,12 @@ const bmHref = alternatePath(path, 'ms');
       const open = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!open));
       nav.classList.toggle('is-open', !open);
+    });
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('is-open');
+      });
     });
   }
 
